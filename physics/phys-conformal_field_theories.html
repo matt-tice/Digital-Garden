@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -170,9 +174,376 @@
 </header>
 <h1 id="references">References</h1>
 <h1 id="summary">Summary</h1>
+<p>Here's the plan so far: motivate the definition of a vertex operator
+algebra using the example of a 2D free scalar field — that relates back
+to things we've already seen</p>
+<p>We start with the Klein-Gordon equation <span
+class="math display">(−∂<sub><em>t</em></sub><sup>2</sup> + ∂<sub><em>x</em></sub><sup>2</sup>)<em>ϕ</em> = 0</span>
+in the case of zero mass.</p>
+<p>We then perform a Wick rotation to get <span
+class="math inline">∇<sup>2</sup><em>ϕ</em> = 0</span>, which is
+elliptic.</p>
+<p>In general this is going to create problems — the way that conformal
+field theory gets around it is that you don't do the Wick rotation on
+the classical theory; only on the quantum theory.</p>
+<h2 id="approaches">Approaches</h2>
+<p>Actually we can break this down a little bit further. If we start
+with the massless Klein-Gordon we can choose to either treat it as a
+hyperbolic equation or Wick rotate into an elliptic theory. These
+approaches yield different techniques</p>
+<p><code class="verbatim">What makes it conformal?:</code> In theories
+with a Lagrangian, we need the classical Lagrangian to be
+<strong>conformally invariant.</strong> But that is only necessary, not
+sufficient. That's called <strong>classical conformal
+invariance.</strong> This makes the classical stress-energy tensor
+traceless: <span
+class="math inline"><em>T</em><sub><em>μ</em></sub><sup><em>μ</em></sup></span>.</p>
+<p>But once you quantize in interacting theories, you get virtual
+quantum loops with ultraviolet divergence. You have to introduce a
+cutoff energy and renormalize. This usually introduces a
+<strong>conformal anomaly</strong> (non-zero beta function), which ends
+up breaking conformal symmetry. So you need the beta function to also be
+zero to get a full conformal field theory.</p>
+<h3 id="hyperbolic-functional-analysis">Hyperbolic (functional
+analysis)</h3>
+<p>We use operator-valued distributions, conformal nets, and von Neumann
+algebras.</p>
+<h3 id="elliptic-complex-analysis">Elliptic (complex analysis)</h3>
+<p>We end up with holomorphic functions, operator product expansions,
+and vertex operator algebras.</p>
+<p><span
+class="math inline"><em>S</em>[<em>ϕ</em>] = ∫(∂<sub><em>t</em></sub><em>ϕ</em>)<sup>2</sup> + (∂<sub><em>x</em></sub><em>ϕ</em>)<sup>2</sup><em>d</em><sup>2</sup><em>x</em><sup></sup></span></p>
+<p>We swap coordinates to <span
+class="math inline"><em>z</em> = <em>x</em> + <em>i</em><em>t</em></span>
+and <span
+class="math inline"><em>z</em><sup>*</sup> = <em>x</em> − <em>i</em><em>t</em></span>.
+<span
+class="math inline"><em>z</em> + <em>z</em><sup>*</sup> = 2<em>x</em></span></p>
+<p>and <span
+class="math inline">2<em>y</em><em>i</em> = <em>z</em> − <em>z</em><sup>*</sup></span>.
+So</p>
+<p><span class="math inline">$ \partial_{x} = \dfrac{1}{2} (\partial_{z}
++ \partial_{z^{*}} ) $</span></p>
+<p><span class="math inline">$ \partial_{y} = -\dfrac{i}{2}
+(\partial_{z^{*}} - \partial_{z} ) $</span></p>
+<p><span class="math display">$$
+(\partial_{x} \phi )^{2} = \dfrac{1}{4} \left( (\partial_{z} \phi)^{2} +
+2 \partial_{z} \phi  \partial_{z^{*}} \phi + (\partial_{z^{*}} \phi
+)^{2}   \right)
+$$</span></p>
+<p><span class="math display">$$
+(\partial_{t} \phi )^{2} = \dfrac{-1}{4} \left( (\partial_{z} \phi)^{2}
+- 2 \partial_{z} \phi  \partial_{z^{*}} \phi + (\partial_{z^{*}} \phi
+)^{2}   \right)
+$$</span></p>
+<p>So <span
+class="math display">(∂<sub><em>t</em></sub><em>ϕ</em>)<sup>2</sup> + (∂<sub><em>x</em></sub><em>ϕ</em>)<sup>2</sup> = ∂<sub><em>z</em></sub><em>ϕ</em>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>.</span></p>
+<p><code class="verbatim">Changing coordinates:</code> It's fastest to
+just use the Jacobian where we take the determinant of the matrix with
+components <span
+class="math inline">∂<sub><em>x</em></sub><em>z</em>, ∂<sub><em>t</em></sub><em>z</em>, ∂<sub><em>x</em></sub><em>z</em><sup>*</sup>, ∂<sub><em>t</em></sub><em>z</em><sup>*</sup></span>,
+which ends up being <span class="math inline">−2<em>i</em></span>. Then
+the Jacobian requires taking the absolute value of that.</p>
+<p>So we've transformed into the equation <span
+class="math display"><em>S</em>[<em>ϕ</em>] = 2∫<em>d</em><sup>2</sup><em>z</em>∂<sub><em>z</em></sub><em>ϕ</em>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em></span></p>
+<p>Ignore the leading coefficient.</p>
+<p><code class="verbatim">Euler-Lagrange:</code> We can view this as
+being some complex jet bundle thing, I assume, and then use our
+Euler-Lagrange jet bundle formulation, where we're taking <span
+class="math inline"><em>d</em><sub><em>V</em></sub></span></p>
+<p>Recall that</p>
+<p><span
+class="math display"><em>d</em><sub><em>V</em></sub><em>f</em> = ∑<sub>|<em>I</em>| ≥ 0</sub>∂<sub><em>u</em><sub><em>I</em></sub><sup><em>α</em></sup></sub><em>f</em><em>θ</em><sub><em>I</em></sub></span></p>
+<p>So in our case, we have <span
+class="math inline"><em>d</em><sub><em>V</em></sub> = ∂<sub><em>ϕ</em></sub>(−)<em>θ</em> + ∂<sub>∂<sub><em>z</em></sub><em>ϕ</em></sub>(−)<em>θ</em><sub><em>z</em></sub> + ∂<sub>∂<sub><em>z</em>*</sub><em>ϕ</em></sub>(−)<em>θ</em><sub><em>z</em><sup>*</sup></sub></span></p>
+<p><span
+class="math display"><em>d</em><sub><em>V</em></sub>(∂<sub><em>z</em></sub><em>ϕ</em>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em> ∧ vol) = ((∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em><sub><em>z</em></sub> + (∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em><sub><em>z</em><sup>*</sup></sub>) ∧ vol</span></p>
+<p>Then we have to write this in terms of <span
+class="math inline"><em>θ</em></span> to find the Euler-Lagrange
+equations. To do that we use the <strong>horizontal derivative</strong>,
+which by definition is the one that changes the derivative order on the
+contact forms.</p>
+<p><span
+class="math inline"><em>d</em><sub><em>H</em></sub>(<em>θ</em><sub><em>I</em></sub><sup><em>α</em></sup>) = <em>d</em><em>x</em><sup><em>i</em></sup> ∧ <em>θ</em><sub><em>I</em><em>i</em></sub><sup><em>α</em></sup></span></p>
+<p>So <span
+class="math inline"><em>d</em><sub><em>H</em></sub><em>θ</em> = <em>d</em><em>z</em> ∧ <em>θ</em><sub><em>z</em></sub> + <em>d</em><em>z</em><sup>*</sup> ∧ <em>θ</em><sub><em>z</em><sup>*</sup></sub></span></p>
+<p><code class="verbatim">Reduction identity:</code> We have <span
+class="math display"><em>f</em><em>θ</em><sub><em>I</em>, <em>μ</em></sub> ∧ <em>v</em><em>o</em><em>l</em> = −<em>d</em><sub><em>H</em></sub>(<em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub>) − ∂<sub><em>μ</em></sub><em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em></span></p>
+<p>So we can write So <span
+class="math inline">(∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em><sub><em>z</em></sub> ∧ vol = −<em>d</em><sub><em>H</em></sub>((∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em> ∧ vol<sub><em>z</em></sub>) − (∂<sub><em>z</em></sub>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em> ∧ vol</span>
+and similarly <span
+class="math inline">((∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em><sub><em>z</em><sup>*</sup></sub>) ∧ vol = −<em>d</em><sub><em>H</em></sub>((∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em> ∧ vol<sub><em>z</em><sup>*</sup></sub> − (∂<sub><em>z</em><sup>*</sup></sub>∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em> ∧ vol</span></p>
+<p>Note <span
+class="math inline">vol<sub><em>z</em></sub> = <em>d</em><em>z</em><sup>*</sup></span>
+and <span
+class="math inline">vol<sub><em>z</em><sup>*</sup></sub> = −<em>d</em><em>z</em></span>,
+since we pick up a minus sign, since we move past the first term and
+drop the second one in <span
+class="math inline">vol = <em>d</em><em>z</em> ∧ <em>d</em><em>z</em><sup>*</sup></span></p>
+<p>Now we use the fact <span
+class="math inline">∂<sub>1</sub>∂<sub>2</sub> = ∂<sub>2</sub>∂<sub>1</sub></span>.</p>
+<p>Putting this all together, we have <span
+class="math display"><em>d</em><sub><em>V</em></sub><em>L</em> = −2∂<sub><em>z</em></sub>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em> <em>θ</em> ∧ vol + <em>d</em><sub><em>H</em></sub><em>η</em></span>
+where <span
+class="math display"><em>η</em> = −(∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em> ∧ <em>d</em><em>z</em><sup>*</sup> + (∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em> ∧ <em>d</em><em>z</em></span>
+is the <strong>presymplectic potential</strong></p>
+<p>The phase space <strong>symplectic form</strong> is <span
+class="math display"><em>ω</em> = ∫<em>d</em><sub><em>V</em></sub><em>η</em></span></p>
+<h2 id="pm-ok-now-im-starting-to-understand">11:36pm Ok now I'm starting
+to understand</h2>
+<p>The differential geometry calculus is a bit tricky, since I haven't
+worked with it much, but I think I more or less get the gist now. So
+let's carry on with the derivation</p>
+<p><code class="verbatim">Presymplectic potential:</code> Up to an
+overall scalar (which I'm ignoring for the moment) <span
+class="math display"><em>η</em> = −(∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em>)<em>θ</em> ∧ <em>d</em><em>z</em><sup>*</sup> + (∂<sub><em>z</em></sub><em>ϕ</em>)<em>θ</em> ∧ <em>d</em><em>z</em></span></p>
+<p>We now take the vertical differential of this, using the fact that
+<span
+class="math inline"><em>d</em><sub><em>V</em></sub><em>θ</em> = 0 = <em>d</em><sub><em>V</em></sub><em>d</em><em>x</em><sup><em>i</em></sup></span>
+and <span
+class="math inline"><em>d</em><sub><em>V</em></sub><em>f</em> = ∂<sub><em>u</em><sub><em>I</em></sub></sub><em>f</em><em>θ</em><sub><em>I</em></sub></span>
+(Einstein summation convention)</p>
+<p><span
+class="math inline"><em>d</em><sub><em>V</em></sub><em>η</em> = −<em>θ</em><sub><em>z</em><sup>*</sup></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em><sup>*</sup> + <em>θ</em><sub><em>z</em></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em></span>
+This is the <strong>presymplectic current</strong></p>
+<p>The presymplectic current is always <strong>conserved on
+shell</strong>, meaning <span
+class="math inline"><em>d</em><sub><em>H</em></sub><em>d</em><sub><em>V</em></sub><em>η</em> = 0</span>
+for solutions to the Euler-Lagrange equations. This is because <span
+class="math display"><em>d</em><sub><em>H</em></sub><em>d</em><sub><em>V</em></sub><em>η</em> = −<em>d</em><sub><em>V</em></sub><em>d</em><sub><em>H</em></sub><em>η</em> = −<em>d</em><sub><em>V</em></sub>(<em>d</em><sub><em>V</em></sub><em>L</em> − <em>E</em>(<em>L</em>)) = 0 + <em>d</em><sub><em>V</em></sub><em>E</em>(<em>L</em>)</span></p>
+<h3 id="cauchy-surface">Cauchy surface</h3>
+<p>The idea is that since our spacetime has become the complex plane, we
+parameterize it by polar coordinates, saying that the time dimension is
+radial, and the space is rotational. So then a Cauchy surface becomes
+<strong>a circle.</strong></p>
+<p>We integrate over our Cauchy surface to get <span
+class="math display">∫<sub><em>C</em></sub><em>d</em><sub><em>V</em></sub><em>η</em> = ∫<sub>|<em>z</em>| = <em>R</em></sub>(−<em>θ</em><sub><em>z</em><sup>*</sup></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em><sup>*</sup> + <em>θ</em><sub><em>z</em></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em>)</span></p>
+<h3 id="euler-lagrange-equations">Euler-Lagrange equations</h3>
+<p>We found that the EL equations are just <span
+class="math display">−2∂<sub><em>z</em></sub>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em> <em>θ</em> ∧ vol = 0</span>
+So <span
+class="math inline">∂<sub><em>z</em></sub>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em> = 0.</span></p>
+<p>The general solution to this is <span class="math display">$$
+\phi (z,\bar{z^{}})=\phi _{0}-ia_{0}\ln |z|^{2}+i\sum _{n\ne
+0}\frac{a_{n}}{n}z^{-n}+i\sum _{n\ne
+0}\frac{\tilde{a}_{n}}{n}{\bar{z}}^{-n}
+$$</span></p>
+<p>where <span
+class="math inline"><em>z̄</em> = <em>z</em><sup>*</sup></span> is just a
+change of notation to make the powers easier to look at. You can prove
+the above formula by playing with Laurent series: exanding in terms of
+one and then finding out what shape it has to have</p>
+<h2 id="foliations">Foliations</h2>
+<p>Connecting back to Robert's presentation last week, when we deal with
+conformal field theories, we take a <strong>radial foliation</strong>,
+(also called <em>radial quantization</em>) where we view time as
+progressing radially.</p>
+<p>Why are we allowed to do this?</p>
+<p><code class="verbatim">Globally hyperbolic:</code> In real Lorentzian
+spacetime, you need to foliate into Cauchy surfaces. Being globally
+hyperbolic means that there's no way for time to loop back on itself. If
+you try to do radial foliation in 1+1D spacetime normally, you'd get a
+bunch of <strong>hyperbolas</strong> <span
+class="math display"><em>x</em><sup>2</sup> − <em>t</em><sup>2</sup> = <em>R</em><sup>2</sup></span>
+This is called <strong>Rindler quantization</strong>. And it has
+issues</p>
+<p><code class="verbatim">Euclidean:</code> When we Wick rotate into
+Euclidean field theory, <strong>there are no light cones!</strong> So
+you have a lot more freedom for your foliation. However, you want to
+eventually map back into a legitimate quantum theory, so you need to
+satisfy the Osterwalder-Schrader axioms (our old friends!)</p>
+<p><code class="verbatim">Reflection positivity:</code> In particular,
+you need an anti-unitary map <span class="math inline"><em>θ</em></span>
+that reflects across each slice in the foliation, swapping past and
+future, while preserving the metric.</p>
+<p>In the complex plane, inversion across the unit circle corresponds to
+the map <span class="math display">$$
+z \rightarrow \dfrac{1}{z^{*}}
+$$</span></p>
+<p>which sends the interior of the disk (the past) to the exterior (the
+future) and vice versa!</p>
+<p><code class="verbatim">Mass:</code> If we didn't set mass to zero,
+the above map would distort the mass term <span
+class="math inline"><em>m</em><sup>2</sup><em>ϕ</em><sup>2</sup></span></p>
+<h2 id="conformal-anomaly">Conformal anomaly</h2>
+<p><code class="verbatim">Casimir vacuum:</code></p>
+<h2 id="mode-expansion">Mode expansion</h2>
+<p>So the last thing we saw was that we have the EL equations <span
+class="math inline">∂<sub><em>z</em></sub>∂<sub><em>z</em><sup>*</sup></sub><em>ϕ</em> = 0</span>
+, with the general solution <span class="math display">$$
+\phi (z,\bar{z^{}})=\phi _{0}-ia_{0}\ln |z|^{2}+i\sum _{n\ne
+0}\frac{a_{n}}{n}z^{-n}+i\sum _{n\ne
+0}\frac{\tilde{a}_{n}}{n}{\bar{z}}^{-n}
+$$</span></p>
+<p>Here we need to be careful, because <span
+class="math inline"><em>a</em><sub><em>n</em></sub></span> are
+coefficients if we fix any particular <span
+class="math inline"><em>ϕ</em>.</span> But the point of what we're doing
+is that we're computing all of the possible solutions at once. So each
+<span class="math inline"><em>a</em><sub><em>m</em></sub></span> becomes
+a <strong>coordinate function on the space of all possible
+solutions</strong></p>
+<p>That's why we're going to end up being able to take <span
+class="math inline"><em>d</em><sub><em>V</em></sub><em>a</em><sub><em>m</em></sub></span>.
+It's also the secret to why we can promote these things to
+operators.</p>
+<p><code class="verbatim">Chiral currents:</code> These are defined to
+be <span
+class="math inline"><em>J</em>(<em>z</em>) = <em>i</em>∂<sub><em>z</em></sub><em>ϕ</em></span>
+and <span
+class="math inline"><em>J̄</em>(<em>z̄</em>) = <em>i</em>∂<sub><em>z̄</em></sub><em>ϕ</em>.</span></p>
+<p>In order to take the derivative of <span
+class="math inline">ln |<em>z</em>|<sup>2</sup></span> , we actually
+have to take the <strong>Wirtinger derivative</strong>, because this
+function isn't holomorphic (complex-differentiable) anywhere So <span
+class="math display"><em>J</em>(<em>z</em>) = ∑<sub><em>n</em> ≠ 0</sub><em>a</em><sub><em>n</em></sub><em>z</em><sup>−<em>n</em> − 1</sup> + <em>a</em><sub>0</sub><em>z</em><sup>−1</sup> = ∑<em>a</em><sub><em>n</em></sub><em>z</em><sup>−<em>n</em> − 1</sup></span>
+and <span
+class="math display"><em>J̄</em>(<em>z̄</em>) = ∑<em>ã</em><em>z̄</em><sup>−<em>n</em> − 1</sup></span></p>
+<p>Now we can find <span
+class="math inline"><em>θ</em>, <em>θ</em><sub><em>z</em></sub>, <em>θ</em><sub><em>z̄</em></sub></span>,
+by taking <span
+class="math inline"><em>d</em><sub><em>V</em></sub><em>ϕ</em> = <em>θ</em></span>
+and <span
+class="math inline"><em>d</em><sub><em>V</em></sub>(∂<sub><em>i</em></sub><em>ϕ</em>) = <em>θ</em><sub><em>i</em></sub></span>.
+Plugging things in, we can compute</p>
+<p><span
+class="math display">∫<sub><em>C</em></sub><em>d</em><sub><em>V</em></sub><em>η</em> = ∫<sub>|<em>z</em>| = <em>R</em></sub>(−<em>θ</em><sub><em>z</em><sup>*</sup></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em><sup>*</sup> + <em>θ</em><sub><em>z</em></sub> ∧ <em>θ</em> ∧ <em>d</em><em>z</em>)</span></p>
+<p>using residues.</p>
+<p>We end up finding as our symplectic form.</p>
+<p>Now, we define the Poisson bracket as usual: <span
+class="math display">{<em>f</em>, <em>g</em>} = <em>Ω</em>(<em>X</em><sub><em>f</em></sub>, <em>X</em><sub><em>g</em></sub>)</span></p>
+<p>We find <span
+class="math inline">{<em>a</em><sub><em>m</em></sub>, <em>a</em><sub>−<em>m</em></sub>} = <em>m</em></span></p>
+<p>Doing the canonical quantization yields <span
+class="math inline">[<em>a</em><sub><em>m</em></sub>, <em>a</em><sub>−<em>m</em></sub>] = <em>m</em></span>.
+We view <span
+class="math inline"><em>a</em><sub>−<em>m</em></sub> = <em>a</em><sub><em>m</em></sub><sup>†</sup></span></p>
+<p>We end up with the <strong>Heisenberg Lie algebra.</strong></p>
+<h2 id="space-of-solutions-and-the-modes">Space of solutions and the
+modes</h2>
+<p>Now let me deal with the ontological problem of what the <span
+class="math inline"><em>a</em><sub><em>m</em></sub></span> are.</p>
+<p>There's some space of all classical solutions to the EL equations,
+say <span class="math inline">𝒮</span> (this is the <strong>phase
+space</strong> ). Every point in this space is a function <span
+class="math inline"><em>ϕ</em><sub><em>p</em></sub>(<em>z</em>, <em>z̄</em>) ∈ 𝒮</span>.</p>
+<p>The <span
+class="math inline"><em>a</em><sub><em>m</em></sub> : 𝒮 → ℂ</span> take
+classical solutions and output their mth Fourier modes.</p>
+<p>The awesome thing is that <span
+class="math inline">{<em>a</em><sub><em>m</em></sub>, <em>ã</em><sub><em>m</em></sub>, <em>ϕ</em><sub>0</sub>}</span>
+form a <strong>coordinate system</strong> on <span
+class="math inline">𝒮</span> ! Not even local coordinates — they're
+<strong>global.</strong></p>
+<p><code class="verbatim">Making this rigorous:</code> Apparently this
+is pretty involved. The general way to do it is to use
+<strong>diffieties</strong> — they're basically algebraic geometry-style
+structures, but instead of taking a quotient that encodes setting a
+polynomial equal to zero (ie solving a polynomial equation), you cut out
+more general differential equation solutions.</p>
+<p>It looks pretty heavy, so I probably won't cover it</p>
+<h2 id="fock-space">Fock space</h2>
+<p>Once we have the quantized version of the theory, with <span
+class="math inline">[<em>a</em><sub><em>m</em></sub>, <em>a</em><sub><em>n</em></sub>] = <em>m</em><em>δ</em><sub><em>m</em>, −<em>n</em></sub></span>
+, we want to take a Fock space</p>
+<p>We're working with bosons here, so we get a bosonic Fock space
+defined by picking a vacuum state and annihilating it with all negative
+(or non-negative, based on convention) modes.</p>
+<p>I'll pick the negative modes to be the creation operators, which is
+the typical convention. So <span
+class="math display"><em>a</em><sub><em>n</em></sub>|0⟩ = 0</span> for
+all <span class="math inline"><em>n</em> ≥ 0.</span></p>
+<p>So we just define Fock space to be the vector space generated by
+<span
+class="math inline"><em>a</em><sub><em>n</em><sub>1</sub></sub><em>a</em><sub><em>n</em><sub>2</sub></sub>…<em>a</em><sub><em>n</em><sub><em>k</em></sub></sub>|0⟩ = |<em>n</em><sub>1</sub>, …, <em>n</em><sub><em>k</em></sub>⟩</span>
+with <span
+class="math inline">−1 ≥ <em>n</em><sub><em>k</em></sub> ≥ … ≥ <em>n</em><sub>1</sub></span></p>
+<p>This is now obviously a graded vector space. And we have an operator
+<span class="math display">$$
+L_{0} | n_{1} , \ldots , n_{k} \rangle = \sum_{i=1}^{k }n_{i} | n_{1} ,
+\ldots , n_{k} \rangle
+$$</span></p>
+<h2 id="state-operator-correspondence">State-operator
+correspondence</h2>
+<p>Now for every state, we have a way to assign it an operator, with a
+map denoted <span
+class="math inline"><em>Y</em> : <em>V</em> → <em>E</em><em>n</em><em>d</em>(<em>V</em>)[[<em>z</em>, <em>z</em><sup>−1</sup>]]</span>
+, where <span class="math inline"><em>V</em></span> is the Fock
+space.</p>
+<p>Each <span class="math inline"><em>Y</em>(<em>v</em>)</span> is a
+Laurent series in <span class="math inline"><em>z</em></span>, so we
+write <span
+class="math inline"><em>Y</em>(<em>v</em>, <em>z</em>)</span>, and we
+call each of these a <strong>field</strong> or <strong>vertex
+operator.</strong></p>
+<p><code class="verbatim">Fundamental fields:</code> <span
+class="math display"><em>Y</em>(<em>a</em><sub>−1</sub>|0⟩, <em>z</em>) = <em>J</em>(<em>z</em>) = ∑<sub><em>n</em> ∈ ℤ</sub><em>a</em><sub><em>n</em></sub><em>z</em><sup>−<em>n</em> − 1</sup></span></p>
+<p><span class="math display">$$
+Y( a_{-k} |0\rangle, z) = \dfrac{1}{(k-1)!} \partial_{z}^{k-1} J(z) =
+\sum_{n \in  \mathbb{Z}} (-1)^{k-1} a_{n} z^{-n+k}
+$$</span></p>
+<p><code class="verbatim">Composite states:</code> We end up with
+<strong>normal-ordered products.</strong></p>
+<p><span class="math display">$$Y(a_{-n_{1}} \ldots a_{-n_{k}}|0\rangle
+,z)= \prod_{i} \frac{1}{(n_{i}-1)! } \mathcal{N}(\partial
+_{z}^{n_{1}-1}J(z) \ldots \partial _{z}^{n_{k}-1}J(z))
+$$</span></p>
+<h2 id="axioms">Axioms</h2>
+<p>The last step (if we get this far in the presentation) will be to go
+over the axioms of vertex operator algebras.</p>
+<h3 id="vacuum">Vacuum</h3>
+<p><span
+class="math inline"><em>Y</em>(|0⟩, <em>z</em>) = <em>I</em><sub><em>V</em></sub></span>
+, the identity endomorphism in the constant part of the power series,
+and nothing of any other degree.</p>
+<p>And <span
+class="math inline"><em>Y</em>(<em>v</em>, <em>z</em>)|0⟩ ∈ <em>V</em>[[<em>z</em>]]</span>
+. So operators act smoothly on the vacuum, with no poles.</p>
+<h3 id="translation">Translation</h3>
+<p><span
+class="math inline">[<em>T</em>, <em>Y</em>(<em>v</em>, <em>z</em>)] = ∂<sub><em>z</em></sub><em>Y</em>(<em>v</em>, <em>z</em>)</span></p>
+<p><span class="math inline"><em>T</em>|0⟩ = 0</span></p>
+<p>This is the <strong>Virasoro mode</strong> <span
+class="math inline">$ T = L_{-1} = \dfrac{1}{2} \sum_{n \in \mathbb{Z}}
+a_{-n-1} a_{n}  $</span> . It generates infinitesimal translations</p>
+<h3 id="locality">Locality</h3>
+<p>This corresponds to radial ordering and Wick's theorem. The only
+singularities are finite-order poles</p>
+<p><span
+class="math inline">(<em>z</em> − <em>w</em>)<sup><em>N</em></sup>[<em>Y</em>(<em>u</em>, <em>z</em>), <em>Y</em>(<em>v</em>, <em>w</em>)] = 0</span>
+for sufficiently large <span class="math inline"><em>N</em></span>.</p>
+<h3 id="conformal-vector">Conformal vector</h3>
+<p>This is what defines a <strong>vertex operator algebra</strong>,
+rather than the more general notion of a vertex algebra (which only
+needs the first three)</p>
+<p><code class="verbatim">Stress-energy tensor:</code> This is <span
+class="math inline">$ T_{zz}(z) = \dfrac{1}{2} \mathcal{N} (J(z)
+J(z))  $</span>. We write it as a formal series <span
+class="math display"><em>T</em>(<em>z</em>) = ∑<sub><em>m</em> ∈ ℤ</sub><em>L</em><sub><em>m</em></sub><em>z</em><sup>−<em>m</em> − 2</sup></span></p>
+<p>where <span class="math inline">$ L_{m} = \dfrac{1}{2} \sum
+\mathcal{N}(a_{m-n} a_{n})  $</span> and normal ordering puts <span
+class="math inline"><em>n</em> &gt; 0</span> modes to the right of <span
+class="math inline"><em>n</em> &lt; 0</span> ones.</p>
+<p>We have <span class="math inline">$ L_{m \ne 0} = \dfrac{1}{2} \sum
+a_{m-n} a_{n}  $</span>, since the operators commute in this case. And
+<span class="math inline">$ L_{0} = \dfrac{1}{2} a_{0}^{2} +
+\sum_{n=1}^{\infty} a_{-n} a_{n} $</span> This zeroth order operator is
+called the <strong>chiral Hamiltonian.</strong> It measures the
+conformal weight (energy) of states.</p>
+<p>If you take the operator-state correspondence, the stress-energy
+tensor corresponds to the conformal vector <span class="math display">$$
+\omega = \dfrac{1}{2} a_{-1}^{2} |0 \rangle
+$$</span></p>
+<p><span
+class="math inline"><em>Y</em>(<em>ω</em>, <em>z</em>) = ∑<sub><em>n</em> ∈ ℤ</sub><em>L</em><sub><em>n</em></sub><em>z</em><sup>−<em>n</em> − 2</sup></span></p>
+<h2 id="virasoro-algebra">Virasoro algebra</h2>
+<p>The infinitesimal conformal transformations generate this Lie
+algebra</p>
+<p><span class="math inline">$ [L_{m} , L_{n}] = (m-n) L_{m+n} +
+\dfrac{c}{12} (m^{3} - m) \delta_{m, -n}  $</span></p>
 <h1 id="operator-product-expansion">Operator Product Expansion</h1>
 <p><span
-class="math display"><em>Y</em>(<em>a</em>,<em>z</em>)<em>b</em> = ∑<sub><em>n</em> ∈ ℤ</sub><em>a</em><sub><em>n</em></sub><em>b</em> <em>z</em><sup>−<em>n</em> − 1</sup></span></p>
+class="math display"><em>Y</em>(<em>a</em>, <em>z</em>)<em>b</em> = ∑<sub><em>n</em> ∈ ℤ</sub><em>a</em><sub><em>n</em></sub><em>b</em> <em>z</em><sup>−<em>n</em> − 1</sup></span></p>
 <p>Parameterized by moduli of punctured Riemann surfaces</p>
 <h2 id="modular-operads">Modular Operads</h2>
 </body>
