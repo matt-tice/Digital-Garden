@@ -1,0 +1,209 @@
+:PROPERTIES:
+:ID:       b7e02eef-fdb0-482d-9446-94a887d63772
+:END:
+#+title: cinematography
+#+filetags: :film:movies:images:
+
+* References
+
+
+
+* Summary
+
+Films are such a curious medium; they have features of photography, but also theatre.
+
+=Frames:= The individual still shots in the movie; whenever you pause, you're looking at a frame.
+
+* Photography
+
+Film is literally made of photographs --- 24 frames per second, for example.
+
+** Indexicality
+
+Unlike a painting, which is imagined by the artist, a photo or film frame is capturing something real in the world --- it's caused by light bouncing off of a real object in front of a lens.
+
+Photos and film act as a kind of *death mask*, capturing a real moment.
+
+=André Bazin:= 
+
+=Roland Barthes:= 
+
+** Framing
+
+=Rudolf Arnheim:= Both film and photography gain artistic merit by *limiting reality*, rather than creating or copying it. The artist chooses where the frame edge cuts off, the lens, the light and shadow, etc.
+
+** Time
+
+=Roland Barthes:= In /Camera Lucida/ he argues that a photograph, being frozen in time, asserts that something *has been.* Psychologically, in looking at the photo, you understand that the moment is gone. 
+
+=Christian Metz:= Cinema creates an *illusion of the present*. The movement tricks you into experiencing the film as if it's happening right now
+
+** Movement
+
+=Susan Sontag:= Photography is slicing out a single moment, and freezing it into a physical object you can hold
+
+=Andrei Tarkovsky:= Filmmaking is *sculpting in time*. Its essence is isn't individual images, but rather the passage of time inside of the shot
+
+=Gilles Deleuze:= Cinema doesn't just show static images moving quickly, it is able to actually capture continuous action
+
+** Meaning
+
+=Henri Cartier-Bresson:= A photo has to contain all of the information inherently in itself --- the *decisive moment* 
+
+=Segei Eisenstein:= 
+
+=Leave Kuleshov:= 
+
+A single film frame is *incomplete*. It's a raw building block. The collision between shots is where cinema happens; in the *juxtaposition* 
+
+
+** Control
+
+=Photographs:= Give agency to the viewer; you can look at it at your own pace
+
+=Siegfried Kracauer:= Control the pace of time, forcing the viewer to watch things at a specified pace
+
+** Framing
+
+*** André Bazin
+
+=Centripetal:= Photos and paintings pull the viewers' eyes *inward*; the value is what's inside of the frame.
+
+=Centrifugal:= A movie, instead acts like a *window* out to a larger world. Characters get to constantly move in and out of the shot, which creates the impression that there's a world outside of the frame
+
+* Composition
+
+How elements are arranged inside a frame
+
+** Size
+
+*** Wide shots
+
+Establish geography
+
+=Perception:= Can make characters feel small or isolated
+
+*** Close ups
+
+=Perception:= Intimacy; allow the audience to notice subtle momentary shifts in the characters' emotions
+
+** Angles
+
+*** Low (looking up)
+
+Makes a character seem powerful, threatening, heroic
+
+*** High (looking down)
+
+Makes a character seem small, vulnerable, or trapped
+
+*** Dutch angle (tilted)
+
+Signals unease or chaos
+
+** Symmetry
+
+*** Rule of thirds
+
+** Frame within a frame
+
+Shooting characters through doorways, windows, or mirrors
+
+=Perception:= Entrapment, secrecy, voyeurism.
+
+* Lighting and contrast
+
+** Key
+
+*** High key
+
+Bright, very few shadows. Used in comedies and upbeat films.
+
+*** Low key
+
+Uses deep shadows and high contrast. Used in horror, thrillers, and film noir
+
+** Softness
+
+*** Hard
+
+Sharp, harsh shadows create tension or grit.
+
+
+*** Soft
+
+Diffused light like an overcast sky. Creates warmth, romance, and beauty
+
+* Camera movement
+
+** Static
+
+Makes you feel like an objective observer
+
+** Dolly
+
+Tracking shots. Controlled and cinematic. 
+
+Slow push in signals a major realization, rising dread, or emotional weight
+
+** Handheld
+
+The organic shake of the camera places the viewer into the action, creating a documentary-style realism, urgency, or panic
+
+** Zoom
+
+A dolly physically moves the camera through space, while a zoom magnifies the images
+
+A dolly changes the background as it moves, whereas the zoom maintains the same image
+
+* Lenses and focus
+
+** Wide-angle
+
+Exaggerate space and depth
+
+Makes rooms look larger and facial expressions more noticeable when close to a face
+
+Great for energetic movement and isolation
+
+** Telephoto
+
+Flatten and compress space. Make backgrounds look closer.
+
+Create a sense of claustrophobia or detachment
+
+** Depth of field
+
+Shallow focus *blurs the background* --- you only see the subject.
+
+Deep focus keeps everything sharp in both the background and foreground. It lets your eye wander 
+
+** Rack focus
+
+Sudden shift from the foreground to the background
+
+Acts as a way of connecting to pieces of information
+
+* Colours
+
+** Temperature
+
+=Warm:= Evoke nostalgia, safety, or heat
+
+=Cool:= Isolation, sadness, detachment
+
+** Palettes
+
+=Orange and teal:= Modern blockbusters. Skin tones pop against cool backgrounds
+
+* Editing
+
+** Shot length
+
+*** Short
+
+Fast cuts introduce adrenaline, confusion, and energy
+
+*** Long
+
+Build tension and showcase choreography

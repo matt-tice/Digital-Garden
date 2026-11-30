@@ -15,13 +15,30 @@
 
 ** Characteristic of a field
 
+Let \( k \) be a field. The characteristic of \( k \) is the smallest positive number \( n \) such that \( n 1 = 0 \). If there is no such number, we say that \( k \) has characteristic zero.
+
+*** Notes
+
+=Prime:= Positive characteristics are always prime, since if we have \( (a b) 1 = 0 \) we can write this as \( (a 1) (b 1)  = 0\). Then since \( k \) is an integral domain, this implies that \( a1 = 0 \)  or \( b1 = 0 \), contradicting minimality.
+
+
 ** Field extensions
 
 A field extension is a pair of fields \( k \leq F \), where \( k \) is a subfield of \( F \). The field \( F \) is called an *extension* of \( k. \)
 
 *** Notes
 
-\( F \) is a vector space over \( k \). 
+Given a field extension, \( k \leq F \), \( F \) becomes a \( k \)-algebra.
+
+** Algebraic element
+
+Let \( A \) be an associative algebra over a ring \( R \). An element \( a \in  A \) is *algebraic* (over \( R \) ) if there is a polynomial \( p(x) \in R[x] \) such that \( p(a) = 0 \in A. \)
+
+Elements that are not algebraic are called *transcendental.* 
+
+** Algebraic extension
+
+A field extension \( k \leq F \) is called *algebraic* if every element is algebraic over \( k. \)
 
 ** Degree of extension
 
@@ -30,6 +47,61 @@ Let \( k \leq F \) be a field extension. Then the dimension of \( F \) as a vect
 [F : k]
 \]
 
+We call an extension finite or infinite, based on the degree of the extension.
+
+
+** Simple extension
+
+Let \( k \leq F \) be a field extension. A *simple extension* is an extension \( k \leq k(\alpha ) \leq F\), for an \( \alpha \in F \), where 
+\[
+k(\alpha ) = \bigcap_{K' \leq F \mid k \cup \alpha \subseteq K'} K'
+\]
+
+where we're taking the intersection of all subfields of \( F \) that contain both \( k \) and \( \alpha . \)
+
+*** Kronecker's simple extension
+
+Let \( k \) be a field. For any irreducible polynomial \( p(x) \in  k[x] \), the quotient \( k[x] / \langle p(x) \rangle \)  is a simple field extension of \( k \) where we've adjoined the root \( x + I. \)
+
+
+
+** Splitting field
+
+Let \( p(x) \in k[x] \) be a polynomial. A *splitting field* of \( p(x) \) is is a field extension \( k \leq F \) such that 
+
+        1. \( p(x) = p_{n}  (x - a_{1}) \ldots (x - a_{n}) \) with \( p_{n} \in  k \) and \( a_{i} \in F \)
+        2. \( F = k(a_{1}, \ldots , a_{n}) \)
+
+** Algebraic closure
+
+
+** Irreducible polynomials
+
+A polynomial \( p(x) \in  k[x] \) over a field \( k \) is called *irreducible* if \( p(x) = f (x) g(x) \) with \( f,g \in  k[x] \) implies that \( f(x) = 1 \) or \( g(x) = 1. \)
+
+** Minimal polynomials
+
+Let \( k \leq F \) be a field extension. The minimal polynomial of \( \alpha \in F \) is the monic polynomial \( m_{\alpha }(x) \in k[x] \) of smallest degree such \( m_{\alpha } (\alpha ) = 0. \)
+
+** Normal extensions
+
+An extension \( k \leq F \) is called *normal* if every irreducible polynomial \( p(x) \in  k[x] \) that has a root in \( F \) splits in \( F \).
+
+*** Intuition
+
+Normal extensions introduce a certain degree of rigidity into your field --- every polynomial in \( k[x] \) either has no roots in the extension, or all of them.
+
+You can think of it something like how a complex analytic function (which is equivalent to complex differentiable) is either going to be not uniformly zero on any open set, or is identically zero.
+
+** Separable extensions
+
+An algebraic extension \( k \le F \) is *separable* if for all \( a \in F \), the minimal polynomial \( m_{a}(x) \in  k[x] \) has no repeated roots.
+
+*** Intuition
+
+The reason we want this is because automorphisms on the extension \( F \) can move roots around, but if we have repeated roots, this limits the number of symmetries available.
+
+** Galois extensions
 
 * Theorems
 
@@ -44,11 +116,103 @@ If \( I \) is any non-zero ideal, we can find \( x \in I \). Then since \( I \) 
 
 ** Characteristic is zero or prime
 
+Let \( k \) be a field. Then the characteristic of \( k \) is either zero or a prime.
+
+*** Proof
+
+Let \( \operatorname{char} k > 0 \). If we have \( (a b) 1 = 0 \) we can write this as \( (a 1) (b 1)  = 0\). Then since \( k \) is an integral domain, this implies that \( a1 = 0 \)  or \( b1 = 0 \), contradicting minimality. So we must have that the characteristic is prime.
+
+** Finite extensions are algebraic
+
+Let \( k \leq F \) be a field extension. If \( [F : k] < \infty \) then every element \( \alpha \in F \) is a root of some polynomial \( f \in k[x] \).
+
+In other words, every element in a finite extension is algebraic.
+
+*** Proof
+
+Let \( F \) be a finite-dimensional extension. Then for any \( \alpha \in F \) we have that \( \left\{ 1, \alpha , \alpha^{2} , \ldots  \right\} \) must be linearly dependent. So we have some coefficients \( c_{i} \) with 
+\[
+\sum_{i=0}^{N} c_{i} \alpha^{i} = 0
+\]
+for some \( N \).
+
+
+
 ** Field extension characterization
 
-Let \( k \leq F \) be a field extension. Thne \( [F: k] = 1 \) if and only if \( F \simeq  k \).
+Let \( k \leq F \) be a field extension. Then \( [F: k] = 1 \) if and only if \( F \simeq  k \).
 
-** Primitive element theorem.
+** Primitive element theorem
+
+
+** Uniqueness of extensions
+
+** Tower law
+
+Let \( k_{0} \leq k_{1} \leq \ldots  \leq k_{n} \) be extensions. Then
+\[
+[k_{n}:k_{0}] = \prod_{i=1}^{n} [k_{i}:k_{i-1}] 
+\]
+
+In particular, if any of the intermediate extensions is infinite, the extension \( [k_{n} : k_{0}] \) is infinite.
+
+*** Proof
+
+This follows from induction once we show it holds for three fields. So take \( k \leq E \leq F \). 
+
+
+
+** Existence and uniqueness of minimal polynomials
+
+Let \( k \leq F \) be a field extension. Then for any \( \alpha \in F \), the minimal polynomial exists if and only if \( \alpha  \) is algebraic over \( k \) 
+
+Furthermore, if the minimal polynomial exists, it is unique.
+
+*** Proof
+
+=If transcendental:= By definition, there is no polynomial in \( k \) with \( \alpha  \) as a root, so there is no minimal polynomial.
+
+=If algebraic:= 
+
+=Uniqueness:= Let \( p(x), q(x) \) be monic polynomials of minimal degree \( n \) having  \( \alpha  \)  as a root. Then \( r(x) = p(x) - q(x) \) will have degree less than \( p, q \) because their highest order terms are both \( x^{n} \). And \( r(\alpha ) = p(\alpha ) - q(\alpha ) = 0 - 0 = 0. \) Since we're working over a field, we can always stretch \( r \) so that it's monic, as long as it has a non-zero highest order term. This would break minimality of the degree of the minimal polynomial. So we must have \( r(x) = 0 \).
+
+** Splitting fields existence and uniqueness
+
+Every polynomial \( p(x) \in  k[x] \) with \( \deg p = n \) has a splitting field \( E \) with \( [E: k] \leq n! \). And if \( E_{1}, E_{2} \) are both splitting fields of the same polynomial, then \( E_{1} \cong E_{2} \) by an isomorphism that fixes \( k. \) 
+
+
+** Finite normal \( = \) finite splitting
+
+Let \( k \leq F \) be a finite extension. Then this is a normal extension if and only if it's a splitting field for some \( p(x) \in  k[x] \).
+
+*** Proof
+
+=If splitting:= Let \( p(x) \) be the polynomial that defines the splitting field. And write \( F = k(a_{1} ,\ldots, a_{n}) \). Let \( f(x) \in k[x] \) be any other polynomial with a root \( \alpha \in F \). 
+
+Since \( \alpha \in F = k(a_{1}, \ldots , a_{n}) \), we have that 
+
+=If normal:= 
+
+** Algebraically closed irreducible
+
+Let \( p(x) \in  k[x] \) be irreducible, where \( k \) is algebraically closed. Then \( \deg p(x) = 1 \).
+
+*** Proof
+
+** Separable test
+
+A polynomial \( p(x) \in k[x] \) has repeated roots if and only if \( p(x) \) and \( p'(x) \) (its formal derivative) share a root.
+
+*** Proof
+
+
+
+** Finite extensions over \( \operatorname{char} 0 \)
+
+Let \( k \) have characteristic zero. Then every finite extension \( k \leq F \) is separable.
+
+*** Proof
+
 
 * Examples
 
@@ -61,3 +225,10 @@ Let \( k \leq F \) be a field extension. Thne \( [F: k] = 1 \) if and only if \(
 ** Finite fields
 
 Let \( F_{p} = \mathbb{Z}/p \mathbb{Z} \) be the integers mod \( p \), for a prime \( p. \) This forms a field.
+
+** Infinite algebraic exension
+
+Consider adding in a square root of every prime to the rationals.
+\( \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5}, \ldots ) \)
+
+This is an algebraic field extension, but it's infinite-dimensional 

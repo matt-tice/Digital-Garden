@@ -2,7 +2,7 @@
 :ID:       93284ca9-8727-4521-bb15-12fde784b553
 :END:
 #+title: Niger
-#+filetags: :Politics:Sahel:
+#+filetags: :Politics:Sahel:w_africa:
 
 
 * References
@@ -10,9 +10,146 @@
 
 * Summary
 
+* Culture
+
+The northern part of Niger is shaped by the nomadic culture of North Africa, while the southern part of the country is influenced by West African settled agricultural societies.
+
+** North
+
+The Sahara and northern Sahel can't support large-scale rain-fed farming. Populations rely on semi-nomadic pastoral lifestyles
+
+=Livestock:= Camels, goats, sheep. 
+
+=Oases:= People in the north manage irrigated desert oases
+
+=Hospitality:= 
+
+=Tuareg:= 
+
+=Toubou:= 
+
+** South
+
+The reliable summer rain allows sedentary farming.
+
+=Hausa:= Over half of Niger's population. 
+
+=Zarma-Songhai:= 
+
+=Kanuri:= Live near Lake Chad.
+
+=Banco:= Timber is scarce. In order to combat the extreme heat during the day, people build earthen architecture, made from mud brick called *banco*. The walls have to be replaced after each rainy season
+
+=Toron:= Wooden poles that jut out of buildings, serving as built-in scaffolding for replastering walls after the seasonal rains.
+
+** Fulani
+
+=Fulani:= Semi-nomadic cattle herders that migrate seasonally across the Sahel, linking the northern pastures and southern farmlands. 
+
+** Clothes
+
+Loose, flowing garments trap cool air and block ultraviolet radiation. 
+
+=Tuareg:= Men wear the *tagelmust.* An indigo-died cotton turban and veil. It shields their face from the blowing sand and Harmattan winds. It ended up becoming a symbol of *modesty and identity.* 
+
+** Seasons
+
+The rainy season goes from June to September, and dictates particular culture moments. 
+
+=Cure Salée:= (Salt Cure) A festival at the end of the rainy season, near In-Gall. Tuareg and Wodaabe herders gather to let livestock graze on mineral-rich pastures. They celebrate with camel races, music and courtship dances
+
+=Guérewol:= 
+
+** Food
+
+Wheat and rice require too much water to grow outside of the Niger River valley. The national diet centers on *millet* bounded into thick porridges (*tuwo*) or blended with yogurt to make *fura* (which is a cooling drink that helps with the extreme heat)
+
+** Language
+
+Niger has influence from North Africa, and the Middle East, and coastal West Africa. 
+
+=Hausa:= The main lingua franca in the south.
+
+=Zarma:= Dominates the capital, Niamey.
+
+=Tamasheq:= Spoken in the north
+
+** Islam
+
+Unites over 95% of the population.
+
 * Economics
 
-* Relationships
+** Mining
+
+*** Uranium
+
+** Energy
+
+Niger depends heavily on imported electricity through transmission lines from hydroelectric power in Nigeria
+
+* Education
+
+* Geography
+
+The largest landlocked country in west africa.
+
+=Sahara desert:= Roughly *80% of the country* is covered in the Sahara desert. The desert can go *years without rain*. It blocks travel over land through the north. So Niger relies on its southern neighbours
+
+=Sahel:= The bottom of the Sahara transitions into the Sahel: a semi-arid belt of grasslands, scrub and savanna. This holds the majority of Niger's arable land and population.
+
+=Temperature:= One of the hottest countries in the world. Daytime temperatures regularly exceed 40C from March to June. 
+
+
+** North
+
+=Algeria:= Bordering in the northwest
+
+=Libya:= A small border in the northeast
+
+=Harmattan winds:= Blow from the northeast. 
+
+** East
+
+=Chad:= 
+
+** South
+
+=Nigeria:= 1500km border
+
+=Lake Chad:= located in the southeastern corner where Niger meets with Nigeria, Chad, and Cameroon. A very shallow lake, which fluctuates with the seasonal rains.
+
+=Benin:= A small border in the southwest
+
+
+=Burkina Faso:= Small border in the southwest
+
+=Niger River:= Sits right by the border with Burkina Faso. It's the lowest elevation in the country at 200m. It has *hydroelectric* power at the *Kandadji dam*, which has faced years of construction delays and political disruptions. 
+
+=Niamey:= The capital and largest city. Sits right near the border with Bukina Faso, on the banks of the Niger River.
+
+
+** West
+
+=Mali:= 
+
+** Center
+
+=Aïr mountains:= $80,000 km^{2}$. Nine circular *granite* massifs and extinct volcanic peaks. Contains Niger's highest peak, *Mont Idoukal-n-Taghès* at 2022m. These create the /Sahelian island/ in the middle of the Sahara. They generate local rainfall, creating an oasis in the desert. 
+
+The surrounding plateau is around 500m to 900m in elevation
+
+=Rain:= The rainfall from the Aïr mountains is seasonal and brief. There is *no hydroelectric power* associated with them. There are no permanent rivers. There are *violent flash floods* in the summer. 
+
+=Evaporation:= Any surface reservoir quickly loses massive water from evaporation and gets filled by sand and granite sediment washed down from the mountains.
+
+=Granite:= The granite of the mountains *can't absorb the rain* --- instead it runs off into *koris/wadis* (dry sandry riverbeds). This water collects in rock basins called *gueltas* (like the year-round watering hole of Timia). The water is used by the Tuareg to farm dates, citrus, and grains, and maintain livestock
+
+=Tuareg:= The Tuareg people have the Aïr mountains as their homeland.
+
+=Ténéré desert:= Sits in the rainshadow of the Aïr mountains. 
+
+* Politics
 
 * Military
 
@@ -20,3 +157,54 @@
 
 US finishes withdrawing its forces
 - abandons key drone and intelligence hubs
+
+* Relationships
+
+** Algeria
+
+=Security:= Algeria plays a key role in regional security
+
+=Gas pipeline:= There are talks about a trans-Saharan gas pipeline with Niger, Algeria, and Nigeria.
+
+** Benin
+
+=Port of Cotonou:= Historically up to *80%* of Niger's trade went through this port. 
+
+=Niger-Benin Oil Pipeline := Carries crude from Niger's Agadem oilfields to the atlantic ocean
+
+=Coup:= There's been a lot of diplomatic friction since Niger's coup in 2023. This led to border closure and pipeline blockades.
+
+** Burkina Faso
+
+=AES:= (Alliance of Sahel States) A mutual economic and defense federation. All three of Niger, Burkina Faso, and Mali are landlocked Sahel states that are ruled by military governments, dealing with terrorist threats. The three countries left ECOWAS and launched a joint 5000 troop military force to fight Islamic insurgencies in the area. 
+
+=Passports:= The AES introduced biometric passports and customs duties. 
+
+=Trade:= Niger routes goods through Burkina Faso to reach coastal ports like Lomé in Togo. This is a long journey and plagued by militant attacks.
+
+** Chad
+
+Niger and Chad have very similar geography and economic and security challenges. They cooperate on military operations around the Lake Chad area. 
+
+=Water:= 
+
+** Libya
+
+Southern Libya is dealing with heavy instability, restricting Niger's trade through its Mediterranean ports.
+
+** Mali
+
+=AES:= (Alliance of Sahel States) A mutual economic and defense federation. All three of Niger, Burkina Faso, and Mali are landlocked Sahel states that are ruled by military governments, dealing with terrorist threats
+
+
+** Nigeria
+
+Niger and Nigeria are very culturally similar. They share linguistic ties (Hausa).
+
+=Ports:= Since the disputes with Benin, Niger has turned to Nigeria as its main source of ports. 
+
+=Kamba:= 
+
+=Lagos:= 
+
+=Security:= Niger and Nigeria rely on joint security to try to protect the Lake Chad area.

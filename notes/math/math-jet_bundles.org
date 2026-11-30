@@ -13,6 +13,19 @@
 
 * Definitions
 
+** Action of differential forms
+
+\( dx^{i} (f_{\mu } (x) \partial^{\mu}) = f_{i}(x)  \)
+
+\( dx^{i} \otimes dx^{j} (f, g) = dx^{i} (f) dx^{j} (g) = f_{i} (x) g_{j} (y) \)
+
+\( dx^{i} \wedge dx^{j} = dx^{i} \otimes dx^{j} - dx^{j} \otimes dx^{i}  \)
+
+In general
+
+
+
+
 ** Local sections of a bundle
 
 Let \(\pi : E \rightarrow M \) be a fiber bundle. A local section of the bundle is a pair \((U, f)\), where \(U \subseteq M\) is an open set and \(f: U \rightarrow E\) is a section of the bundle:
@@ -227,6 +240,22 @@ We interpret elements of \(\Omega^{0, q}\) as taking in infinitesimal variations
 
 
 
+** Interior product
+
+Let \( \Omega(M) \) be the differential forms on a manifold \( M. \) The *interior product* with respect to a vector field \( X: M \rightarrow TM \) is the map \( \zeta_{v} : \Omega^{p} (M) \rightarrow \Omega^{p-1} (M) \) is defined by 
+
+\[
+\zeta_{v} (\omega) (w_{1}, \ldots , w_{p-1}) = \omega (v, w_{1} , \ldots , w_{p-1})
+\]
+
+*** Notes
+
+On one forms, we have \( \zeta_{v}(\omega ) (1) = \omega (v) \)
+
+A general vector field looks like (in local coordinates) \( w = w_{\mu }(x) \partial^{\mu } \)
+
+So \( \zeta_{v} (dx^{1} \wedge \ldots \wedge dx^{n})[w_{1}, \ldots , w_{n-1}] =   \)
+
 ** Source form
 
 Source forms are elements of \(\Omega^{n,1}\) that have no contact forms of shape \(\theta_{I}\) for \(|I| > 0\).
@@ -237,6 +266,37 @@ Source forms are elements of \(\Omega^{n,1}\) that have no contact forms of shap
 Given a Langragian \(L dx^{1} \ldots dx^{n}\), the vertical differential has a unique decomposition into 
 
 * Theorems
+
+** Peeling off an index
+
+*** Proof
+
+\( d_{H} \theta_{I} = d x^{j} \wedge \theta_{Ij} \)
+
+=Contraction:= We consider the interior product \( \zeta_{\partial_{\mu }} \)
+
+We have
+ \( \zeta_{\partial_{\mu }} (dx^{1} \wedge  \ldots \wedge dx^{n})[w_{1}, \ldots , w_{n-1}] =  \)
+
+\( vol_{\mu} =  \zeta_{\partial_{\mu }} vol = (-1)^{\mu -1} (dx^{1} \wedge  \ldots \wedge dx^{n} )_{\ne \mu } \)
+In particular, \( dx^{\mu} \wedge vol_{\mu } = vol \)
+
+\( d_{H}( f \theta_{I} \wedge vol_{\mu }) = \partial_{i} f dx^{i} \wedge \theta_{I} \wedge vol_{\mu} +  f dx^{j} \wedge \theta_{Ij} \wedge vol_{\mu } \)
+
+Since \( vol_{\mu } \) contains all of the \( dx^{i}  \) except for \( \mu   \), taking the wedge with \( dx^{i}  \) will kill it, unless \( i = \mu   \). So we have 
+\[
+\partial_{\mu } f dx^{\mu } \wedge \theta_{I} \wedge vol_{\mu} +  f dx^{\mu } \wedge \theta_{I\mu} \wedge vol_{\mu} 
+\]
+Which is then
+\[
+d_{H}( f \theta_{I} \wedge vol_{\mu }) = - \partial_{\mu } f \theta_{I} \wedge vol -  f \theta_{I\mu} \wedge vol
+\]
+
+So now we can write
+\[
+f \theta_{I, \mu} \wedge vol = - d_{H}( f \theta_{I} \wedge vol_{\mu }) - \partial_{\mu } f \theta_{I} \wedge vol
+\]
+and use that to reduce the powers that show up in \( \theta_{I}  \), so we end up with just \( \theta   \)
 
 * Examples
 
@@ -260,7 +320,7 @@ In order to take the first variation, we apply the vertical differential.
 d_{V} \mathcal{L} = ( \dfrac{\partial  L}{\partial  u} \theta + \dfrac{\partial L}{\partial u_{x}} \theta_{x}) \wedge  dx
 \]
 
-Now we define \(\eta = \dfrac{\partial L}{\partial u_{x}} \theta_{x} \in \Omega^{0,1} \)
+Now we define \(\eta = \dfrac{\partial L}{\partial u_{x}} \theta \in \Omega^{0,1} \)
 
 $d_{H} (\theta_{I}^{\alpha} ) = dx^{i} \wedge  \theta_{Ii}^{\alpha}$
 \[

@@ -18,7 +18,29 @@
 
 * Theorems
 
-** Weak Nullstellensatz
+** Zorn's lemma on maximal ideals
+
+Let \( R \) be a ring with unity. Then every ideal is contained inside of a maximal (proper) ideal. 
+
+*** Proof
+
+Let \( I \) be an ideal and take \( \mathcal{P} \)  to be the set of all proper ideals that contain \( I \). 
+
+=Zorn's lemma:= Given any chain in \( \mathcal{P} \),  \( I \subseteq I_{1} \subseteq \ldots  \) we can take the union
+\[
+U = \bigcup_{i} I_{i}
+\].
+
+This is an upper bound on the chain. It's non-empty since it contains \( I \). It's an ideal because if \( x \in U  \) then \( x \in  I_{j} \) for some \( j. \) Then for any \( r \in  R \), we have \( rx , xr \in  I_{j} \subseteq U \), since \( I_{j} \) is an ideal. 
+
+Similarly, \( U \) if we take \( x,y, U \), we have \( x \in I_{j} \) , \( y \in I_{k} \). Without loss of generality, say \( j \leq k \). So \( x,y \in  I_{k} \). Then \( x - y \in  I_{k} \subseteq U \).
+
+Thus \( U \) is an ideal. And it's proper because if \( 1 \in  U \) then we would have \( 1 \in  I_{j} \) for some \( j \), but each \( I_{j} \) is proper by assumption. Thus \( U \in  \mathcal{P} \). So we can apply Zorn's lemma: there is a maximal element of \( \mathcal{P} \).
+
+So there is a maximal proper ideal containing \( I. \)
+
+
+** TODO Weak Nullstellensatz
 
 Let \( k \) be algebraic closed, and take a finite collection of polynomials \( f_{1,} \ldots , f_{m} \in k[x_{1}, \ldots , x_{n}]  \). Then there is a simultaneous solution \( v \) with \( f_{i}(v) = 0 \) for all \( i \) if and only if \( \langle f_{1}, \ldots , f_{m} \rangle\subsetneq k[x_{1} \ldots x_{n}] \) is a proper ideal
 
@@ -26,7 +48,14 @@ Let \( k \) be algebraic closed, and take a finite collection of polynomials \( 
 
 Say all \( f_{i}(v) = 0\). Then if \( 1 \in \langle f_{1}, \ldots , f_{m} \rangle \), we would have \( 1 = \sum_{i} f_{i} (x) g_{i} (x) \). So \( 1 = \sum_{i} f_{i}(v) g_{i} (v) = 0 \). Since this isn't possible, we must have \( 1 \neq \langle f_{1}, \ldots, f_{m} \rangle \), so this is a proper ideal.
 
-And if this is a proper ideal, then 
+Now let \( I = \langle f_{1} , \ldots , f_{m} \rangle \) be a proper ideal. By Zorn's lemma, it is contained in a maximal ideal \( M. \)
+
+We take \( k[x_{1}, \ldots , x_{n}] / M \), which is a field. Since it's a quotient of a polynomial algebra, it's finitely generated. Then by Zariski's lemma, it is a finite algebraic extension of \( k \). 
+
+But \( k \) is algebraically closed. So we have \( k \cong k[x_{1}, \ldots , x_{n}] / I \).
+
+
+
 
 ** Strong Nullstellensatz
 
@@ -40,13 +69,19 @@ Every maximal of ideal of \( k[x_{1}, \ldots , x_{n}] \) is of the form \( \lang
 
 Let \( M \) be a maximal ideal 
 
-** Zariski's lemma
+** TODO Zariski's lemma
 
-Let \( k \) be a field that is finitely generated as a \( k \)-algebra. Then \( k \) is a finite algebraic extension of \( k. \) In other words, \( k \) is a finite-dimensional vector space over \( k. \)
+Let \( F \) be a field that is finitely generated as a \( k \)-algebra. Then \( F \) is a finite algebraic extension of \( k. \) In other words, \( F \) is a finite-dimensional vector space over \( k. \)
 
 *** Proof
 
-=Finitely generated:= This means that \( k \cong k[x_{1}, \ldots , x_{n}] / I \)
+=Finitely generated:= This means that \( F \cong k[x_{1}, \ldots , x_{n}] / I \). We view this as a field extension by the injection
+\[
+\phi : k \rightarrow F
+\]
+\( \phi (1) = 1 \).
+
+Since \( F \) is a field, \( I \) is a maximal ideal.
 
 
 ** Jacobson
