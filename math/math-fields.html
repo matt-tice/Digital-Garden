@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>fields</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">fields</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<h1 id="definitions">Definitions</h1>
+<h2 id="characteristic-of-a-field">Characteristic of a field</h2>
+<p>Let <span class="math inline"><em>k</em></span> be a field. The
+characteristic of <span class="math inline"><em>k</em></span> is the
+smallest positive number <span class="math inline"><em>n</em></span>
+such that <span class="math inline"><em>n</em>1 = 0</span>. If there is
+no such number, we say that <span class="math inline"><em>k</em></span>
+has characteristic zero.</p>
+<h3 id="notes">Notes</h3>
+<p><code class="verbatim">Prime:</code> Positive characteristics are
+always prime, since if we have <span
+class="math inline">(<em>a</em><em>b</em>)1 = 0</span> we can write this
+as <span class="math inline">(<em>a</em>1)(<em>b</em>1) = 0</span>. Then
+since <span class="math inline"><em>k</em></span> is an integral domain,
+this implies that <span class="math inline"><em>a</em>1 = 0</span> or
+<span class="math inline"><em>b</em>1 = 0</span>, contradicting
+minimality.</p>
+<h2 id="field-extensions">Field extensions</h2>
+<p>A field extension is a pair of fields <span
+class="math inline"><em>k</em> ≤ <em>F</em></span>, where <span
+class="math inline"><em>k</em></span> is a subfield of <span
+class="math inline"><em>F</em></span>. The field <span
+class="math inline"><em>F</em></span> is called an
+<strong>extension</strong> of <span
+class="math inline"><em>k</em>.</span></p>
+<h3 id="notes-1">Notes</h3>
+<p>Given a field extension, <span
+class="math inline"><em>k</em> ≤ <em>F</em></span>, <span
+class="math inline"><em>F</em></span> becomes a <span
+class="math inline"><em>k</em></span>-algebra.</p>
+<h2 id="algebraic-element">Algebraic element</h2>
+<p>Let <span class="math inline"><em>A</em></span> be an associative
+algebra over a ring <span class="math inline"><em>R</em></span>. An
+element <span class="math inline"><em>a</em> ∈ <em>A</em></span> is
+<strong>algebraic</strong> (over <span
+class="math inline"><em>R</em></span> ) if there is a polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>R</em>[<em>x</em>]</span>
+such that <span
+class="math inline"><em>p</em>(<em>a</em>) = 0 ∈ <em>A</em>.</span></p>
+<p>Elements that are not algebraic are called
+<strong>transcendental.</strong></p>
+<h2 id="algebraic-extension">Algebraic extension</h2>
+<p>A field extension <span
+class="math inline"><em>k</em> ≤ <em>F</em></span> is called
+<strong>algebraic</strong> if every element is algebraic over <span
+class="math inline"><em>k</em>.</span></p>
+<h2 id="degree-of-extension">Degree of extension</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. Then the dimension of <span
+class="math inline"><em>F</em></span> as a vector space over <span
+class="math inline"><em>k</em></span> is called the
+<strong>degree</strong> of the extension, and is denoted <span
+class="math display">[<em>F</em> : <em>k</em>]</span></p>
+<p>We call an extension finite or infinite, based on the degree of the
+extension.</p>
+<h2 id="simple-extension">Simple extension</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. A <strong>simple extension</strong> is an extension
+<span
+class="math inline"><em>k</em> ≤ <em>k</em>(<em>α</em>) ≤ <em>F</em></span>,
+for an <span class="math inline"><em>α</em> ∈ <em>F</em></span>, where
+<span
+class="math display"><em>k</em>(<em>α</em>) = ⋂<sub><em>K</em><sup>′</sup> ≤ <em>F</em> ∣ <em>k</em> ∪ <em>α</em> ⊆ <em>K</em><sup>′</sup></sub><em>K</em><sup>′</sup></span></p>
+<p>where we're taking the intersection of all subfields of <span
+class="math inline"><em>F</em></span> that contain both <span
+class="math inline"><em>k</em></span> and <span
+class="math inline"><em>α</em>.</span></p>
+<h3 id="kroneckers-simple-extension">Kronecker's simple extension</h3>
+<p>Let <span class="math inline"><em>k</em></span> be a field. For any
+irreducible polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>,
+the quotient <span
+class="math inline"><em>k</em>[<em>x</em>]/⟨<em>p</em>(<em>x</em>)⟩</span>
+is a simple field extension of <span
+class="math inline"><em>k</em></span> where we've adjoined the root
+<span class="math inline"><em>x</em> + <em>I</em>.</span></p>
+<h2 id="splitting-field">Splitting field</h2>
+<p>Let <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+be a polynomial. A <strong>splitting field</strong> of <span
+class="math inline"><em>p</em>(<em>x</em>)</span> is is a field
+extension <span class="math inline"><em>k</em> ≤ <em>F</em></span> such
+that</p>
+<ol>
+<li><span
+class="math inline"><em>p</em>(<em>x</em>) = <em>p</em><sub><em>n</em></sub>(<em>x</em> − <em>a</em><sub>1</sub>)…(<em>x</em> − <em>a</em><sub><em>n</em></sub>)</span>
+with <span
+class="math inline"><em>p</em><sub><em>n</em></sub> ∈ <em>k</em></span>
+and <span
+class="math inline"><em>a</em><sub><em>i</em></sub> ∈ <em>F</em></span></li>
+<li><span
+class="math inline"><em>F</em> = <em>k</em>(<em>a</em><sub>1</sub>, …, <em>a</em><sub><em>n</em></sub>)</span></li>
+</ol>
+<h2 id="algebraic-closure">Algebraic closure</h2>
+<h2 id="irreducible-polynomials">Irreducible polynomials</h2>
+<p>A polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+over a field <span class="math inline"><em>k</em></span> is called
+<strong>irreducible</strong> if <span
+class="math inline"><em>p</em>(<em>x</em>) = <em>f</em>(<em>x</em>)<em>g</em>(<em>x</em>)</span>
+with <span
+class="math inline"><em>f</em>, <em>g</em> ∈ <em>k</em>[<em>x</em>]</span>
+implies that <span class="math inline"><em>f</em>(<em>x</em>) = 1</span>
+or <span class="math inline"><em>g</em>(<em>x</em>) = 1.</span></p>
+<h2 id="minimal-polynomials">Minimal polynomials</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. The minimal polynomial of <span
+class="math inline"><em>α</em> ∈ <em>F</em></span> is the monic
+polynomial <span
+class="math inline"><em>m</em><sub><em>α</em></sub>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+of smallest degree such <span
+class="math inline"><em>m</em><sub><em>α</em></sub>(<em>α</em>) = 0.</span></p>
+<h2 id="normal-extensions">Normal extensions</h2>
+<p>An extension <span class="math inline"><em>k</em> ≤ <em>F</em></span>
+is called <strong>normal</strong> if every irreducible polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+that has a root in <span class="math inline"><em>F</em></span> splits in
+<span class="math inline"><em>F</em></span>.</p>
+<h3 id="intuition">Intuition</h3>
+<p>Normal extensions introduce a certain degree of rigidity into your
+field — every polynomial in <span
+class="math inline"><em>k</em>[<em>x</em>]</span> either has no roots in
+the extension, or all of them.</p>
+<p>You can think of it something like how a complex analytic function
+(which is equivalent to complex differentiable) is either going to be
+not uniformly zero on any open set, or is identically zero.</p>
+<h2 id="separable-extensions">Separable extensions</h2>
+<p>An algebraic extension <span
+class="math inline"><em>k</em> ≤ <em>F</em></span> is
+<strong>separable</strong> if for all <span
+class="math inline"><em>a</em> ∈ <em>F</em></span>, the minimal
+polynomial <span
+class="math inline"><em>m</em><sub><em>a</em></sub>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+has no repeated roots.</p>
+<h3 id="intuition-1">Intuition</h3>
+<p>The reason we want this is because automorphisms on the extension
+<span class="math inline"><em>F</em></span> can move roots around, but
+if we have repeated roots, this limits the number of symmetries
+available.</p>
+<h2 id="galois-extensions">Galois extensions</h2>
+<h1 id="theorems">Theorems</h1>
+<h2 id="all-ideals-are-trivial">All ideals are trivial</h2>
+<p>Let <span class="math inline"><em>k</em></span> be a field. Then
+every ideal is either <span class="math inline">0</span> or <span
+class="math inline"><em>k</em></span>.</p>
+<h3 id="proof">Proof</h3>
+<p>If <span class="math inline"><em>I</em></span> is any non-zero ideal,
+we can find <span class="math inline"><em>x</em> ∈ <em>I</em></span>.
+Then since <span class="math inline"><em>I</em></span> is an ideal we
+have <span
+class="math inline"><em>x</em><sup>−1</sup><em>x</em> = 1 ∈ <em>I</em></span>,
+which implies <span
+class="math inline"><em>I</em> = <em>k</em>.</span></p>
+<h2 id="characteristic-is-zero-or-prime">Characteristic is zero or
+prime</h2>
+<p>Let <span class="math inline"><em>k</em></span> be a field. Then the
+characteristic of <span class="math inline"><em>k</em></span> is either
+zero or a prime.</p>
+<h3 id="proof-1">Proof</h3>
+<p>Let <span class="math inline">char <em>k</em> &gt; 0</span>. If we
+have <span class="math inline">(<em>a</em><em>b</em>)1 = 0</span> we can
+write this as <span
+class="math inline">(<em>a</em>1)(<em>b</em>1) = 0</span>. Then since
+<span class="math inline"><em>k</em></span> is an integral domain, this
+implies that <span class="math inline"><em>a</em>1 = 0</span> or <span
+class="math inline"><em>b</em>1 = 0</span>, contradicting minimality. So
+we must have that the characteristic is prime.</p>
+<h2 id="finite-extensions-are-algebraic">Finite extensions are
+algebraic</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. If <span
+class="math inline">[<em>F</em> : <em>k</em>] &lt; ∞</span> then every
+element <span class="math inline"><em>α</em> ∈ <em>F</em></span> is a
+root of some polynomial <span
+class="math inline"><em>f</em> ∈ <em>k</em>[<em>x</em>]</span>.</p>
+<p>In other words, every element in a finite extension is algebraic.</p>
+<h3 id="proof-2">Proof</h3>
+<p>Let <span class="math inline"><em>F</em></span> be a
+finite-dimensional extension. Then for any <span
+class="math inline"><em>α</em> ∈ <em>F</em></span> we have that <span
+class="math inline">{1, <em>α</em>, <em>α</em><sup>2</sup>, …}</span>
+must be linearly dependent. So we have some coefficients <span
+class="math inline"><em>c</em><sub><em>i</em></sub></span> with <span
+class="math display">$$
+\sum_{i=0}^{N} c_{i} \alpha^{i} = 0
+$$</span> for some <span class="math inline"><em>N</em></span>.</p>
+<h2 id="field-extension-characterization">Field extension
+characterization</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. Then <span
+class="math inline">[<em>F</em> : <em>k</em>] = 1</span> if and only if
+<span class="math inline"><em>F</em> ≃ <em>k</em></span>.</p>
+<h2 id="primitive-element-theorem">Primitive element theorem</h2>
+<h2 id="uniqueness-of-extensions">Uniqueness of extensions</h2>
+<h2 id="tower-law">Tower law</h2>
+<p>Let <span
+class="math inline"><em>k</em><sub>0</sub> ≤ <em>k</em><sub>1</sub> ≤ … ≤ <em>k</em><sub><em>n</em></sub></span>
+be extensions. Then <span class="math display">$$
+[k_{n}:k_{0}] = \prod_{i=1}^{n} [k_{i}:k_{i-1}]
+$$</span></p>
+<p>In particular, if any of the intermediate extensions is infinite, the
+extension <span
+class="math inline">[<em>k</em><sub><em>n</em></sub> : <em>k</em><sub>0</sub>]</span>
+is infinite.</p>
+<h3 id="proof-3">Proof</h3>
+<p>This follows from induction once we show it holds for three fields.
+So take <span
+class="math inline"><em>k</em> ≤ <em>E</em> ≤ <em>F</em></span>.</p>
+<h2 id="existence-and-uniqueness-of-minimal-polynomials">Existence and
+uniqueness of minimal polynomials</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+field extension. Then for any <span
+class="math inline"><em>α</em> ∈ <em>F</em></span>, the minimal
+polynomial exists if and only if <span
+class="math inline"><em>α</em></span> is algebraic over <span
+class="math inline"><em>k</em></span></p>
+<p>Furthermore, if the minimal polynomial exists, it is unique.</p>
+<h3 id="proof-4">Proof</h3>
+<p><code class="verbatim">If transcendental:</code> By definition, there
+is no polynomial in <span class="math inline"><em>k</em></span> with
+<span class="math inline"><em>α</em></span> as a root, so there is no
+minimal polynomial.</p>
+<p><code class="verbatim">If algebraic:</code></p>
+<p><code class="verbatim">Uniqueness:</code> Let <span
+class="math inline"><em>p</em>(<em>x</em>), <em>q</em>(<em>x</em>)</span>
+be monic polynomials of minimal degree <span
+class="math inline"><em>n</em></span> having <span
+class="math inline"><em>α</em></span> as a root. Then <span
+class="math inline"><em>r</em>(<em>x</em>) = <em>p</em>(<em>x</em>) − <em>q</em>(<em>x</em>)</span>
+will have degree less than <span
+class="math inline"><em>p</em>, <em>q</em></span> because their highest
+order terms are both <span
+class="math inline"><em>x</em><sup><em>n</em></sup></span>. And <span
+class="math inline"><em>r</em>(<em>α</em>) = <em>p</em>(<em>α</em>) − <em>q</em>(<em>α</em>) = 0 − 0 = 0.</span>
+Since we're working over a field, we can always stretch <span
+class="math inline"><em>r</em></span> so that it's monic, as long as it
+has a non-zero highest order term. This would break minimality of the
+degree of the minimal polynomial. So we must have <span
+class="math inline"><em>r</em>(<em>x</em>) = 0</span>.</p>
+<h2 id="splitting-fields-existence-and-uniqueness">Splitting fields
+existence and uniqueness</h2>
+<p>Every polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+with <span class="math inline">deg <em>p</em> = <em>n</em></span> has a
+splitting field <span class="math inline"><em>E</em></span> with <span
+class="math inline">[<em>E</em> : <em>k</em>] ≤ <em>n</em>!</span>. And
+if <span
+class="math inline"><em>E</em><sub>1</sub>, <em>E</em><sub>2</sub></span>
+are both splitting fields of the same polynomial, then <span
+class="math inline"><em>E</em><sub>1</sub> ≅ <em>E</em><sub>2</sub></span>
+by an isomorphism that fixes <span
+class="math inline"><em>k</em>.</span></p>
+<h2 id="finite-normal-finite-splitting">Finite normal <span
+class="math inline">=</span> finite splitting</h2>
+<p>Let <span class="math inline"><em>k</em> ≤ <em>F</em></span> be a
+finite extension. Then this is a normal extension if and only if it's a
+splitting field for some <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>.</p>
+<h3 id="proof-5">Proof</h3>
+<p><code class="verbatim">If splitting:</code> Let <span
+class="math inline"><em>p</em>(<em>x</em>)</span> be the polynomial that
+defines the splitting field. And write <span
+class="math inline"><em>F</em> = <em>k</em>(<em>a</em><sub>1</sub>, …, <em>a</em><sub><em>n</em></sub>)</span>.
+Let <span
+class="math inline"><em>f</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+be any other polynomial with a root <span
+class="math inline"><em>α</em> ∈ <em>F</em></span>.</p>
+<p>Since <span
+class="math inline"><em>α</em> ∈ <em>F</em> = <em>k</em>(<em>a</em><sub>1</sub>, …, <em>a</em><sub><em>n</em></sub>)</span>,
+we have that</p>
+<p><code class="verbatim">If normal:</code></p>
+<h2 id="algebraically-closed-irreducible">Algebraically closed
+irreducible</h2>
+<p>Let <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+be irreducible, where <span class="math inline"><em>k</em></span> is
+algebraically closed. Then <span
+class="math inline">deg <em>p</em>(<em>x</em>) = 1</span>.</p>
+<h3 id="proof-6">Proof</h3>
+<h2 id="separable-test">Separable test</h2>
+<p>A polynomial <span
+class="math inline"><em>p</em>(<em>x</em>) ∈ <em>k</em>[<em>x</em>]</span>
+has repeated roots if and only if <span
+class="math inline"><em>p</em>(<em>x</em>)</span> and <span
+class="math inline"><em>p</em><sup>′</sup>(<em>x</em>)</span> (its
+formal derivative) share a root.</p>
+<h3 id="proof-7">Proof</h3>
+<h2 id="finite-extensions-over-operatornamechar-0">Finite extensions
+over <span class="math inline">char 0</span></h2>
+<p>Let <span class="math inline"><em>k</em></span> have characteristic
+zero. Then every finite extension <span
+class="math inline"><em>k</em> ≤ <em>F</em></span> is separable.</p>
+<h3 id="proof-8">Proof</h3>
+<h1 id="examples">Examples</h1>
+<h2 id="reals">Reals</h2>
+<h2 id="rationals">Rationals</h2>
+<h2 id="complex-numbers">Complex numbers</h2>
+<h2 id="finite-fields">Finite fields</h2>
+<p>Let <span
+class="math inline"><em>F</em><sub><em>p</em></sub> = ℤ/<em>p</em>ℤ</span>
+be the integers mod <span class="math inline"><em>p</em></span>, for a
+prime <span class="math inline"><em>p</em>.</span> This forms a
+field.</p>
+<h2 id="infinite-algebraic-exension">Infinite algebraic exension</h2>
+<p>Consider adding in a square root of every prime to the rationals.
+<span class="math inline">$ \mathbb{Q}(\sqrt{2}, \sqrt{3}, \sqrt{5},
+\ldots ) $</span></p>
+<p>This is an algebraic field extension, but it's
+infinite-dimensional</p>
+</body>
+</html>

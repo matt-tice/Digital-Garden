@@ -175,6 +175,14 @@
 <h1 id="references">References</h1>
 <h1 id="summary">Summary</h1>
 <h1 id="definitions">Definitions</h1>
+<h2 id="action-of-differential-forms">Action of differential forms</h2>
+<p><span
+class="math inline"><em>d</em><em>x</em><sup><em>i</em></sup>(<em>f</em><sub><em>μ</em></sub>(<em>x</em>)∂<sup><em>μ</em></sup>) = <em>f</em><sub><em>i</em></sub>(<em>x</em>)</span></p>
+<p><span
+class="math inline"><em>d</em><em>x</em><sup><em>i</em></sup> ⊗ <em>d</em><em>x</em><sup><em>j</em></sup>(<em>f</em>, <em>g</em>) = <em>d</em><em>x</em><sup><em>i</em></sup>(<em>f</em>)<em>d</em><em>x</em><sup><em>j</em></sup>(<em>g</em>) = <em>f</em><sub><em>i</em></sub>(<em>x</em>)<em>g</em><sub><em>j</em></sub>(<em>y</em>)</span></p>
+<p><span
+class="math inline"><em>d</em><em>x</em><sup><em>i</em></sup> ∧ <em>d</em><em>x</em><sup><em>j</em></sup> = <em>d</em><em>x</em><sup><em>i</em></sup> ⊗ <em>d</em><em>x</em><sup><em>j</em></sup> − <em>d</em><em>x</em><sup><em>j</em></sup> ⊗ <em>d</em><em>x</em><sup><em>i</em></sup></span></p>
+<p>In general</p>
 <h2 id="local-sections-of-a-bundle">Local sections of a bundle</h2>
 <p>Let <span
 class="math inline"><em>π</em> : <em>E</em> → <em>M</em></span> be a
@@ -458,6 +466,24 @@ takes in <span class="math inline"><em>δ</em><em>u</em></span> and spits
 out <span class="math inline">$\dfrac{\delta  L}{\delta  u} \delta u
 d^{n} x$</span></p></li>
 </ol>
+<h2 id="interior-product">Interior product</h2>
+<p>Let <span class="math inline"><em>Ω</em>(<em>M</em>)</span> be the
+differential forms on a manifold <span
+class="math inline"><em>M</em>.</span> The <strong>interior
+product</strong> with respect to a vector field <span
+class="math inline"><em>X</em> : <em>M</em> → <em>T</em><em>M</em></span>
+is the map <span
+class="math inline"><em>ζ</em><sub><em>v</em></sub> : <em>Ω</em><sup><em>p</em></sup>(<em>M</em>) → <em>Ω</em><sup><em>p</em> − 1</sup>(<em>M</em>)</span>
+is defined by</p>
+<p><span
+class="math display"><em>ζ</em><sub><em>v</em></sub>(<em>ω</em>)(<em>w</em><sub>1</sub>, …, <em>w</em><sub><em>p</em> − 1</sub>) = <em>ω</em>(<em>v</em>, <em>w</em><sub>1</sub>, …, <em>w</em><sub><em>p</em> − 1</sub>)</span></p>
+<h3 id="notes-1">Notes</h3>
+<p>On one forms, we have <span
+class="math inline"><em>ζ</em><sub><em>v</em></sub>(<em>ω</em>)(1) = <em>ω</em>(<em>v</em>)</span></p>
+<p>A general vector field looks like (in local coordinates) <span
+class="math inline"><em>w</em> = <em>w</em><sub><em>μ</em></sub>(<em>x</em>)∂<sup><em>μ</em></sup></span></p>
+<p>So <span
+class="math inline"><em>ζ</em><sub><em>v</em></sub>(<em>d</em><em>x</em><sup>1</sup> ∧ … ∧ <em>d</em><em>x</em><sup><em>n</em></sup>)[<em>w</em><sub>1</sub>, …, <em>w</em><sub><em>n</em> − 1</sub>]=</span></p>
 <h2 id="source-form">Source form</h2>
 <p>Source forms are elements of <span
 class="math inline"><em>Ω</em><sup><em>n</em>, 1</sup></span> that have
@@ -469,6 +495,38 @@ class="math inline">|<em>I</em>| &gt; 0</span>.</p>
 class="math inline"><em>L</em><em>d</em><em>x</em><sup>1</sup>…<em>d</em><em>x</em><sup><em>n</em></sup></span>,
 the vertical differential has a unique decomposition into</p>
 <h1 id="theorems">Theorems</h1>
+<h2 id="peeling-off-an-index">Peeling off an index</h2>
+<h3 id="proof">Proof</h3>
+<p><span
+class="math inline"><em>d</em><sub><em>H</em></sub><em>θ</em><sub><em>I</em></sub> = <em>d</em><em>x</em><sup><em>j</em></sup> ∧ <em>θ</em><sub><em>I</em><em>j</em></sub></span></p>
+<p><code class="verbatim">Contraction:</code> We consider the interior
+product <span
+class="math inline"><em>ζ</em><sub>∂<sub><em>μ</em></sub></sub></span></p>
+<p>We have <span
+class="math inline"><em>ζ</em><sub>∂<sub><em>μ</em></sub></sub>(<em>d</em><em>x</em><sup>1</sup> ∧ … ∧ <em>d</em><em>x</em><sup><em>n</em></sup>)[<em>w</em><sub>1</sub>, …, <em>w</em><sub><em>n</em> − 1</sub>]=</span></p>
+<p><span
+class="math inline"><em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub> = <em>ζ</em><sub>∂<sub><em>μ</em></sub></sub><em>v</em><em>o</em><em>l</em> = (−1)<sup><em>μ</em> − 1</sup>(<em>d</em><em>x</em><sup>1</sup> ∧ … ∧ <em>d</em><em>x</em><sup><em>n</em></sup>)<sub> ≠ <em>μ</em></sub></span>
+In particular, <span
+class="math inline"><em>d</em><em>x</em><sup><em>μ</em></sup> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub> = <em>v</em><em>o</em><em>l</em></span></p>
+<p><span
+class="math inline"><em>d</em><sub><em>H</em></sub>(<em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub>) = ∂<sub><em>i</em></sub><em>f</em><em>d</em><em>x</em><sup><em>i</em></sup> ∧ <em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub> + <em>f</em><em>d</em><em>x</em><sup><em>j</em></sup> ∧ <em>θ</em><sub><em>I</em><em>j</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub></span></p>
+<p>Since <span
+class="math inline"><em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub></span>
+contains all of the <span
+class="math inline"><em>d</em><em>x</em><sup><em>i</em></sup></span>
+except for <span class="math inline"><em>μ</em></span>, taking the wedge
+with <span
+class="math inline"><em>d</em><em>x</em><sup><em>i</em></sup></span>
+will kill it, unless <span
+class="math inline"><em>i</em> = <em>μ</em></span>. So we have <span
+class="math display">∂<sub><em>μ</em></sub><em>f</em><em>d</em><em>x</em><sup><em>μ</em></sup> ∧ <em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub> + <em>f</em><em>d</em><em>x</em><sup><em>μ</em></sup> ∧ <em>θ</em><sub><em>I</em><em>μ</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub></span>
+Which is then <span
+class="math display"><em>d</em><sub><em>H</em></sub>(<em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub>) = −∂<sub><em>μ</em></sub><em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em> − <em>f</em><em>θ</em><sub><em>I</em><em>μ</em></sub> ∧ <em>v</em><em>o</em><em>l</em></span></p>
+<p>So now we can write <span
+class="math display"><em>f</em><em>θ</em><sub><em>I</em>, <em>μ</em></sub> ∧ <em>v</em><em>o</em><em>l</em> = −<em>d</em><sub><em>H</em></sub>(<em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em><sub><em>μ</em></sub>) − ∂<sub><em>μ</em></sub><em>f</em><em>θ</em><sub><em>I</em></sub> ∧ <em>v</em><em>o</em><em>l</em></span>
+and use that to reduce the powers that show up in <span
+class="math inline"><em>θ</em><sub><em>I</em></sub></span>, so we end up
+with just <span class="math inline"><em>θ</em></span></p>
 <h1 id="examples">Examples</h1>
 <h2 id="ordinary-smooth-functions">Ordinary smooth functions</h2>
 <p>We think of smooth maps <span
@@ -501,7 +559,7 @@ d_{V} \mathcal{L} = ( \dfrac{\partial  L}{\partial  u} \theta +
 \dfrac{\partial L}{\partial u_{x}} \theta_{x}) \wedge  dx
 $$</span></p>
 <p>Now we define <span class="math inline">$\eta = \dfrac{\partial
-L}{\partial u_{x}} \theta_{x} \in \Omega^{0,1} $</span></p>
+L}{\partial u_{x}} \theta \in \Omega^{0,1} $</span></p>
 <p><span
 class="math inline"><em>d</em><sub><em>H</em></sub>(<em>θ</em><sub><em>I</em></sub><sup><em>α</em></sup>) = <em>d</em><em>x</em><sup><em>i</em></sup> ∧ <em>θ</em><sub><em>I</em><em>i</em></sub><sup><em>α</em></sup></span>
 <span
