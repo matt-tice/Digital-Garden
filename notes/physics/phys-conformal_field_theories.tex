@@ -1,0 +1,384 @@
+% Created 2026-11-30 Mon 12:36
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\date{\today}
+\title{conformal field theories}
+\hypersetup{
+ pdfauthor={},
+ pdftitle={conformal field theories},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={},
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\section{References}
+\label{sec:orgd6e6b98}
+
+\section{Summary}
+\label{sec:orgadb6e7b}
+
+Here's the plan so far: motivate the definition of a vertex operator algebra using the example of a 2D free scalar field --- that relates back to things we've already seen
+
+We start with the Klein-Gordon equation 
+\[
+(-\partial^{2}_{t} + \partial^{2}_{x})\phi  = 0
+\]
+in the case of zero mass. 
+
+We then perform a Wick rotation to get \(\nabla^{2} \phi  = 0\), which is elliptic.
+
+In general this is going to create problems --- the way that conformal field theory gets around it is that you don't do the Wick rotation on the classical theory; only on the quantum theory.
+\subsection{Approaches}
+\label{sec:orgea3c370}
+
+Actually we can break this down a little bit further. If we start with the massless Klein-Gordon we can choose to either treat it as a hyperbolic equation or Wick rotate into an elliptic theory. These approaches yield different techniques
+
+\newthought{What makes it conformal?: } In theories with a Lagrangian, we need the classical Lagrangian to be \textbf{conformally invariant.} But that is only necessary, not sufficient. That's called \textbf{classical conformal invariance.} This makes the classical stress-energy tensor traceless: \(T_{\mu}^{\mu }\). 
+
+But once you quantize in interacting theories, you get virtual quantum loops with ultraviolet divergence. You have to introduce a cutoff energy and renormalize. This usually introduces a \textbf{conformal anomaly} (non-zero beta function), which ends up breaking conformal symmetry. So you need the beta function to also be zero to get a full conformal field theory.
+\subsubsection{Hyperbolic (functional analysis)}
+\label{sec:org502774b}
+
+We use operator-valued distributions, conformal nets, and von Neumann algebras.
+\subsubsection{Elliptic (complex analysis)}
+\label{sec:org0dcb0f2}
+
+We end up with holomorphic functions, operator product expansions, and vertex operator algebras.
+
+\(S[\phi] = \int (\partial_{t} \phi )^{2} + (\partial_{x} \phi )^{2} d^{2}x^{}\)
+
+We swap coordinates to \(z = x + it\) and \(z^{*} = x - it\). 
+\(z + z^{*} = 2x\) 
+
+and \(2yi = z - z^{*}\). So 
+
+\(\partial_{x} = \dfrac{1}{2} (\partial_{z} + \partial_{z^{*}} )\)
+
+\(\partial_{y} = -\dfrac{i}{2} (\partial_{z^{*}} - \partial_{z} )\) 
+
+\[
+(\partial_{x} \phi )^{2} = \dfrac{1}{4} \left( (\partial_{z} \phi)^{2} + 2 \partial_{z} \phi  \partial_{z^{*}} \phi + (\partial_{z^{*}} \phi )^{2}   \right)
+\]
+
+\[
+(\partial_{t} \phi )^{2} = \dfrac{-1}{4} \left( (\partial_{z} \phi)^{2} - 2 \partial_{z} \phi  \partial_{z^{*}} \phi + (\partial_{z^{*}} \phi )^{2}   \right)
+\]
+
+So
+\[
+(\partial_{t} \phi )^{2} + (\partial_{x} \phi )^{2} = \partial_{z} \phi  \partial_{z^{*}} \phi .
+\]
+
+\newthought{Changing coordinates: } It's fastest to just use the Jacobian where we take the determinant of the matrix with components \(\partial_{x} z , \partial_{t} z, \partial_{x} z^{*} , \partial_{t} z^{*}\), which ends up being \(-2i\). Then the Jacobian requires taking the absolute value of that.
+
+So we've transformed into the equation 
+\[
+S[\phi] = 2 \int d^{2} z \partial_{z} \phi  \partial_{z^{*}}\phi 
+\]
+
+Ignore the leading coefficient.
+
+\newthought{Euler-Lagrange: } We can view this as being some complex jet bundle thing, I assume, and then use our Euler-Lagrange jet bundle formulation, where we're taking \(d_{V}\)
+
+Recall that 
+
+\[
+d_{V} f = \sum_{|I| \geq 0} \partial _{u_{I}^{\alpha }} f \theta_{I}
+\]
+
+So in our case, we have \(d_{V} = \partial_{\phi} (-) \theta + \partial_{\partial_{z} \phi }(-) \theta_{z} + \partial_{\partial_{z*} \phi }(-) \theta_{z^{*}}\)
+
+\[
+d_{V} (\partial_{z} \phi \partial_{z^{*}} \phi \wedge \text{vol}) = ((\partial_{z^{*}} \phi) \theta_{z} + (\partial_{z} \phi) \theta_{z^{*}} ) \wedge \text{vol}
+\]
+
+Then we have to write this in terms of \(\theta\) to find the Euler-Lagrange equations. To do that we use the \textbf{horizontal derivative}, which by definition is the one that changes the derivative order on the contact forms. 
+
+\(d_{H} (\theta_{I}^{\alpha} ) = dx^{i} \wedge  \theta_{Ii}^{\alpha}\)
+
+So \(d_{H} \theta = dz \wedge \theta_{z} + dz^{*} \wedge \theta_{z^{*}}\)
+
+\newthought{Reduction identity: } We have 
+\[
+f \theta_{I, \mu} \wedge vol = - d_{H}( f \theta_{I} \wedge vol_{\mu }) - \partial_{\mu } f \theta_{I} \wedge vol
+\]
+
+So we can write
+So \((\partial_{z^{*}} \phi) \theta_{z} \wedge \text{vol} = - d_{H}((\partial_{z^{*}} \phi) \theta \wedge \text{vol}_{z}) - (\partial_{z} \partial_{z^{*}} \phi) \theta \wedge \text{vol}\)
+and similarly
+\(((\partial_{z} \phi) \theta_{z^{*}} ) \wedge \text{vol} =  - d_{H} ((\partial_{z} \phi) \theta \wedge  \text{vol}_{z^{*}} - (\partial_{z^{*}} \partial_{z} \phi) \theta \wedge \text{vol}\)
+
+Note \(\text{vol}_{z} = dz^{*}\) and \(\text{vol}_{z^{*}} = -dz\), since we pick up a minus sign, since we move past the first term and drop the second one in 
+\(\text{vol} = dz \wedge dz^{*}\)
+
+Now we use the fact \(\partial_{1} \partial_{2} = \partial_{2} \partial_{1}\).
+
+Putting this all together, we have 
+\[
+d_{V} L = -2 \partial_{z} \partial_{z^{*}} \phi \; \theta \wedge \text{vol} + d_{H} \eta 
+\]
+where
+\[
+\eta = - (\partial_{z^{*}} \phi ) \theta \wedge dz^{*} + (\partial_{z} \phi ) \theta \wedge dz
+\]
+is the \textbf{presymplectic potential} 
+
+The phase space \textbf{symplectic form} is 
+\[
+\omega  = \int d_{V} \eta 
+\]
+\subsection{11:36pm Ok now I'm starting to understand}
+\label{sec:org11bf696}
+
+The differential geometry calculus is a bit tricky, since I haven't worked with it much, but I think I more or less get the gist now. So let's carry on with the derivation
+
+\newthought{Presymplectic potential: } Up to an overall scalar (which I'm ignoring for the moment)
+\[
+\eta = -(\partial_{z^{*}} \phi ) \theta \wedge dz^{*} + (\partial_{z} \phi ) \theta \wedge dz
+\]
+
+We now take the vertical differential of this, using the fact that 
+\(d_{V} \theta = 0 = d_{V} dx^{i}\) and \(d_{V} f = \partial_{u_{I}} f  \theta_{I}\) (Einstein summation convention)
+
+\(d_{V} \eta = - \theta_{z^{*}} \wedge \theta \wedge dz^{*} + \theta_{z} \wedge \theta \wedge dz\)
+This is the \textbf{presymplectic current} 
+
+The presymplectic current is always \textbf{conserved on shell}, meaning \(d_{H} d_{V} \eta  = 0\) for solutions to the Euler-Lagrange equations. This is because 
+\[
+d_{H} d_{V} \eta  = - d_{V} d_{H} \eta  = -d_{V} (d_{V} L - E(L)) = 0 + d_{V} E(L)
+\]
+\subsubsection{Cauchy surface}
+\label{sec:orge22f515}
+
+The idea is that since our spacetime has become the complex plane, we parameterize it by polar coordinates, saying that the time dimension is radial, and the space is rotational. So then a Cauchy surface becomes \textbf{a circle.} 
+
+We integrate over our Cauchy surface to get 
+\[
+\int_{C} d_{V} \eta = \int_{|z| = R} (- \theta_{z^{*}} \wedge \theta \wedge dz^{*} + \theta_{z} \wedge \theta \wedge dz) 
+\]
+\subsubsection{Euler-Lagrange equations}
+\label{sec:orga46e32d}
+
+We found that the EL equations are just 
+\[
+-2 \partial_{z} \partial_{z^{*}} \phi \; \theta \wedge \text{vol} = 0
+\]
+So \(\partial_{z} \partial_{z^{*}} \phi  = 0.\)
+
+The general solution to this is 
+\[
+\phi (z,\bar{z^{}})=\phi _{0}-ia_{0}\ln |z|^{2}+i\sum _{n\ne 0}\frac{a_{n}}{n}z^{-n}+i\sum _{n\ne 0}\frac{\tilde{a}_{n}}{n}{\bar{z}}^{-n}
+\]
+
+where \(\bar{z} = z^{*}\) is just a change of notation to make the powers easier to look at. You can prove the above formula by playing with Laurent series: exanding in terms of one and then finding out what shape it has to have  
+\subsection{Foliations}
+\label{sec:org7ab9e3c}
+
+Connecting back to Robert's presentation last week, when we deal with conformal field theories, we take a \textbf{radial foliation}, (also called \emph{radial quantization}) where we view time as progressing radially.
+
+Why are we allowed to do this?
+
+\newthought{Globally hyperbolic: } In real Lorentzian spacetime, you need to foliate into Cauchy surfaces. Being globally hyperbolic means that there's no way for time to loop back on itself. If you try to do radial foliation in 1+1D spacetime normally, you'd get a bunch of \textbf{hyperbolas} 
+\[
+x^{2} - t^{2} = R^{2}
+\]
+This is called \textbf{Rindler quantization}. And it has issues
+
+\newthought{Euclidean: } When we Wick rotate into Euclidean field theory, \textbf{there are no light cones!} So you have a lot more freedom for your foliation. However, you want to eventually map back into a legitimate quantum theory, so you need to satisfy the Osterwalder-Schrader axioms (our old friends!)
+
+\newthought{Reflection positivity: } In particular, you need an anti-unitary map \(\theta\) that reflects across each slice in the foliation, swapping past and future, while preserving the metric.
+
+In the complex plane, inversion across the unit circle corresponds to the map
+\[
+z \rightarrow \dfrac{1}{z^{*}}
+\]
+
+which sends the interior of the disk (the past) to the exterior (the future) and vice versa!
+
+\newthought{Mass: } If we didn't set mass to zero, the above map would distort the mass term \(m^{2} \phi ^{2}\)
+\subsection{Conformal anomaly}
+\label{sec:org98b2432}
+
+\newthought{Casimir vacuum: } 
+\subsection{Mode expansion}
+\label{sec:org811a66e}
+
+So the last thing we saw was that we have the EL equations  \(\partial_{z} \partial_{z^{*}} \phi  = 0\) , with the general solution 
+\[
+\phi (z,\bar{z^{}})=\phi _{0}-ia_{0}\ln |z|^{2}+i\sum _{n\ne 0}\frac{a_{n}}{n}z^{-n}+i\sum _{n\ne 0}\frac{\tilde{a}_{n}}{n}{\bar{z}}^{-n}
+\]
+
+Here we need to be careful, because \(a_{n}\) are coefficients if we fix any particular \(\phi .\) But the point of what we're doing is that we're computing all of the possible solutions at once. So each \(a_{m}\) becomes a \textbf{coordinate function on the space of all possible solutions}
+
+That's why we're going to end up being able to take \(d_{V} a_{m}\). It's also the secret to why we can promote these things to operators.
+
+\newthought{Chiral currents: } These are defined to be \(J(z) = i \partial_{z} \phi\) and \(\bar{J}(\bar{z}) = i \partial_{\bar{z}} \phi .\)
+
+In order to take the derivative of \(\ln |z|^{2}\) , we actually have to take the \textbf{Wirtinger derivative}, because this function isn't holomorphic (complex-differentiable) anywhere
+So 
+\[
+J(z) = \sum_{n \ne 0} a_{n} z^{-n -1} + a_{0} z^{-1} = \sum a_{n} z^{-n-1}
+\]
+and 
+\[
+\bar{J}(\bar{z}) = \sum \tilde{a} \bar{z}^{-n-1}
+\]
+
+Now we can find \(\theta , \theta_{z} , \theta_{\bar{z}}\), by taking \(d_{V} \phi = \theta\) and \(d_{V} (\partial_{i} \phi ) = \theta_{i}\). Plugging things in, we can compute
+
+\[
+\int_{C} d_{V} \eta = \int_{|z| = R} (- \theta_{z^{*}} \wedge \theta \wedge dz^{*} + \theta_{z} \wedge \theta \wedge dz) 
+\]
+
+using residues.
+
+We end up finding
+\begin{align*}
+\Omega =\frac{i}{2}d_{V}a_{0}\land d_{V}\phi _{0} &+ \sum _{m=1}^{\infty }\frac{1}{m}\,d_{V}a_{m}\land d_{V}a_{-m} \\
+&-\sum _{m=1}^{\infty }\frac{1}{m}\,d_{V}\tilde{a}_{m}\land d_{V}\tilde{a}_{-m}
+\end{align*}
+as our symplectic form.
+
+Now, we define the Poisson bracket as usual:
+\[
+\left\{  f,g \right\} = \Omega(X_{f }, X_{g})
+\]
+
+We find \(\left\{ a_{m}, a_{-m} \right\} = m\)
+
+Doing the canonical quantization yields \([a_{m} , a_{-m}] = m\). We view \(a_{-m} = a_{m}^{\dagger}\)
+
+We end up with the \textbf{Heisenberg Lie algebra.} 
+\subsection{Space of solutions and the modes}
+\label{sec:orgfe34ba8}
+
+Now let me deal with the ontological problem of what the \(a_{m}\) are.
+
+There's some space of all classical solutions to the EL equations, say \(\mathcal{S}\) (this is the \textbf{phase space} ). Every point in this space is a function \(\phi_{p}(z, \bar{z}) \in  \mathcal{S}\).
+
+The \(a_{m} : \mathcal{S} \rightarrow \mathbb{C}\) take classical solutions and output their mth Fourier modes.
+
+The awesome thing is that \(\left\{ a_{m} , \tilde{a}_{m} , \phi_{0} \right\}\) form a \textbf{coordinate system} on \(\mathcal{S}\) ! Not even local coordinates --- they're \textbf{global.} 
+
+\newthought{Making this rigorous: } Apparently this is pretty involved. The general way to do it is to use \textbf{diffieties} --- they're basically algebraic geometry-style structures, but instead of taking a quotient that encodes setting a polynomial equal to zero (ie solving a polynomial equation), you cut out more general differential equation solutions.
+
+It looks pretty heavy, so I probably won't cover it 
+\subsection{Fock space}
+\label{sec:org74ca87e}
+
+Once we have the quantized version of the theory, with \([a_{m} , a_{n}] = m \delta_{m, -n}\) , we want to take a Fock space
+
+We're working with bosons here, so we get a bosonic Fock space defined by picking a vacuum state and annihilating it with all negative (or non-negative, based on convention) modes.
+
+I'll pick the negative modes to be the creation operators, which is the typical convention. So 
+\[
+a_{n}  | 0 \rangle = 0
+\]
+for all \(n \geq 0.\)
+
+So we just define Fock space to be the vector space generated by \(a_{n_{1}} a_{n_{2}} \ldots a_{n_{k} } | 0 \rangle = | n_{1} , \ldots , n_{k} \rangle\) with \(-1 \geq n_{k} \geq  \ldots \geq n_{1}\)
+
+This is now obviously a graded vector space. And we have an operator
+\[
+L_{0} | n_{1} , \ldots , n_{k} \rangle = \sum_{i=1}^{k }n_{i} | n_{1} , \ldots , n_{k} \rangle
+\]
+\subsection{State-operator correspondence}
+\label{sec:org3bf442d}
+
+Now for every state, we have a way to assign it an operator, with a map denoted \(Y : V \rightarrow End(V)[[z, z^{-1} ]]\) , where \(V\) is the Fock space.
+
+Each \(Y(v)\) is a Laurent series in \(z\), so we write \(Y(v,z)\), and we call each of these a \textbf{field} or \textbf{vertex operator.} 
+
+\newthought{Fundamental fields: } 
+\[
+Y( a_{-1} |0\rangle, z) = J(z) = \sum_{n \in  \mathbb{Z}} a_{n} z^{-n-1}
+\]
+
+\[
+Y( a_{-k} |0\rangle, z) = \dfrac{1}{(k-1)!} \partial_{z}^{k-1} J(z) = \sum_{n \in  \mathbb{Z}} (-1)^{k-1} a_{n} z^{-n+k}
+\]
+
+\newthought{Composite states: } We end up with \textbf{normal-ordered products.} 
+
+\[Y(a_{-n_{1}} \ldots a_{-n_{k}}|0\rangle ,z)= \prod_{i} \frac{1}{(n_{i}-1)! } \mathcal{N}(\partial _{z}^{n_{1}-1}J(z) \ldots \partial _{z}^{n_{k}-1}J(z))
+\]
+\subsection{Axioms}
+\label{sec:orgd5e74ed}
+
+The last step (if we get this far in the presentation) will be to go over the axioms of vertex operator algebras.
+\subsubsection{Vacuum}
+\label{sec:orgbf852bf}
+
+\(Y(| 0 \rangle, z) = I_{V}\) , the identity endomorphism in the constant part of the power series, and nothing of any other degree.
+
+And \(Y(v,z) |0\rangle\in  V[[z]]\) . So operators act smoothly on the vacuum, with no poles.
+\subsubsection{Translation}
+\label{sec:org9948a80}
+
+\([T, Y(v,z)] = \partial_{z} Y(v,z)\)
+
+\(T |0\rangle= 0\)
+
+This is the \textbf{Virasoro mode} \(T = L_{-1} = \dfrac{1}{2} \sum_{n \in \mathbb{Z}} a_{-n-1} a_{n}\) . It generates infinitesimal translations
+\subsubsection{Locality}
+\label{sec:orgeee464e}
+
+This corresponds to radial ordering and Wick's theorem. The only singularities are finite-order poles
+
+\((z - w)^{N} [Y(u,z) , Y(v,w)] = 0\) for sufficiently large \(N\).
+\subsubsection{Conformal vector}
+\label{sec:org6db0181}
+
+This is what defines a \textbf{vertex operator algebra}, rather than the more general notion of a vertex algebra (which only needs the first three)
+
+\newthought{Stress-energy tensor: } This is \(T_{zz}(z) = \dfrac{1}{2} \mathcal{N} (J(z) J(z))\). We write it as a formal series
+\[
+T(z) = \sum_{m \in  \mathbb{Z}} L_{m} z^{-m-2}
+\]
+
+where \(L_{m} = \dfrac{1}{2} \sum \mathcal{N}(a_{m-n} a_{n})\)
+and normal ordering puts \(n > 0\) modes to the right of \(n < 0\) ones. 
+
+We have \(L_{m \ne 0} = \dfrac{1}{2} \sum a_{m-n} a_{n}\), since the operators commute in this case. And
+\(L_{0} = \dfrac{1}{2} a_{0}^{2} + \sum_{n=1}^{\infty} a_{-n} a_{n}\)
+This zeroth order operator is called the \textbf{chiral Hamiltonian.} It measures the conformal weight (energy) of states.
+
+If you take the operator-state correspondence, the stress-energy tensor corresponds to the conformal vector
+\[
+\omega = \dfrac{1}{2} a_{-1}^{2} |0 \rangle
+\]
+
+\(Y(\omega , z) = \sum_{n \in  \mathbb{Z}} L_{n} z^{-n-2}\)
+\subsection{Virasoro algebra}
+\label{sec:orgd0ceb55}
+
+The infinitesimal conformal transformations generate this Lie algebra
+
+\([L_{m} , L_{n}] = (m-n) L_{m+n} + \dfrac{c}{12} (m^{3} - m) \delta_{m, -n}\)
+\section{Operator Product Expansion}
+\label{sec:org0285ffd}
+
+\[
+Y(a, z)b = \sum_{n \in \mathbb{Z}} a_n b \, z^{-n-1}
+\]
+
+Parameterized by moduli of punctured Riemann surfaces
+\subsection{Modular Operads}
+\label{sec:orgb391701}
+\end{document}
