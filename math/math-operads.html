@@ -174,16 +174,76 @@
 </header>
 <h1 id="references">References</h1>
 <h1 id="summary">Summary</h1>
+<p>we can view them as maps from finite sets and bijections into a
+symmetric monoidal category. Then the product of operads is defined
+using a coend</p>
+<p><span
+class="math display">(<em>O</em> ⊠ <em>P</em>)(<em>X</em>) = ∫<sup><em>A</em></sup><em>O</em>(<em>A</em>) ⊗ ∐<sub><em>λ</em> ∈ Partitions
+of
+<em>X</em></sub>⨂<sub><em>B</em> ∈ <em>λ</em></sub><em>P</em>(<em>B</em>)</span></p>
 <h1 id="definitions">Definitions</h1>
+<h2 id="species">Species</h2>
+<p>Let <span class="math inline">𝒱</span> be a monoidal category. A
+<strong><span class="math inline">𝒱</span>-species</strong> is a functor
+<span class="math inline"><em>F</em> : Fin<sup>≅</sup> → 𝒱</span> from
+the category of finite sets and bijections.</p>
+<h2 id="cartesian-species">Cartesian species</h2>
+<p>Let <span class="math inline">𝒱</span> be a
+<strong>Cartesian</strong> monoidal category. A <strong>Cartesian <span
+class="math inline">𝒱</span>-species</strong> is a functor <span
+class="math inline"><em>F</em> : Fin → 𝒱</span> from the category of
+finite sets.</p>
 <h2 id="day-convolution">Day convolution</h2>
 <p>Let <span class="math inline">𝒱</span> be symmetric monoidal and
-<span class="math inline">𝒞</span> be <span
+cocomplete and <span class="math inline">𝒞</span> be <span
 class="math inline">𝒱</span>-enriched and monoidal. Given any two
 enriched functors <span
 class="math inline"><em>F</em>, <em>G</em> : 𝒞<sup><em>o</em><em>p</em></sup> → 𝒱</span>
 their <strong>Day convolution</strong> is the functor <span
-class="math display">(<em>F</em> ⊗ <em>G</em>)[<em>A</em>] = ∫<sup>(<em>B</em><sub>1</sub>, <em>B</em><sub>2</sub>) ∈ 𝒞 × 𝒞</sup>Hom<sub>𝒞</sub>(<em>B</em><sub>1</sub> ⊗ <em>B</em><sub>2</sub>, <em>A</em>) ⊗ <em>F</em>(<em>B</em><sub>1</sub>) ⊗ <em>G</em>(<em>B</em><sub>2</sub>)</span></p>
-<p>In the case of set-enrichment</p>
+class="math display">(<em>F</em> ⊛ <em>G</em>)[<em>A</em>] = ∫<sup>(<em>B</em><sub>1</sub>, <em>B</em><sub>2</sub>) ∈ 𝒞 × 𝒞</sup>Hom<sub>𝒞</sub>(<em>B</em><sub>1</sub>⊗<sub>𝒞</sub><em>B</em><sub>2</sub>, <em>A</em>)⊗<sub>𝒱</sub><em>F</em>(<em>B</em><sub>1</sub>)⊗<sub>𝒱</sub><em>G</em>(<em>B</em><sub>2</sub>)</span></p>
+<h3 id="intuition">Intuition</h3>
+<p><code class="verbatim">Sets:</code> Let <span
+class="math inline">𝒱 = Set</span>. And take <span
+class="math inline">𝒞 = Fin<sup>≅</sup></span> to be the groupoid of
+finite sets and bijections with the monoidal product being the disjoint
+union. Then the coend will contain <span
+class="math inline">Hom (<em>a</em> ⊔ <em>b</em>, <em>n</em>)</span>,
+which corresponds to all the partitions of <span
+class="math inline"><em>n</em></span> into two blocks (of size <span
+class="math inline"><em>a</em></span> and <span
+class="math inline"><em>b</em>.</span>) Then the coend looks like <span
+class="math inline">∑<sub><em>a</em> + <em>b</em> = <em>n</em></sub><em>F</em>(<em>a</em>) ⊗ <em>G</em>(<em>b</em>)</span>,
+which is why it's called <strong>convolution.</strong></p>
+<p><code class="verbatim">Monoidal:</code> The functor category <span
+class="math inline">[𝒞, 𝒱]</span> is monoidal under Day convolution. The
+monoids in this monoidal category are precisely the <strong>lax monoidal
+functors.</strong></p>
+<h3 id="examples">Examples</h3>
+<ol>
+<li><p>Polynomials</p>
+<p>Let <span class="math inline">𝒞</span> be the discrete category of
+natural numbers with addition as the monoidal product, and let <span
+class="math inline">𝒱</span> be vector spaces. Since <span
+class="math inline">𝒞</span> has no non-trivial morphisms, we can
+trivially enrich it over <span class="math inline">𝒱</span>. Now the
+maps <span
+class="math inline"><em>a</em> + <em>b</em> → <em>c</em></span> only
+exist when <span
+class="math inline"><em>a</em> + <em>b</em> = <em>c</em></span>. And a
+functor <span class="math inline">ℕ → Vec</span> just picks out a
+sequence of vector spaces.</p>
+<p>We get <span
+class="math display">(<em>F</em> ⊛ <em>G</em>)[<em>n</em>] = ⨁<sub><em>a</em> + <em>b</em> = <em>n</em></sub><em>F</em><sub><em>a</em></sub> ⊗ <em>G</em><sub><em>b</em></sub></span></p></li>
+<li><p>Group algebras</p></li>
+</ol>
+<h2 id="copowers">Copowers</h2>
+<p>Let <span class="math inline"><em>B</em></span> be an object in <span
+class="math inline">𝒱</span></p>
+<p><span
+class="math display">(<em>B</em> ⊙ <em>F</em>)(<em>X</em>) = <em>B</em>⊗<sub>𝒱</sub><em>F</em>(<em>X</em>)</span></p>
+<h2 id="substitution-product">Substitution product</h2>
+<p><span
+class="math display">(<em>P</em> ∘ <em>Q</em>)[<em>A</em>] = ∫<sup><em>B</em></sup><em>P</em>(<em>B</em>) ⊙ <em>Q</em><sup>⊛<em>B</em></sup></span></p>
 <h2 id="composition-product">Composition product</h2>
 <p><span
 class="math display">(<em>M</em> ∘ <em>N</em>)(<em>A</em>) = ∫<sup><em>B</em> ∈ Gr(FSet)</sup><em>M</em>(<em>B</em>) ⊗ <em>N</em><sup>⊗<sub><em>D</em><em>a</em><em>y</em></sub><em>B</em></sup></span></p>
@@ -208,7 +268,7 @@ that <span
 class="math display"><em>f</em> = <em>g</em> ∘ <em>ϕ</em></span></p>
 <p>A <strong>symmetric sequence</strong> is a functor <span
 class="math display"><em>F</em> : <em>S</em>[<em>C</em>] × <em>C</em> → 𝒱</span></p>
-<h3 id="intuition">Intuition</h3>
+<h3 id="intuition-1">Intuition</h3>
 <p>The category <span class="math inline"><em>S</em>[<em>C</em>]</span>
 is really almost the <strong>category of elements</strong> of the
 presheaf <span class="math inline">Mor (−, <em>C</em>)</span></p>
@@ -231,7 +291,7 @@ on the indices.</p>
 class="math inline"><em>C</em></span>-sequence</strong> in a symmetric
 monoidal category <span class="math inline">𝒱</span> is a functor <span
 class="math display"><em>F</em> : <em>S</em>[<em>C</em>]<sup><em>o</em><em>p</em></sup> × <em>C</em> → 𝒱</span></p>
-<h3 id="intuition-1">Intuition</h3>
+<h3 id="intuition-2">Intuition</h3>
 <p><code class="verbatim">Permutations:</code> Since <span
 class="math inline"><em>S</em>[<em>C</em>]</span> has all bijections,
 each of the permutation groups acts on all the appropriately sized
@@ -244,7 +304,9 @@ of the symmetric group. If we think about it in terms of <strong>string
 diagrams</strong>, one of the indices corresponds to the order that you
 write terms down at the bottom of the tree, while the other corresponds
 to the order that you twist the wires into above your sequence.</p>
+<h2 id="cartesian-symmetric-sequences">Cartesian symmetric
+sequences</h2>
 <h1 id="theorems">Theorems</h1>
-<h1 id="examples">Examples</h1>
+<h1 id="examples-1">Examples</h1>
 </body>
 </html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>first-order logic</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">first-order logic</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<p>First order logic studies both <strong>syntax</strong> and
+<strong>semantics.</strong> To get the syntax, you fix the language and
+use variables, logical connectives, and quantifiers to build terms and
+formulas.</p>
+<p>Then a model is a set equipped with actual functions that interpret
+the symbols in the language.</p>
+<h1 id="definitions">Definitions</h1>
+<h2 id="cartesian-operads">Cartesian operads</h2>
+<h3 id="intuition">Intuition</h3>
+<p>Cartesian operads are operads that also allow duplication of inputs
+and dropping inputs</p>
+<p>Basically a cartesian operad is an operad built from arbitrary maps
+between finite index sets, rather than just using the core groupoid.</p>
+<p>In other words we build a monoid</p>
+<h2 id="languages">Languages</h2>
+<p>A <strong>language</strong> is a finite set of symbols.</p>
+<p>We divide these symbols into two types: logical, and non-logical (the
+signature)</p>
+<p>In practice, since the logical symbols are usually fixed, we usually
+define the language to just be the signature.</p>
+<h3 id="logical-symbols">Logical symbols</h3>
+<p><code class="verbatim">Variables:</code> A countably infinite set
+<span
+class="math inline"><em>V</em> = {<em>v</em><sub>0</sub>, <em>v</em><sub>1</sub>, …}</span></p>
+<p><code class="verbatim">Connectives:</code> The symbols <span
+class="math inline">¬,→</span></p>
+<p><code class="verbatim">Quantifiers:</code> <span
+class="math inline">∀</span></p>
+<p><code class="verbatim">Equality:</code> <span
+class="math inline">=</span></p>
+<h3 id="signature-non-logical">Signature (non-logical)</h3>
+<p>A <strong>signature</strong> <span
+class="math inline">(ℒ, <em>f</em>)</span> is a set of symbols along
+with a function <span class="math inline"><em>f</em> : ℒ → ℕ</span>,
+which says how many inputs each symbol has.</p>
+<p>These are domain-specific symbols that you add in, depending on what
+area of math you're working on.</p>
+<ol>
+<li><p>Examples</p>
+<p><code class="verbatim">Set theory:</code> <span
+class="math inline">ℒ = {∈}</span> with <span
+class="math inline"><em>f</em>( ∈ ) = 2</span>. By this we really mean
+that the signature is a set on the level of the metatheory, not in set
+theory itself.</p>
+<p><code class="verbatim">Rings:</code> <span
+class="math inline">ℒ = {0, 1, +, ×}</span> with <span
+class="math inline">0, 1</span> having arity zero, and <span
+class="math inline">×, +</span> having arity two.</p></li>
+</ol>
+<h2 id="theories">Theories</h2>
+<h2 id="models">Models</h2>
+<h2 id="signatures">Signatures</h2>
+<p>A signature <span
+class="math inline"><em>L</em> = (<em>F</em>, <em>R</em>, <em>f</em>)</span>
+is a collection made up of a set <span
+class="math inline"><em>F</em></span> called <strong>function
+symbols</strong>, a set <span class="math inline"><em>R</em></span>
+called <strong>relation symbols</strong> and a function <span
+class="math inline"><em>f</em> : <em>F</em> ⊔ <em>R</em> → ℕ</span>
+called the <strong>arity function</strong></p>
+<p><code class="verbatim">Morphisms:</code> A morphism <span
+class="math inline"><em>ϕ</em> : <em>L</em><sub>1</sub> → <em>L</em><sub>2</sub></span>
+is a collection of maps <span
+class="math inline"><em>ϕ</em><sub><em>F</em></sub> : <em>F</em><sub>1</sub> → <em>F</em><sub>2</sub></span>
+and <span
+class="math inline"><em>ϕ</em><sub><em>R</em></sub> : <em>R</em><sub>1</sub> → <em>R</em><sub>2</sub></span>
+that preserve arity: <span
+class="math inline"><em>f</em><sub>1</sub>(<em>x</em>) = <em>f</em><sub>2</sub>(<em>ϕ</em>(<em>x</em>))</span>.</p>
+<h2 id="first-order-sentences">First order sentences</h2>
+<p><code class="verbatim">Closed:</code></p>
+<h2 id="translation-of-formulas">Translation of formulas</h2>
+<h2 id="syntactic-functor">Syntactic functor</h2>
+<p>The syntactic functor <span
+class="math inline">Sen : Sig → Set</span> is a functor from signatures
+to sets, defined by</p>
+<p><code class="verbatim">Objects:</code> Maps each signature <span
+class="math inline"><em>L</em></span> to the set of all closed first
+order sentences over <span class="math inline"><em>L</em>.</span></p>
+<p><code class="verbatim">Morphisms:</code> Maps <span
+class="math inline"><em>f</em> : <em>L</em><sub>1</sub> → <em>L</em><sub>2</sub></span>
+to the translation of formulas</p>
+<h2 id="signature-structures">Signature-structures</h2>
+<p>Let <span class="math inline"><em>L</em></span> be a signature. Then
+an <span class="math inline"><em>L</em></span>-structure <span
+class="math inline">ℳ = (<em>M</em>, <em>F</em><sub><em>M</em></sub>, <em>R</em><sub><em>M</em></sub>)</span>
+is a set <span class="math inline"><em>M</em></span>, and</p>
+<h2 id="semantic-functor">Semantic functor</h2>
+<p>The semantic functor <span
+class="math inline">Mod : Sig<sup><em>o</em><em>p</em></sup> → Cat</span>
+is a presheaf from signatures to categories, defined by</p>
+<p><code class="verbatim">Objects:</code> Sends each signature <span
+class="math inline"><em>L</em></span> to the category whose objects are
+<span class="math inline"><em>L</em></span>-structures and whose
+morphisms are <span class="math inline"><em>L</em></span>-morphisms.</p>
+<p><code class="verbatim">Morphisms:</code></p>
+<h2 id="category-of-signatures">Category of Signatures</h2>
+<p>The category of signatures is</p>
+<h2 id="category-of-languages">Category of languages</h2>
+<h2 id="category-of-sentences">Category of sentences</h2>
+<h2 id="logics">Logics</h2>
+<p>A <strong>logic</strong> is a functor <span
+class="math inline">Lang → Sent</span> which sends each language to a
+set of sentences.</p>
+<h2 id="terms">Terms</h2>
+<p>Given a logic <span class="math inline"></span></p>
+<h2 id="non-logical-symbols">Non-logical symbols</h2>
+<h1 id="theorems">Theorems</h1>
+<h2 id="gödels-completeness-theorem">Gödel's completeness theorem</h2>
+<h2 id="löwenhim-skolem-theorems">Löwenhim-Skolem theorems</h2>
+<h2 id="lindströms-theorem">Lindström's theorem</h2>
+<h2 id="the-compactness-theorem">The compactness theorem</h2>
+<h1 id="examples-1">Examples</h1>
+</body>
+</html>
