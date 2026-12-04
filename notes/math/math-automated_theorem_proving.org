@@ -47,9 +47,6 @@ None of these approaches allow the AI to learn how to actually come up with new 
 
 =Gödel-problem:= If a synthetic generator discovers a theorem through forward deduction, the forward trace that acquired the statement is *already a proof*. That means that if it can only discover statements by using its convoluted approach that misses simple proofs, it will never be able to find those statements that *only have simple proofs* 
 
-=Verification kernel:= 
-
-=Search engine:=  
 
 
 * Definitions

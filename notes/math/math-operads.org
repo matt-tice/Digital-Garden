@@ -10,17 +10,71 @@
 
 * Summary
 
+we can view them as maps from finite sets and bijections into a symmetric monoidal category. Then the product of operads is defined using a coend
+
+\[
+(O \boxtimes P)(X) = \int^{A} O(A) \otimes \coprod_{\lambda \in \text{Partitions of } X} \bigotimes_{B \in \lambda} P(B)
+\]
+ 
 
 * Definitions
 
+** Species
+
+Let \( \mathcal{V}  \) be a monoidal category. A *\( \mathcal{V}  \)-species* is a functor \( F: \text{Fin}^{\cong} \rightarrow \mathcal{V}  \) from the category of finite sets and bijections.
+
+** Cartesian species
+
+Let \( \mathcal{V}  \) be a *Cartesian*  monoidal category. A *Cartesian \( \mathcal{V}  \)-species* is a functor \( F: \text{Fin} \rightarrow \mathcal{V}  \) from the category of finite sets.
+
+
 ** Day convolution
 
-Let \( \mathcal{V} \) be symmetric monoidal and \( \mathcal{C} \) be \( \mathcal{V} \)-enriched and monoidal. Given any two enriched functors \( F,G: \mathcal{C}^{op} \rightarrow \mathcal{V} \) their *Day convolution* is the functor
+Let \( \mathcal{V} \) be symmetric monoidal and cocomplete and \( \mathcal{C} \) be \( \mathcal{V} \)-enriched and monoidal. Given any two enriched functors \( F,G: \mathcal{C}^{op} \rightarrow \mathcal{V} \) their *Day convolution* is the functor
 \[
-(F \otimes G)[A] = \int^{(B_{1}, B_{2}) \in  \mathcal{C} \times \mathcal{C}} \operatorname{Hom}_{\mathcal{C}} (B_{1} \otimes B_{2} , A) \otimes F(B_{1}) \otimes G(B_{2})
+(F \circledast G)[A] = \int^{(B_{1}, B_{2}) \in  \mathcal{C} \times \mathcal{C}} \operatorname{Hom}_{\mathcal{C}} (B_{1} \otimes_{\mathcal{C}} B_{2} , A) \otimes_{\mathcal{V}} F(B_{1}) \otimes_{\mathcal{V}} G(B_{2})
 \]
 
-In the case of set-enrichment
+*** Intuition
+
+
+
+
+=Sets:= Let \( \mathcal{V} = \text{Set}  \). And take \( \mathcal{C} = \text{Fin}^{\cong}  \) to be the groupoid of finite sets and bijections with the monoidal product being the disjoint union. Then the coend will contain \( \operatorname{Hom}(a \sqcup b , n)  \), which corresponds to all the partitions of \( n  \) into two blocks (of size \( a  \) and \( b.  \)) Then the coend looks like \( \sum_{a + b = n} F(a) \otimes G(b)  \), which is why it's called *convolution.* 
+
+=Monoidal:= The functor category \( [\mathcal{C}, \mathcal{V}]  \) is monoidal under Day convolution. The monoids in this monoidal category are precisely the *lax monoidal functors.* 
+
+*** Examples
+
+**** Polynomials
+
+Let \( \mathcal{C}  \) be the discrete category of natural numbers with addition as the monoidal product, and let \( \mathcal{V}  \) be vector spaces. Since \( \mathcal{C}  \) has no non-trivial morphisms, we can trivially enrich it over \( \mathcal{V}  \). Now the maps \( a + b \rightarrow c  \) only exist when \( a + b = c  \). And a functor \( \mathbb{N} \rightarrow \text{Vec}  \) just picks out a sequence of vector spaces.
+
+We get
+\[
+(F \circledast G )[n] = \bigoplus_{a + b = n} F_{a} \otimes G_{b}
+\]
+
+
+**** Group algebras
+
+** Copowers
+
+Let \( B  \) be an object in \( \mathcal{V}  \)
+
+\[
+(B \odot F)(X) = B \otimes_{\mathcal{V}} F(X)
+\]
+
+
+
+** Substitution product
+
+\[
+(P \circ Q)[A] = \int^{B} P(B) \odot Q^{\circledast B}
+\]
+
+
 
 
 ** Composition product
@@ -77,6 +131,10 @@ F: S[C]^{op} \times C \rightarrow \mathcal{V}
 =Bijections:= The action of a bijection \(\sigma \) is defined on the indices. If we have a constant sequence \(\)
 
 The maps have to have two indices, to allow you to utilize the action of the symmetric group. If we think about it in terms of *string diagrams*, one of the indices corresponds to the order that you write terms down at the bottom of the tree, while the other corresponds to the order that you twist the wires into above your sequence.
+
+
+** Cartesian symmetric sequences
+
 
 
 * Theorems

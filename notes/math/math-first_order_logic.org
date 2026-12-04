@@ -1,0 +1,130 @@
+:PROPERTIES:
+:ID:       0780b6e4-aaa2-4902-b741-f73a376b7d13
+:END:
+#+title: first-order logic
+#+filetags: :math:foundations:
+
+* References
+
+
+
+* Summary
+
+First order logic studies both *syntax* and *semantics.* To get the syntax, you fix the language and use variables, logical connectives, and quantifiers to build terms and formulas. 
+
+Then a model is a set equipped with actual functions that interpret the symbols in the language.
+
+* Definitions
+
+** Cartesian operads
+
+*** Intuition
+
+Cartesian operads are operads that also allow duplication of inputs and dropping inputs
+
+Basically a cartesian operad is an operad built from arbitrary maps between finite index sets, rather than just using the core groupoid.
+
+In other words we build a monoid
+
+** Languages
+
+A *language* is a finite set of symbols.
+
+We divide these symbols into two types: logical, and non-logical (the signature)
+
+In practice, since the logical symbols are usually fixed, we usually define the language to just be the signature.
+
+*** Logical symbols
+
+=Variables:= A countably infinite set \( V = \left\{ v_{0}, v_{1}, \ldots  \right\}  \)
+
+=Connectives:= The symbols \( \neg , \rightarrow  \)
+
+=Quantifiers:= \( \forall  \)
+
+=Equality:= \( =  \)
+
+*** Signature (non-logical)
+
+A *signature* \( (\mathcal{L}, f)  \) is a set of symbols along with a function \( f: \mathcal{L} \rightarrow \mathbb{N}  \), which says how many inputs each symbol has.
+
+These are domain-specific symbols that you add in, depending on what area of math you're working on.
+
+**** Examples
+
+=Set theory:= \( \mathcal{L} = \left\{ \in  \right\}  \)  with \( f(\in ) = 2  \). By this we really mean that the signature is a set on the level of the metatheory, not in set theory itself.
+
+=Rings:= \( \mathcal{L} = \left\{ 0, 1, +, \times \right\}  \) with \( 0,1  \) having arity zero, and \( \times, +  \) having arity two.
+
+
+** Theories
+
+** Models
+
+** Signatures
+
+A signature \( L = (F, R , f)  \) is a collection made up of a set \( F  \) called *function symbols*, a set \( R  \) called *relation symbols* and a function \( f: F \sqcup R \rightarrow \mathbb{N}  \) called the *arity function* 
+
+=Morphisms:= A morphism \( \phi : L_{1} \rightarrow L_{2}  \) is a collection of maps \( \phi_{F} : F_{1} \rightarrow F_{2}  \) and \( \phi_{R} : R_{1} \rightarrow R_{2}  \) that preserve arity: \( f_{1}(x) = f_{2}(\phi (x))  \).
+
+** First order sentences
+
+
+=Closed:= 
+
+** Translation of formulas
+
+** Syntactic functor
+
+The syntactic functor \( \text{Sen}: \text{Sig} \rightarrow \text{Set}  \) is a functor from signatures to sets, defined by
+
+=Objects:= Maps each signature \( L  \) to the set of all closed first order sentences over \( L.  \) 
+
+=Morphisms:= Maps \( f : L_{1} \rightarrow L_{2}  \) to the translation of formulas
+
+** Signature-structures
+
+Let \( L  \) be a signature. Then an \( L  \)-structure \( \mathcal{M} = (M, F_{M}, R_{M})  \) is a set \( M  \), and 
+
+** Semantic functor
+
+The semantic functor \( \text{Mod}: \text{Sig}^{op} \rightarrow \text{Cat}  \) is a presheaf from signatures to categories, defined by
+
+=Objects:= Sends each signature \( L  \) to the category whose objects are \( L  \)-structures and whose morphisms are \( L  \)-morphisms.
+
+=Morphisms:= 
+
+
+** Category of Signatures
+
+The category of signatures is 
+
+** Category of languages
+
+** Category of sentences
+
+** Logics
+
+A *logic* is a functor \( \text{Lang} \rightarrow \text{Sent}  \) which sends each language to a set of sentences.
+
+** Terms
+
+Given a logic \(   \)
+
+** Non-logical symbols
+
+
+
+* Theorems
+
+** Gödel's completeness theorem
+
+
+** Löwenhim-Skolem theorems
+
+** Lindström's theorem
+
+
+** The compactness theorem
+
+* Examples
