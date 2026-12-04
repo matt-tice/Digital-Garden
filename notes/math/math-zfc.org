@@ -1,0 +1,167 @@
+:PROPERTIES:
+:ID:       530d8fce-84bc-4b5b-827f-69e053257252
+:END:
+#+title: ZFC
+#+filetags: :math:set_theory:
+
+* References
+
+
+
+* Summary
+
+When we do model theory, we're already working inside of ZFC. So to talk about models of ZFC, we're presupposing that we have ZFC. Gödel's second incompleteness theorem says that we have to do this: ZFC can't prove its own consistency.
+
+So technically speaking, you can't prove /ZFC has a model/. Rather, you prove something like /If there is a proof of a contradiction from ZFC +  something else, I can transform that string into a finite proof of a contradiction from ZFC alone./ 
+
+=Ultra-finitism:= In this metatheory, you reject the concept that strings of all possible finite lengths are something reasonable to allow in mathematics. If a string takes more bits of information than there are atoms in the universe, for example, why should we consider that something allowed in our metatheory? This seems particularly pertinent in the age of AI --- by tuning the cut-off parameter of our ultra-finitist metatheory, we can try to distinguish "human" mathematics from things that are expressible by machines but inaccessible to humans.
+
+=Proofs:= In classical logic a proof is really just a finite sequence of strings
+
+=Cut-elimination:= Gentzen's theorem says that any proof using lemmas (cuts) can be re-expressed as a direct, lemma-free proof. However the blowup size in the lemma-free proof can be enormous.
+
+The concept of lemma here is a bit different than what we normally mean. It means something more like a function in a computer code --- as in, it's something that's in your program (proof), but that once you define it, you can call it a bunch of times. So you don't reduce the length of a proof by not including the length of the lemma /at all/. Like you don't just get a one line proof by saying /This follows from Lemma 3./ You still have to include the lemma at least once; but then if you call it multiple times, you don't have to add any additional work. Going back to a computer analogy, there are *no external libraries* allowed --- everything has to be done inside of the proof being attempted.
+
+So in ZFC you can't really say /Let \( f: \mathbb{R} \rightarrow \mathbb{R}  \) be a function/. Instead, when you write that, you really mean that in the background you're constructing all of the math you need to define all of those symbols, working from the axioms of ZFC up. So the proof or statement of anything is *massive.* 
+
+=Parikh's theorem:= You can take Peano Arithmetic, add a new constant symbol \( c  \), and add axioms saying \( c > 0, \ldots , c > n  \) for some huge finite number \( n  \), along with an axiom that says \( c   \) is non-standard. This is an inconsistent theory classically: it requires about \( n  \) steps to write down. But in the ultra-finitist setting, the proof can't be done if \( n  \) is high enough. The inconsistent theory then is not verifiably inconsistent in this math.
+
+=Cook's program:= Is there a proof system in which every tautology has a polynomial-sized proof. Most experts believe there is no such system, meaning that there are true statements whose shortest possible proof in any formal system is exponentially long
+
+=Tautology:= A boolean formula containing variables which evaluates to TRUE under every possible truth assignment of its variables. Consider trying to prove something like "there are no positive integers \( a,b,c < 2^{100}  \) such that..." Saying that "no counterexamples exist" means the same thing as saying that if you take the binary formula encoding this proposition \( \phi   \), then \( \lnot \phi   \) is a tautology: you can put in any value for the variables, but 
+
+=Proof systems:= Cook and Reckhow gave a definition of a propositional proof system: it's a polynomial-time computable surjective function from strings onto TAUT, the class/set of all tautologies --- the point being that every tautology has at least one proof. You might wonder where the garbage strings go --- they just sent to some fixed tautology, like TRUE.
+
+A proof system is *polynomially bounded* if there is some polynomial \( p(n)  \) such that every tautology of length \( n  \) has a proof of length at most \( p(n)  \).
+
+The Cook-Reckhow theorem is then that 
+        There exists a polynomially bounded propositional proof system if and only if \( \operatorname{NP} = \operatorname{coNP}  \)
+
+Then NP = coNP is equivalent to something like, every true statement has a *perfect proof* , or a Proof from the Book, as Erdos would say --- one that's tiny, even if we aren't allowed to appeal to just cutting out certain parts of the proof and calling it a lemma. It's that all of the conceptual insight has to be fundamentally small.
+
+This seems incredibly unlikely, since even when we develop new math that helps us prove certain statements easier, we've really just *rerouted the work*, not eliminated it --- you still have to do the work of establishing the brand-new theory; you don't just get to eliminate the hard work fundamentally. In other words, in math what we typically do is called *amortized compression* --- we pay a steep upfront cost to build machinery that we can reuse later (which is basically just what these formal lemmas are doing.)
+
+=Non-automatizability:= There are in fact (this is proven) certain statements that *only have short proofs!* There are certain theorems where brute-force takes exponentially many steps, but a conceptual proof is polynomial. For example, the *Pigeonhole Prinicple*. A standard SAT solver needs to explore \( 2^{n/20}  \) branches to verify that \( n+1  \) pigeons can't fit into \( n  \) holes. A human just defines induction.
+
+There's an absolutely glorious theorem called the *Non-Automatizability of Proof Systems*: Even when a tautology is guaranteed to have a tiny polynomial proof, finding the proof is still NP
+
+So there's simply no algorithm that could go and check "all the short proofs", even when they exist. The space of all one-page proofs is gargantuan.
+
+* Definitions
+
+** Metatheory
+
+It's impossible to actually write absolutely everything down rigorously --- at some level you have to appeal to a metatheory that you take for granted.
+
+For example, if you want to define first order logic, then you need to use certain ideas like /propositions/, if you try to rigorously define those using some underlying theory, it's going to involve further concepts that you haven't defined yet, and so on.
+
+Determining which metatheory you use at the start is incredibly important.
+
+Even *defining what a metatheory is* might not be strictly possible, depending on what you mean by that, because the metatheory might have to exist prior to the concepts used to define it.
+
+** Primitive Recursive Arithmetic
+
+A metatheory which allows
+
+Finite strings of symbols
+
+You can count parentheses in a string to verify it is a well-formed formula, and you can check whether a finite list of strings obeys the rules of a deduction system.
+
+** Object theory
+
+** Formulas
+
+Formulas are finite strings of symbols in the metatheory
+
+*** Intuition
+
+Not all formulas are sets. In order for a formula to be considered a set, we have to apply one of the axioms to show that it is. Otherwise, it lives outside of the universe
+
+=Ontology:= The formula \( x \in \operatorname{Ord}  \) does not mean that there's some object of ordinals which \( x  \) is a part of; it's just a formal string of symbols in the metatheory which stands for a particular *first order formula* 
+
+
+** ZFC Axioms
+
+We write in the first order language \( L_{\in} = \in  \). We have variables, equality and the \( \in   \)
+
+=Extensionality:= Two sets are equal if and only if they have the same elements:
+\[
+\forall x \forall y \left[ \forall z (z \in x \leftrightarrow z \in y) \rightarrow x = y \right]
+\]
+The converse of this statement is a theorem of first order logic with equality.
+
+=Empty set:= 
+\[
+\exists x \forall y (y \notin x)
+\]
+
+=Pairing:= 
+\[
+\forall x \forall y \exists z \forall w (w \in  z \leftrightarrow (w = x \vee w = y))
+\]
+
+=Union:= Interpret the set \( \mathcal{F}  \) as a family of sets
+\[
+\forall \mathcal{F} \exists U \forall x (x \in  U \leftrightarrow \exists A \in   \mathcal{F}(x \in  A))
+\]
+ 
+
+=Separation:= (Schema) For every first order formula \( \phi (x, p_{1}, \ldots , p_{n})  \) in \( L_{\in }  \) we have the axiom
+\[
+\forall A \forall p_{1} \ldots \forall p_{n} \exists B \forall x \left( x \in  B \leftrightarrow (x \in  A \wedge \phi (x, p_{1} , \ldots , p_{n})) \right)
+\]
+
+This is a schema because we can't quantify over all formulas \( \phi   \), since they live in the first-order languge \( L_{\in }  \), which would require a second-order language.
+
+=Power sets:= Let \( S \subseteq A  \) be shorthand for \( \forall z (z \in S \rightarrow z \in  A)  \). Then the axiom is
+
+\[
+\forall A \exists P \forall S (S \in  P \leftrightarrow S \subseteq A)
+\]
+
+
+=Infinity:= We have that \( \varnothing  \) is the set from the axiom of the empty set. And \( \{ x \}  \) is the defined from the pairing axiom by pairing \( x  \) with itself. And \( x \cup \{ x \}  \) is the set obtained by applying the axiom of union to the pairing set \( \{ x, \{ x, x \} \}  \)
+
+\[
+\exists I ( \varnothing \in  I \wedge \forall x \in I (x \cup \left\{ x \right\} \in  I))
+\]
+
+=Replacement:=  (Schema) For every first order formula \( \phi (x,y, p_{1}, \ldots, p_{n})  \)
+\[
+\forall A \forall p_{1} \ldots \forall p_{n} \left[ \forall x \in  A \exists ! y \phi (x,y, p_{1} ,\ldots , p_{n}) \rightarrow \exists B \forall y \left(  y \in  B \leftrightarrow \exists x \in  A \phi (x,y, p_{1} , \ldots , p_{n}) \right) \right]
+\]
+
+
+=Foundation:= We use \( A \cap B  \) to mean 
+
+\[
+\forall x [ x \ne \varnothing \rightarrow \exists y \in  x (y \cap x = \varnothing)]
+\]
+
+=Axiom of Choice:= 
+\[
+\forall \mathcal{F} [ (\forall A \in  \mathcal{F} (A \ne \varnothing)) \rightarrow \exists f (\operatorname{Func}(f) \wedge \operatorname{dom}(f) = \mathcal{F} \wedge \forall A \in  \mathcal{F}(f (A) \in  A))]
+\]
+
+
+
+
+* Theorems
+
+** Ordered pairs exist
+
+Let \( (a,b) = \left\{ \{a \} , \{a,b \} \right\}  \). Then \( \forall a \forall b \exists (a,b)  \)
+
+*** Proof
+
+By definition \( \left\{ a \right\}  \) is the set defined by the pairing axiom by pairing \( a  \) with itself. Similarly we have a set \( \left\{ a,b \right\}  \) from pairing. Then we can pair those sets to get \( (a,b)  \).
+
+** No self-membership
+
+\( \forall x (x \notin x)  \)
+
+*** Proof
+
+
+
+* Examples

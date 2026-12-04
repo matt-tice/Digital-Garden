@@ -1,0 +1,23 @@
+:PROPERTIES:
+:ID:       5e219f55-22b8-4156-ba64-88b7a79ea307
+:END:
+#+title: set theory
+#+filetags: :math:formalism:first_order:
+
+* References
+
+
+
+* Summary
+
+
+In ZFC *everything is a set.* The constituent pieces are first-order logic with equality and a single binary predicate.
+
+* Definitions
+
+
+
+
+* Theorems
+
+* Examples

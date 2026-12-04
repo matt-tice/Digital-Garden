@@ -1,0 +1,62 @@
+:PROPERTIES:
+:ID:       e94b1c6e-1444-48bc-9198-51802fb70ffb
+:END:
+#+title: automated theorem proving
+#+filetags: :math:computer_science:
+
+* References
+
+
+
+* Summary
+
+There are
+
+=Interactive proof assistants:= These are things like Lean, Coq, Isabelle. They contain a formal language along with a *proof-checker*. They're typically built on Dependent Type Theory (calculus of inductive constructions), rather than ZFC
+
+=Curry-Howard Correspondence:= A proposition is a type. A proof of the proposition is a computer program (term) whose output has the type of the proposition to be proved. Checking if a proof is valid means checking that the type output by the program matches the type of the intended proposition.
+
+=De Bruijn Criterion:= Every Lean proof compiles down to a proof-term verified by a kernel of only a few thousand lines of code. So all you need is to trust the kernel.
+
+=Symbolic solvers:= Like SAT/SOMETHING and First Order Provers. These were the old standard, prior to modern AI, and are still used in Lean and Coq as *hammers* like /aesop / smt/ 
+
+=SAT/SMT:= Reduce problems to propositional logic (resolution) or decidable theories. They use Conflict-Driven Clause Learning: when a search reaches a contradiction, the solver determines what caused the failure and then makes a note, so it doesn't make the same mistake again.
+
+=Saturation provers:= Like Vampire and E. Designed for first order logic. They take a set of axioms and the negation of the goal and deduce new clauses using resolution and paramodulation until they derive the empty clause.
+
+=Neural-symbolic search:= Things like AlphaProof, DeepSeek-Prover, Goedel-Prover. Symbolic search explodes into the exponential very quickly. The neural-symbolic approach alters this through several steps
+
+        - Autoformalization: an LLM turns a problem in latex into lean code
+        - Policy and Value Networks: Given the lean proof state (hypotheses and goal) a transformer model predicts the most promising next lean tactic to apply. This is a way of pruning the search tree down
+        - Tree Search: Because LLMs hallucinate, the AI needs to run a tree search, feeding candidate tactics into lean's compiler *at every step*, to make sure that what it's doing is legitimate.
+        - Synthetic reinforcement learning: Because there aren't a lot of formal proofs made by humans to train on, AI will generate millions of math problems (these are called *synthetic* problems), solve them via tree search and then train the neural network on those.
+
+=Distribution collapse:= This is a serious problem for any system trained on *synthetic* data (ie data that the AI generates for itself, like in this case with the synthetic math problems). It's not too bad when it comes to games like chess or go, because the game space is so constrained that there are only so many moves you can play in a given position (even if that number is very large for humans). But in math, coming up with *interesting statements* that you want to prove is an art in itself: most of the statements that an AI will generate and try to prove will either be false or boring.
+
+This is the same issue that AI has with art --- coming up with an interesting or impactful idea for an art piece is just as difficult (if not more so) than actually creating the piece. Because of that, AI can't just create a bunch of synthetic art to train on without its art coming off as really boring to people.
+
+=Forward deduction:= The AI starts with some set of axioms and theorems in mathlib. It then applies random sequences of valid forward tactics/deductions to derive a new true statement. It then takes that true statement and tries to prove it from scratch. The main issue with this is that just applying random forward walks usually doesn't create interesting theorems; just ugly algebraic identities.
+
+=Subgoal extraction:= The AI scrapes the arxiv, textbooks, etc to get real human math, and systematically mutates them; changing constants, weakening assumptions, generalizing objects. It then uses these mutated statements as training data
+
+=GAN-style:= You take two models: one (the Proposer) is rewarded for generating statements that are just at the edge of the Solver's current ability (not so easy that the Solver gets them 100% of the time or so difficult that it gets them 0% of the time.)
+
+None of these approaches allow the AI to learn how to actually come up with new ideas (like inventing sheaves)
+
+=Model collapse:= Reinforcement learning rewards /solved problems/. Thus the AI will learn off of areas that have the easiest time of making these problems. This is why uninteresting things like proofs involving messy algebraic manipulations, inequalities, and elementary combinatorics get learned and proven by the AI, rather than deep conceptual proofs.
+
+=Gödel-problem:= If a synthetic generator discovers a theorem through forward deduction, the forward trace that acquired the statement is *already a proof*. That means that if it can only discover statements by using its convoluted approach that misses simple proofs, it will never be able to find those statements that *only have simple proofs* 
+
+=Verification kernel:= 
+
+=Search engine:=  
+
+
+* Definitions
+
+
+
+
+* Theorems
+
+* Examples
