@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>ZFC</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">ZFC</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<p>When we do model theory, we're already working inside of ZFC. So to
+talk about models of ZFC, we're presupposing that we have ZFC. Gödel's
+second incompleteness theorem says that we have to do this: ZFC can't
+prove its own consistency.</p>
+<p>So technically speaking, you can't prove <em>ZFC has a model</em>.
+Rather, you prove something like <em>If there is a proof of a
+contradiction from ZFC + something else, I can transform that string
+into a finite proof of a contradiction from ZFC alone.</em></p>
+<p><code class="verbatim">Ultra-finitism:</code> In this metatheory, you
+reject the concept that strings of all possible finite lengths are
+something reasonable to allow in mathematics. If a string takes more
+bits of information than there are atoms in the universe, for example,
+why should we consider that something allowed in our metatheory? This
+seems particularly pertinent in the age of AI — by tuning the cut-off
+parameter of our ultra-finitist metatheory, we can try to distinguish
+"human" mathematics from things that are expressible by machines but
+inaccessible to humans.</p>
+<p><code class="verbatim">Proofs:</code> In classical logic a proof is
+really just a finite sequence of strings</p>
+<p><code class="verbatim">Cut-elimination:</code> Gentzen's theorem says
+that any proof using lemmas (cuts) can be re-expressed as a direct,
+lemma-free proof. However the blowup size in the lemma-free proof can be
+enormous.</p>
+<p>The concept of lemma here is a bit different than what we normally
+mean. It means something more like a function in a computer code — as
+in, it's something that's in your program (proof), but that once you
+define it, you can call it a bunch of times. So you don't reduce the
+length of a proof by not including the length of the lemma <em>at
+all</em>. Like you don't just get a one line proof by saying <em>This
+follows from Lemma 3.</em> You still have to include the lemma at least
+once; but then if you call it multiple times, you don't have to add any
+additional work. Going back to a computer analogy, there are <strong>no
+external libraries</strong> allowed — everything has to be done inside
+of the proof being attempted.</p>
+<p>So in ZFC you can't really say <em>Let <span
+class="math inline"><em>f</em> : ℝ → ℝ</span> be a function</em>.
+Instead, when you write that, you really mean that in the background
+you're constructing all of the math you need to define all of those
+symbols, working from the axioms of ZFC up. So the proof or statement of
+anything is <strong>massive.</strong></p>
+<p><code class="verbatim">Parikh's theorem:</code> You can take Peano
+Arithmetic, add a new constant symbol <span
+class="math inline"><em>c</em></span>, and add axioms saying <span
+class="math inline"><em>c</em> &gt; 0, …, <em>c</em> &gt; <em>n</em></span>
+for some huge finite number <span class="math inline"><em>n</em></span>,
+along with an axiom that says <span
+class="math inline"><em>c</em></span> is non-standard. This is an
+inconsistent theory classically: it requires about <span
+class="math inline"><em>n</em></span> steps to write down. But in the
+ultra-finitist setting, the proof can't be done if <span
+class="math inline"><em>n</em></span> is high enough. The inconsistent
+theory then is not verifiably inconsistent in this math.</p>
+<p><code class="verbatim">Cook's program:</code> Is there a proof system
+in which every tautology has a polynomial-sized proof. Most experts
+believe there is no such system, meaning that there are true statements
+whose shortest possible proof in any formal system is exponentially
+long</p>
+<p><code class="verbatim">Tautology:</code> A boolean formula containing
+variables which evaluates to TRUE under every possible truth assignment
+of its variables. Consider trying to prove something like "there are no
+positive integers <span
+class="math inline"><em>a</em>, <em>b</em>, <em>c</em> &lt; 2<sup>100</sup></span>
+such that…" Saying that "no counterexamples exist" means the same thing
+as saying that if you take the binary formula encoding this proposition
+<span class="math inline"><em>ϕ</em></span>, then <span
+class="math inline">¬<em>ϕ</em></span> is a tautology: you can put in
+any value for the variables, but</p>
+<p><code class="verbatim">Proof systems:</code> Cook and Reckhow gave a
+definition of a propositional proof system: it's a polynomial-time
+computable surjective function from strings onto TAUT, the class/set of
+all tautologies — the point being that every tautology has at least one
+proof. You might wonder where the garbage strings go — they just sent to
+some fixed tautology, like TRUE.</p>
+<p>A proof system is <strong>polynomially bounded</strong> if there is
+some polynomial <span class="math inline"><em>p</em>(<em>n</em>)</span>
+such that every tautology of length <span
+class="math inline"><em>n</em></span> has a proof of length at most
+<span class="math inline"><em>p</em>(<em>n</em>)</span>.</p>
+<p>The Cook-Reckhow theorem is then that There exists a polynomially
+bounded propositional proof system if and only if <span
+class="math inline">NP  = coNP </span></p>
+<p>Then NP = coNP is equivalent to something like, every true statement
+has a <strong>perfect proof</strong> , or a Proof from the Book, as
+Erdos would say — one that's tiny, even if we aren't allowed to appeal
+to just cutting out certain parts of the proof and calling it a lemma.
+It's that all of the conceptual insight has to be fundamentally
+small.</p>
+<p>This seems incredibly unlikely, since even when we develop new math
+that helps us prove certain statements easier, we've really just
+<strong>rerouted the work</strong>, not eliminated it — you still have
+to do the work of establishing the brand-new theory; you don't just get
+to eliminate the hard work fundamentally. In other words, in math what
+we typically do is called <strong>amortized compression</strong> — we
+pay a steep upfront cost to build machinery that we can reuse later
+(which is basically just what these formal lemmas are doing.)</p>
+<p><code class="verbatim">Non-automatizability:</code> There are in fact
+(this is proven) certain statements that <strong>only have short
+proofs!</strong> There are certain theorems where brute-force takes
+exponentially many steps, but a conceptual proof is polynomial. For
+example, the <strong>Pigeonhole Prinicple</strong>. A standard SAT
+solver needs to explore <span
+class="math inline">2<sup><em>n</em>/20</sup></span> branches to verify
+that <span class="math inline"><em>n</em> + 1</span> pigeons can't fit
+into <span class="math inline"><em>n</em></span> holes. A human just
+defines induction.</p>
+<p>There's an absolutely glorious theorem called the
+<strong>Non-Automatizability of Proof Systems</strong>: Even when a
+tautology is guaranteed to have a tiny polynomial proof, finding the
+proof is still NP</p>
+<p>So there's simply no algorithm that could go and check "all the short
+proofs", even when they exist. The space of all one-page proofs is
+gargantuan.</p>
+<h1 id="definitions">Definitions</h1>
+<h2 id="metatheory">Metatheory</h2>
+<p>It's impossible to actually write absolutely everything down
+rigorously — at some level you have to appeal to a metatheory that you
+take for granted.</p>
+<p>For example, if you want to define first order logic, then you need
+to use certain ideas like <em>propositions</em>, if you try to
+rigorously define those using some underlying theory, it's going to
+involve further concepts that you haven't defined yet, and so on.</p>
+<p>Determining which metatheory you use at the start is incredibly
+important.</p>
+<p>Even <strong>defining what a metatheory is</strong> might not be
+strictly possible, depending on what you mean by that, because the
+metatheory might have to exist prior to the concepts used to define
+it.</p>
+<h2 id="primitive-recursive-arithmetic">Primitive Recursive
+Arithmetic</h2>
+<p>A metatheory which allows</p>
+<p>Finite strings of symbols</p>
+<p>You can count parentheses in a string to verify it is a well-formed
+formula, and you can check whether a finite list of strings obeys the
+rules of a deduction system.</p>
+<h2 id="object-theory">Object theory</h2>
+<h2 id="formulas">Formulas</h2>
+<p>Formulas are finite strings of symbols in the metatheory</p>
+<h3 id="intuition">Intuition</h3>
+<p>Not all formulas are sets. In order for a formula to be considered a
+set, we have to apply one of the axioms to show that it is. Otherwise,
+it lives outside of the universe</p>
+<p><code class="verbatim">Ontology:</code> The formula <span
+class="math inline"><em>x</em> ∈ Ord </span> does not mean that there's
+some object of ordinals which <span
+class="math inline"><em>x</em></span> is a part of; it's just a formal
+string of symbols in the metatheory which stands for a particular
+<strong>first order formula</strong></p>
+<h2 id="zfc-axioms">ZFC Axioms</h2>
+<p>We write in the first order language <span
+class="math inline"><em>L</em><sub>∈</sub> = ∈</span>. We have
+variables, equality and the <span class="math inline">∈</span></p>
+<p><code class="verbatim">Extensionality:</code> Two sets are equal if
+and only if they have the same elements: <span
+class="math display">∀<em>x</em>∀<em>y</em>[∀<em>z</em>(<em>z</em> ∈ <em>x</em> ↔︎ <em>z</em> ∈ <em>y</em>) → <em>x</em> = <em>y</em>]</span>
+The converse of this statement is a theorem of first order logic with
+equality.</p>
+<p><code class="verbatim">Empty set:</code> <span
+class="math display">∃<em>x</em>∀<em>y</em>(<em>y</em> ∉ <em>x</em>)</span></p>
+<p><code class="verbatim">Pairing:</code> <span
+class="math display">∀<em>x</em>∀<em>y</em>∃<em>z</em>∀<em>w</em>(<em>w</em> ∈ <em>z</em> ↔︎ (<em>w</em> = <em>x</em> ∨ <em>w</em> = <em>y</em>))</span></p>
+<p><code class="verbatim">Union:</code> Interpret the set <span
+class="math inline">ℱ</span> as a family of sets <span
+class="math display">∀ℱ∃<em>U</em>∀<em>x</em>(<em>x</em> ∈ <em>U</em> ↔︎ ∃<em>A</em> ∈ ℱ(<em>x</em> ∈ <em>A</em>))</span></p>
+<p><code class="verbatim">Separation:</code> (Schema) For every first
+order formula <span
+class="math inline"><em>ϕ</em>(<em>x</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)</span>
+in <span class="math inline"><em>L</em><sub>∈</sub></span> we have the
+axiom <span
+class="math display">∀<em>A</em>∀<em>p</em><sub>1</sub>…∀<em>p</em><sub><em>n</em></sub>∃<em>B</em>∀<em>x</em>(<em>x</em> ∈ <em>B</em> ↔︎ (<em>x</em> ∈ <em>A</em> ∧ <em>ϕ</em>(<em>x</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)))</span></p>
+<p>This is a schema because we can't quantify over all formulas <span
+class="math inline"><em>ϕ</em></span>, since they live in the
+first-order languge <span
+class="math inline"><em>L</em><sub>∈</sub></span>, which would require a
+second-order language.</p>
+<p><code class="verbatim">Power sets:</code> Let <span
+class="math inline"><em>S</em> ⊆ <em>A</em></span> be shorthand for
+<span
+class="math inline">∀<em>z</em>(<em>z</em> ∈ <em>S</em> → <em>z</em> ∈ <em>A</em>)</span>.
+Then the axiom is</p>
+<p><span
+class="math display">∀<em>A</em>∃<em>P</em>∀<em>S</em>(<em>S</em> ∈ <em>P</em> ↔︎ <em>S</em> ⊆ <em>A</em>)</span></p>
+<p><code class="verbatim">Infinity:</code> We have that <span
+class="math inline">⌀</span> is the set from the axiom of the empty set.
+And <span class="math inline">{<em>x</em>}</span> is the defined from
+the pairing axiom by pairing <span class="math inline"><em>x</em></span>
+with itself. And <span
+class="math inline"><em>x</em> ∪ {<em>x</em>}</span> is the set obtained
+by applying the axiom of union to the pairing set <span
+class="math inline">{<em>x</em>, {<em>x</em>, <em>x</em>}}</span></p>
+<p><span
+class="math display">∃<em>I</em>(⌀ ∈ <em>I</em> ∧ ∀<em>x</em> ∈ <em>I</em>(<em>x</em> ∪ {<em>x</em>} ∈ <em>I</em>))</span></p>
+<p><code class="verbatim">Replacement:</code> (Schema) For every first
+order formula <span
+class="math inline"><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)</span>
+<span
+class="math display">∀<em>A</em>∀<em>p</em><sub>1</sub>…∀<em>p</em><sub><em>n</em></sub>[∀<em>x</em> ∈ <em>A</em>∃!<em>y</em><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>) → ∃<em>B</em>∀<em>y</em>(<em>y</em> ∈ <em>B</em> ↔︎ ∃<em>x</em> ∈ <em>A</em><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>))]</span></p>
+<p><code class="verbatim">Foundation:</code> We use <span
+class="math inline"><em>A</em> ∩ <em>B</em></span> to mean</p>
+<p><span
+class="math display">∀<em>x</em>[<em>x</em> ≠ ⌀ → ∃<em>y</em> ∈ <em>x</em>(<em>y</em> ∩ <em>x</em> = ⌀)]</span></p>
+<p><code class="verbatim">Axiom of Choice:</code> <span
+class="math display">∀ℱ[(∀<em>A</em> ∈ ℱ(<em>A</em> ≠ ⌀)) → ∃<em>f</em>(Func (<em>f</em>) ∧ dom (<em>f</em>) = ℱ ∧ ∀<em>A</em> ∈ ℱ(<em>f</em>(<em>A</em>) ∈ <em>A</em>))]</span></p>
+<h1 id="theorems">Theorems</h1>
+<h2 id="ordered-pairs-exist">Ordered pairs exist</h2>
+<p>Let <span
+class="math inline">(<em>a</em>, <em>b</em>) = {{<em>a</em>}, {<em>a</em>, <em>b</em>}}</span>.
+Then <span
+class="math inline">∀<em>a</em>∀<em>b</em>∃(<em>a</em>, <em>b</em>)</span></p>
+<h3 id="proof">Proof</h3>
+<p>By definition <span class="math inline">{<em>a</em>}</span> is the
+set defined by the pairing axiom by pairing <span
+class="math inline"><em>a</em></span> with itself. Similarly we have a
+set <span class="math inline">{<em>a</em>, <em>b</em>}</span> from
+pairing. Then we can pair those sets to get <span
+class="math inline">(<em>a</em>, <em>b</em>)</span>.</p>
+<h2 id="no-self-membership">No self-membership</h2>
+<p><span
+class="math inline">∀<em>x</em>(<em>x</em> ∉ <em>x</em>)</span></p>
+<h3 id="proof-1">Proof</h3>
+<h1 id="examples">Examples</h1>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>automated theorem proving</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">automated theorem proving</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<p>There are</p>
+<p><code class="verbatim">Interactive proof assistants:</code> These are
+things like Lean, Coq, Isabelle. They contain a formal language along
+with a <strong>proof-checker</strong>. They're typically built on
+Dependent Type Theory (calculus of inductive constructions), rather than
+ZFC</p>
+<p><code class="verbatim">Curry-Howard Correspondence:</code> A
+proposition is a type. A proof of the proposition is a computer program
+(term) whose output has the type of the proposition to be proved.
+Checking if a proof is valid means checking that the type output by the
+program matches the type of the intended proposition.</p>
+<p><code class="verbatim">De Bruijn Criterion:</code> Every Lean proof
+compiles down to a proof-term verified by a kernel of only a few
+thousand lines of code. So all you need is to trust the kernel.</p>
+<p><code class="verbatim">Symbolic solvers:</code> Like SAT/SOMETHING
+and First Order Provers. These were the old standard, prior to modern
+AI, and are still used in Lean and Coq as <strong>hammers</strong> like
+<em>aesop / smt</em></p>
+<p><code class="verbatim">SAT/SMT:</code> Reduce problems to
+propositional logic (resolution) or decidable theories. They use
+Conflict-Driven Clause Learning: when a search reaches a contradiction,
+the solver determines what caused the failure and then makes a note, so
+it doesn't make the same mistake again.</p>
+<p><code class="verbatim">Saturation provers:</code> Like Vampire and E.
+Designed for first order logic. They take a set of axioms and the
+negation of the goal and deduce new clauses using resolution and
+paramodulation until they derive the empty clause.</p>
+<p><code class="verbatim">Neural-symbolic search:</code> Things like
+AlphaProof, DeepSeek-Prover, Goedel-Prover. Symbolic search explodes
+into the exponential very quickly. The neural-symbolic approach alters
+this through several steps</p>
+<ul>
+<li>Autoformalization: an LLM turns a problem in latex into lean
+code</li>
+<li>Policy and Value Networks: Given the lean proof state (hypotheses
+and goal) a transformer model predicts the most promising next lean
+tactic to apply. This is a way of pruning the search tree down</li>
+<li>Tree Search: Because LLMs hallucinate, the AI needs to run a tree
+search, feeding candidate tactics into lean's compiler <strong>at every
+step</strong>, to make sure that what it's doing is legitimate.</li>
+<li>Synthetic reinforcement learning: Because there aren't a lot of
+formal proofs made by humans to train on, AI will generate millions of
+math problems (these are called <strong>synthetic</strong> problems),
+solve them via tree search and then train the neural network on
+those.</li>
+</ul>
+<p><code class="verbatim">Distribution collapse:</code> This is a
+serious problem for any system trained on <strong>synthetic</strong>
+data (ie data that the AI generates for itself, like in this case with
+the synthetic math problems). It's not too bad when it comes to games
+like chess or go, because the game space is so constrained that there
+are only so many moves you can play in a given position (even if that
+number is very large for humans). But in math, coming up with
+<strong>interesting statements</strong> that you want to prove is an art
+in itself: most of the statements that an AI will generate and try to
+prove will either be false or boring.</p>
+<p>This is the same issue that AI has with art — coming up with an
+interesting or impactful idea for an art piece is just as difficult (if
+not more so) than actually creating the piece. Because of that, AI can't
+just create a bunch of synthetic art to train on without its art coming
+off as really boring to people.</p>
+<p><code class="verbatim">Forward deduction:</code> The AI starts with
+some set of axioms and theorems in mathlib. It then applies random
+sequences of valid forward tactics/deductions to derive a new true
+statement. It then takes that true statement and tries to prove it from
+scratch. The main issue with this is that just applying random forward
+walks usually doesn't create interesting theorems; just ugly algebraic
+identities.</p>
+<p><code class="verbatim">Subgoal extraction:</code> The AI scrapes the
+arxiv, textbooks, etc to get real human math, and systematically mutates
+them; changing constants, weakening assumptions, generalizing objects.
+It then uses these mutated statements as training data</p>
+<p><code class="verbatim">GAN-style:</code> You take two models: one
+(the Proposer) is rewarded for generating statements that are just at
+the edge of the Solver's current ability (not so easy that the Solver
+gets them 100% of the time or so difficult that it gets them 0% of the
+time.)</p>
+<p>None of these approaches allow the AI to learn how to actually come
+up with new ideas (like inventing sheaves)</p>
+<p><code class="verbatim">Model collapse:</code> Reinforcement learning
+rewards <em>solved problems</em>. Thus the AI will learn off of areas
+that have the easiest time of making these problems. This is why
+uninteresting things like proofs involving messy algebraic
+manipulations, inequalities, and elementary combinatorics get learned
+and proven by the AI, rather than deep conceptual proofs.</p>
+<p><code class="verbatim">Gödel-problem:</code> If a synthetic generator
+discovers a theorem through forward deduction, the forward trace that
+acquired the statement is <strong>already a proof</strong>. That means
+that if it can only discover statements by using its convoluted approach
+that misses simple proofs, it will never be able to find those
+statements that <strong>only have simple proofs</strong></p>
+<p><code class="verbatim">Verification kernel:</code></p>
+<p><code class="verbatim">Search engine:</code></p>
+<h1 id="definitions">Definitions</h1>
+<h1 id="theorems">Theorems</h1>
+<h1 id="examples">Examples</h1>
+</body>
+</html>
