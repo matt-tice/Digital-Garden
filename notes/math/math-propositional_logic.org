@@ -1,0 +1,51 @@
+:PROPERTIES:
+:ID:       32edbd51-78a4-4c2d-80f3-fb791de831e1
+:END:
+#+title: propositional logic
+#+filetags: :math:com_sci:
+
+* References
+
+
+
+* Summary
+
+
+* Definitions
+
+** Logical symbols
+
+
+=Logical connectives:= And, or, implication, biconditional, negation
+
+=Truth:= True, False
+
+=Brackets:= 
+
+=Variables:= An infinite collection of variables \( \left\{ x_{0}, x_{1}, \ldots  \right\}  \), which we also denote by things like \( x, y, z  \)
+
+=Equality:= 
+
+
+** Non-logical symbols
+
+** Language
+
+A *language* \( \mathcal{L} = (A, C)  \) is a set of symbols \( A  \) called the *atomic formulas* and a set \( C  \) called the *logical connectives.* 
+
+** Formula
+
+
+
+** Tautology
+
+
+
+** Contradiction
+
+** Con
+
+
+* Theorems
+
+* Examples

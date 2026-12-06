@@ -1,0 +1,157 @@
+:PROPERTIES:
+:ID:       d1a87100-5cca-4346-a8b5-598cbde02363
+:END:
+#+title: enriched categories
+#+filetags: :math:cats:
+
+* References
+
+
+
+* Summary
+
+
+* Definitions
+
+** Enriched categories
+
+Let \( \mathcal{V}  \) be a monoidal category. An *enriched category* \( \mathcal{C}  \) over \( \mathcal{V}  \) is:
+        - A class of objects \( \mathrm{Obj}  \)
+        - For each pair of objects \( A,B \in \mathrm{Obj}  \) an object \( \mathcal{C}(A,B) \in  \mathcal{V}  \)
+        - Maps \( 1_{A}: I \rightarrow \mathcal{C}(A,A)  \)
+        - Maps \( \circ_{ABC} : \mathcal{C}(B,C) \otimes  \mathcal{C}(A,B) \rightarrow \mathcal{C}(A,C) \)
+which satisfy
+
+- \( \alpha (id \otimes \circ_{ABC} ) \circ_{ACD}  = (\circ_{BCD} \otimes  id) \circ_{ABD}  \)
+- \( (1_{B} \otimes id) \circ_{ABB} = \lambda_{\mathcal{C}(A,B)}   \)
+- \( (id \otimes 1_{A}) \circ_{AAB} = \rho_{\mathcal{C}(A,B)} \)
+
+
+*** Intuition
+
+Using my arrow notation the diagrams become
+
+- \( [id, \alpha ] : (\circ_{BCD} \otimes  id) (\circ_{ABD}) \rightarrow (id \otimes \circ_{ABC}) \circ_{ACD} \)
+       - Since \( \alpha   \) is an isomorphism this is the same as 
+\[
+[id, \alpha^{-1} ] : (id \otimes  \circ_{ABC}) \circ_{ACD} \rightarrow (\circ_{BCD} \otimes id) \circ_{ABD}
+\]
+
+- \([\circ_{ABB }, id] : 1_{B} \otimes  id \rightarrow \lambda  \)
+- \( [\circ_{AAB} , id] : id \otimes 1_{A }\rightarrow \rho  \)
+
+From this perspective, it's easier to see what's happening --- the associativity condition says that the associator in the monoidal category acts as a homotopy between the compositions, turning the compositions associative.
+
+The unitor conditions then say that the left and right unitors are themselves equivalent to multiplying on the left or right by the identity maps
+
+** Enriched functors
+
+Let \( \mathcal{C}, \mathcal{D}  \) be enriched in \( \mathcal{V}  \). Then an enriched functor \( F: \mathcal{C} \rightarrow \mathcal{D}  \) is a map 
+
+=Objects:= Sends each \( A \in  \mathrm{Obj}(A) \rightarrow F(A) \in \mathrm{Obj}(B)  \)
+
+=Morphisms:= Has morphisms \( F_{AB}: \mathcal{C}(A,B) \rightarrow \mathcal{D}(F(A), F(B))   \)
+
+such that the following diagrams hold
+
+\( 1_{A} F_{AA} = 1_{F(A)} \)
+\( (F_{BC} \otimes F_{AB}) \circ = \circ  F_{AC}  \)
+
+*** Intuition
+
+In the arrow notation
+
+\( [id, 1_{A}] : 1_{F(A)} \rightarrow F_{AA} \)
+\( [\circ , \circ ] : F_{BC} \otimes F_{AB} \rightarrow F_{AC}  \)
+
+** Representable \( \mathcal{V}  \) functor
+
+Let \( \mathcal{V}  \) be closed
+For all \( A \in  \mathrm{Obj}(\mathcal{C})  \) we define the representable \( \mathcal{V}  \) functor to be
+\[
+\mathcal{C}(A, -) : \mathcal{C} \rightarrow \mathcal{V}
+\]
+sending \( B \rightarrow \mathcal{C}(A,B)  \) and \( \mathcal{C}(A,-)_{BC} : \mathcal{C}(B,C) \rightarrow \mathcal{V}(\mathcal{C}(A,B), \mathcal{C}(A,C))  \) 
+by the adjunction \(  \mathcal{V}(A \otimes B, C) \cong \mathcal{V}(A, [B,C])  \) acting on \( \circ : \mathcal{C}(B,C) \otimes \mathcal{C}(A,B) \rightarrow \mathcal{C}(A,C)  \), since \( \mathcal{V}  \) is closed.
+
+*** Intuition
+
+\( \circ \dashv \tilde{\circ}  \)
+
+
+
+** Natural transformation
+
+Let \( F,G : \mathcal{C} \rightarrow \mathcal{D}  \) be enriched functors. An enriched natural transformation is a collection of maps \( \eta_{A}: F(A) \rightarrow G(A)  \) such that 
+
+\( \eta_{A} : I \rightarrow \mathcal{D}(F(A), G(A))  \)
+
+
+\[
+F_{AB} \mathcal{D}(1, \eta_{B}) = G_{AB} \mathcal{D}(\eta_{A}, 1)
+\]
+
+
+
+
+** Bénabou cosmoi
+
+A *Bénabou cosmos* is a complete and cocomplete closed symmetric monoidal category.
+
+We will just call these things *cosmoi*, and if we use some other type of cosmos, we'll explicitly mention it.
+
+*** Notes
+
+Cosmoi are the categories that you enriched over in enriched category theory.
+
+
+
+** (co)Powered enriched category
+
+Let \( \mathcal{V}  \) be a cosmos.
+
+Let \( \mathcal{C}  \) be enriched over \( \mathcal{V}  \). Let \( A \in \mathcal{C}  \) and \( V \in \mathcal{V}  \). The *copower* of \( A  \) by \( V  \), denoted \( V \otimes A  \) is an object of \( \mathcal{C}  \) such that 
+\[
+\mathcal{C}(V \otimes  A, B) \cong  \mathcal{V}(V, \mathcal{C}(A,B))
+\]
+for all \( B \in  \mathcal{C}  \).
+
+Dually, the *power* of \( B  \) by \( V  \), denoted \( [V, B]  \) or \( B^{V}  \) is such that
+\[
+\mathcal{V}(V, \mathcal{C}(A,B)) \cong  \mathcal{C}(A, [V, B])
+\]
+for all \( A \in  \mathcal{C}  \).
+
+If copowers exist for all objects and assemble into a functor \( \mathcal{V}\times \mathcal{C} \rightarrow \mathcal{C}  \) we say that \( \mathcal{C}  \) is *copowered.* Dually, if the powers assemble into a functor \( \mathcal{V}^{op} \times \mathcal{C} \rightarrow \mathcal{C}  \), we say that \( \mathcal{C}  \) is *powered.* 
+
+*** Intuition
+
+The direction for the power looks a little bit odd, but the idea is that you think of writing
+\( (A, [V, B]) \cong  (A \otimes V, B) \cong (V \otimes A, B) \cong (V, [A,B])  \)
+
+
+=Distributions:= I just realized that this is all basically just *distribution theory!* When we solve [[id:fa1fddce-eecb-4423-840a-c9ca8588a8ab][partial differential equations]] using distibutions, we have some space of test functions (which behaves like our \( \mathcal{V}  \) ). We then define our distribution space, wherein all of our operations, like derivatives and fourier transforms are defined by shoving them into the test functions: \( \partial \phi   \) is defined to be the distribution that acts as \( \langle \partial \phi , f \rangle = - \langle \phi , \partial f \rangle  \). This is the same as shoving things into \( \mathcal{V}  \) using \( \mathcal{C}(A, [V,B]) \cong  \mathcal{V}(V , [A,B]) \cong \mathcal{C}(V \otimes A, B) \).
+
+We can make this more precise by rearranging things a little bit: we view our enriched category as our test functions \( \mathcal{C}  \). Then we take enriched presheaves \( [ \mathcal{C}^{op}, \mathcal{V}]  \), which are our distributions. They have nice properties like being complete, cocomplete, powered, copowered, etc. The [[id:dc299af7-5db3-44a3-a66f-e4be459a5cde][yoneda lemma]] and embedding correspond to viewing the test functions as a subset of the distributions
+\[
+\langle f, - \rangle= \int f (-)
+\]
+
+Then doing something like finding a weighted limit or colimit in \( [\mathcal{C}^{op}, \mathcal{V}]  \) corresponds to solving a differential equation in distributions. And finally, *elliptic regularity* (recovering an ordinary test function as your solution) corresponds to showing that a presheaf that you end up with is *representable!* 
+
+Apparently Lawvere noticed this, and it was part of the motivation for *Synthetic Differential Geometry!* 
+
+* Theorems
+
+* Examples
+
+** Ordinary categories
+
+** Preorders
+
+** Lawvere metric space
+
+** Preadditive categories
+
+** Strict 2-categories
+

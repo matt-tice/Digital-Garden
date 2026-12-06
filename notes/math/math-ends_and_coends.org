@@ -13,6 +13,13 @@ Coends basically have the following shape: you take an algebraic structure (cova
 
 * Definitions
 
+** (co)Wedges
+
+Let $F: \mathcal{C}^{op} \times \mathcal{C} \to \mathcal{V}$ be an enriched functor, where \(\mathcal{V}\) is a symmetric monoidal closed category and \(\mathcal{C}\) is \(\mathcal{V}\)-enriched.
+
+A *wedge* 
+
+
 ** Ends
 
 Let $F: \mathcal{C}^{op} \times \mathcal{C} \to \mathcal{V}$ be an enriched functor, where \(\mathcal{V}\) is a symmetric monoidal category and \(\mathcal{C}\) is \(\mathcal{V}\)-enriched.
@@ -85,13 +92,115 @@ The *left Kan extension of F along K* is
 where \cdot is the copwoer
 
 
+** Bénabou cosmoi
+
+A *Bénabou cosmos* is a complete and cocomplete closed symmetric monoidal category.
+
+We will just call these things *cosmoi*, and if we use some other type of cosmos, we'll explicitly mention it.
+
+*** Notes
+
+Cosmoi are the categories that you enriched over in enriched category theory.
+
+** Enriched ends
+
+Let \( \mathcal{V}  \) be a cosmos and \( \mathcal{C}  \) be \(   \mathcal{V}\)-enriched and small.
+
+** Enriched coends
+
 * Theorems
 
-** Yoneda
 
-\int^A Mor(A,B) \otimes F(A) \cong F(B)
+** Enriched natural transformations
 
-\int_A Hom(Mor(B, A), F(A)) \cong F(B)
+Let \( \mathcal{V}  \) be a *closed* symmetric monoidal category with all small limits and \( \mathcal{D}  \) be \( \mathcal{V}  \)-enriched and \( \mathcal{C}  \) be \(   \mathcal{V}\)-enriched and small.
+
+\( [F,G]_{\mathcal{D}^{\mathcal{C}}} =  \int_{C} \mathcal{D}\left( F(C), G(C) \right)  \)
+We define this to be the *enriched natural transformations* 
+
+** Ninja Yoneda lemma
+
+Let \( \mathcal{V}  \) be a *closed* symmetric monoidal category with all small limits and \( \mathcal{C}  \) be \(   \mathcal{V}\)-enriched and small. Then the enriched functor category is closed. The hom objects are, for any enriched functors \( F,G : \mathcal{C} \rightarrow \mathcal{V}  \),
+
+\( [F,G]_{\mathcal{V}^{\mathcal{C}}} =  \int_{C} \mathcal{V}\left( F(C), G(C) \right)  \)
+
+
+
+\( \int_{C} [ \mathcal{C}(X,C), F(C)]_{\mathcal{V}} \cong F(X)  \)
+
+where \( [-, -]_{\mathcal{V}}  \) is the internal hom, since \( \mathcal{V}  \) is closed, but can also be thought of as the actual hom \( \mathcal{V}(-,-)  \), where \( \mathcal{V}  \) is enriched over itself.
+
+Contravariant
+
+\( \int_{C} [\mathcal{C}(C,X), F(C)]_{\mathcal{V}} \cong F(X)  \)
+
+If \( \mathcal{V}  \) is also cocomplete, we have 
+\( \int^{C} \mathcal{C}(C, X) \otimes F(C) \cong F(X)  \)
+
+Contravariant
+\( \int^{C} \mathcal{C}(X,C ) \otimes F(C) \cong F(X)  \)
+
+\int^X Mor(X,B) \otimes F(X) \cong F(B)
+
+$\int_X \operatorname{Hom}(\operatorname{Hom}(A, X), F(X)) \cong F(A)$
+
+Contravariant
+
+\int^X Mor(A,X) \otimes F(X) \cong F(A)
+
+\int_X Hom(Hom(X, B), F(X)) \cong F(B)
+
+
+** Yoneda lemma
+
+\( \operatorname{Nat}(\operatorname{Hom} (A, -) F) \cong F(A)  \)
+
+
+*** Proof
+
+\( \operatorname{Nat}(\operatorname{Hom} (A, -) F) \cong \int_{C} \operatorname{Hom}(\operatorname{Hom}(A,C), F(C)) \cong F(A)  \)
+
+In the case that \( F  \) is contravariant we have
+
+\( \operatorname{Nat}(\operatorname{Hom} (-,A) F) \cong \int_{C} \operatorname{Hom}(\operatorname{Hom}(C,A), F(C)) \cong F(A)  \)
+
+
+
+
+** Fubini's theorem
+
+** Continuity of hom
+
+Let \( \mathcal{V}  \) be complete symmetric monoidal closed. And let \( \mathcal{C}, \mathcal{D}  \) are \( \mathcal{V}  \)-enriched. If  \( F: \mathcal{C}^{op} \times \mathcal{C} \rightarrow \mathcal{D}  \) is a \( \mathcal{V}  \)-functor, then
+
+\( \operatorname{Hom}(\int^{A} F(A,A), X) \cong \int_{A} \operatorname{Hom}(F(A,A) , X)  \)
+
+\( \operatorname{Hom}(X, \int_{A} F(A,A)) \cong \int_{A} \operatorname{Hom}(X, F(A,A))  \)
+
+** 
+
+\(\mathrm{Nat}\left(\int ^{c\in \mathcal{C}}Pc\times \mathcal{C}(-,c),\,Q\right)\cong \int _{x\in \mathcal{C}}\mathbf{Set}\left(\int ^{c\in \mathcal{C}}Pc\times \mathcal{C}(x,c),\,Qx\right)\)
+
+*** Proof
+
+Expressing natural transformations as an end we have
+\( \mathrm{Nat} \left( \int^{C} F(C) \otimes \mathcal{C}(-, C) \right) \cong  \int_{X} \mathcal{V} \left( \int^{C} F(C) \otimes \mathcal{C}(X, C), G(X) \right)  \)
+
+
+\( \int_{X} \int_{C} \mathcal{V} \left( F(C) \otimes  \mathcal{C} \left( X, C \right) , G(X) \right) \cong  \int_{X} \int_{C} \mathcal{V} \left( F(C) ,  [\mathcal{C} \left( X, C \right) , G(X)] \right)   \)
+
+
+Let \( F: \mathcal{C}^{op} \rightarrow \mathcal{V}  \) be an enriched presheaf. Then 
+\[
+F \cong \int^{C} F(C) \otimes \operatorname{Hom}(-, C)
+\]
+by the ninja Yoneda lemma.
+
+\begin{align*}
+\operatorname{Hom}(\int^{C} F(C) \otimes \operatorname{Hom}(-, C) , G(A)) &\cong \int_{C} \operatorname{Hom}(F(C) \otimes \operatorname{Hom}(-, C), G(A))  \\
+&\cong  \int_{C} \operatorname{Hom}(\operatorname{Hom}(-, C), [F,G])
+\end{align*}
+
 
 
 * Examples
@@ -150,9 +259,18 @@ The end takes all of the open sets and produces the global functions that can be
 
 ** Natural transformations                                            :ends:
 
+\[
+\mathrm{Nat}(F,G) = \int_{C} \mathrm{Hom}(F(C), G(C))
+\]
+
+
 =Algebra:= 
 
 =Geometry:= 
+
+*** Proof
+
+A wedge in this case is
 
 ** Group Invariants                                                   :ends:
 

@@ -66,6 +66,12 @@ Let \( B  \) be an object in \( \mathcal{V}  \)
 (B \odot F)(X) = B \otimes_{\mathcal{V}} F(X)
 \]
 
+*** Intuition
+
+In the case that \( B  \) is a set, we define \( 1_{B} = \bigsqcup_{b \in B} 1 \) to be the disjoint union of a bunch of copies of the monoidal unit. Then \( (1_{B} \odot F)(X) = (\bigsqcup_{B} 1) \otimes F(X) \cong \bigsqcup_{B} F(X) \) in the case that the tensor distributes over arbitrary coproducts. 
+
+This is why we often see people write \( (B \odot F)(X) = \bigsqcup_{B} F(X)  \) ; it's just abuse of notation, where we use \( B  \) instead of \( 1_{B}  \).
+
 
 
 ** Substitution product

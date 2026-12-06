@@ -80,9 +80,9 @@ Not all formulas are sets. In order for a formula to be considered a set, we hav
 =Ontology:= The formula \( x \in \operatorname{Ord}  \) does not mean that there's some object of ordinals which \( x  \) is a part of; it's just a formal string of symbols in the metatheory which stands for a particular *first order formula* 
 
 
-** ZFC Axioms
+** ZF Axioms
 
-We write in the first order language \( L_{\in} = \in  \). We have variables, equality and the \( \in   \)
+We work in the first order language \( L_{\in}  \), which has a single relation of arity two: \( \in   \).  The following axioms define ZFC
 
 =Extensionality:= Two sets are equal if and only if they have the same elements:
 \[
@@ -95,16 +95,21 @@ The converse of this statement is a theorem of first order logic with equality.
 \exists x \forall y (y \notin x)
 \]
 
+We denote this set \( \varnothing  \). 
+
 =Pairing:= 
 \[
 \forall x \forall y \exists z \forall w (w \in  z \leftrightarrow (w = x \vee w = y))
 \]
 
-=Union:= Interpret the set \( \mathcal{F}  \) as a family of sets
+We denote this set by \( \left\{ x,y \right\}  \). We denote the singleton of a set \( x  \) by \( \left\{ x,x \right\}  \) or just \( \left\{ x \right\}  \). 
+
+=Union:= Interpret the set \( \mathcal{F}  \) as a family of sets. Then the axiom is
 \[
 \forall \mathcal{F} \exists U \forall x (x \in  U \leftrightarrow \exists A \in   \mathcal{F}(x \in  A))
 \]
  
+We denote \( U = \bigcup_{A \in  \mathcal{F}} A \). In particular, given two sets \( A,B  \), we can form the set \( \mathcal{F} = \left\{ A,B \right\}  \). Then we denote \( A \cup B = \bigcup_{X \in \mathcal{F}} X  \).
 
 =Separation:= (Schema) For every first order formula \( \phi (x, p_{1}, \ldots , p_{n})  \) in \( L_{\in }  \) we have the axiom
 \[
@@ -113,12 +118,17 @@ The converse of this statement is a theorem of first order logic with equality.
 
 This is a schema because we can't quantify over all formulas \( \phi   \), since they live in the first-order languge \( L_{\in }  \), which would require a second-order language.
 
+We denote the sets coming from this schema by \( \left\{ x \in A \mid \phi (x, p_{1}, \ldots , p_{n}) \right\}  \).
+
+In particular, this axiom allows us to define \( A \cap B = \left\{ x \in  A \mid x \in  B \right\}  \)
+
 =Power sets:= Let \( S \subseteq A  \) be shorthand for \( \forall z (z \in S \rightarrow z \in  A)  \). Then the axiom is
 
 \[
 \forall A \exists P \forall S (S \in  P \leftrightarrow S \subseteq A)
 \]
 
+We denote this set by \( P(A)  \). 
 
 =Infinity:= We have that \( \varnothing  \) is the set from the axiom of the empty set. And \( \{ x \}  \) is the defined from the pairing axiom by pairing \( x  \) with itself. And \( x \cup \{ x \}  \) is the set obtained by applying the axiom of union to the pairing set \( \{ x, \{ x, x \} \}  \)
 
@@ -126,17 +136,28 @@ This is a schema because we can't quantify over all formulas \( \phi   \), since
 \exists I ( \varnothing \in  I \wedge \forall x \in I (x \cup \left\{ x \right\} \in  I))
 \]
 
+We denote this set \( \omega   \); it's the countable ordinal.
+
 =Replacement:=  (Schema) For every first order formula \( \phi (x,y, p_{1}, \ldots, p_{n})  \)
 \[
 \forall A \forall p_{1} \ldots \forall p_{n} \left[ \forall x \in  A \exists ! y \phi (x,y, p_{1} ,\ldots , p_{n}) \rightarrow \exists B \forall y \left(  y \in  B \leftrightarrow \exists x \in  A \phi (x,y, p_{1} , \ldots , p_{n}) \right) \right]
 \]
 
+This says that if you have a formula that defines a unique \( y  \) for any input \( x  \) (which is just a function, in the metatheory sense), then there exists a set that is exactly the image of that function.
 
-=Foundation:= We use \( A \cap B  \) to mean 
+So for any \( f: A \rightarrow B  \) (in the metatheory) there is a set \( f(A)  \). 
+
+=Foundation:= Every non-empty set has some element that is disjoint from the set
 
 \[
 \forall x [ x \ne \varnothing \rightarrow \exists y \in  x (y \cap x = \varnothing)]
 \]
+
+Note that this implies that \( y \notin y  \). So this tells us that every set contains an element that doesn't contain itself. But then to show that every set doesn't contain itself, we use pairing to write \( \left\{ x \right\}  \). Now applying the axiom of foundation, we get \( y \in  \left\{ x \right\}  \), which implies that \( y =  x  \), and \( y \cap \left\{ x \right\} = x \cap \left\{ x \right\} = \varnothing \). It follows that \( x \notin x \), since \( x \in  \left\{ x \right\}  \).
+
+
+
+** ZFC
 
 =Axiom of Choice:= 
 \[
@@ -146,7 +167,97 @@ This is a schema because we can't quantify over all formulas \( \phi   \), since
 
 
 
+
+
+
+** Transitive sets
+
+A set \( T  \) is *transitive* if \( \forall x \in  T, x \subseteq T  \). 
+
+*** Intuition
+
+In other words, if \( a \in  x \in T  \), then \( a \in  T  \). That's why it's called /transitive./ 
+
+Transitive sets are the ones you want to use when building models. They're downward closed under \( \in .  \)
+
+** Transfinite induction
+
+** Recursion
+
+** Well-ordered sets
+
+A set \( A  \) is *well-ordered* under \( \in   \) if the following three formulas hold
+
+        1. \( \forall x,y,z \in A ( (x \in  y \wedge y \in  z) \rightarrow x \in  z)  \)
+        2. \( \forall x, y \in A, (x \ne y \rightarrow x \in  y \vee y \in  x)  \)
+        3. \( \forall X \subseteq A, ( X \ne \varnothing \rightarrow  \exists a \in  X, \forall x \in  X, (x \ne a \rightarrow a \in  x ))  \)
+
+In other words, \( \in   \) is transitive on \( A   \), \( \in   \) is a total order on \( A  \), and every subset of \( A  \) has a minimal element with respect to \( \in   \).
+
+*** Notes
+
+Here we used \( x \in  y \vee y \in  x  \) instead of the exclusive or, because one of the ZF axioms says that \( x \in y \wedge y \in  x \rightarrow x = y  \), but our assumption was \( x \ne y.  \)
+
+
+
+** Ordinals
+
+Inside of ZF, the *ordinals* are the sets \( A  \) that are transitive and well-ordered under \( \in   \).
+
+actually you don't even need well-ordering; you just need a total order; regularity implies the rest
+
 * Theorems
+
+** Total order implies well-ordered
+
+** Ordinals
+
+If \( \alpha   \) is an ordinal, then \( \alpha +1 = \alpha \cup \left\{ \alpha  \right\}  \) is also an ordinal. 
+
+*** Proof
+
+=Transitive:= Let \( \beta \in \alpha +1  \). Then either \( \beta \in  \alpha   \) or \( \beta = \alpha   \). If \( \beta = \alpha   \) then for all \( \gamma \in \beta = \alpha   \) we have \( \gamma \in \alpha + 1  \). If \( \beta \in \alpha   \), then if \( \gamma  \in  \beta \in \alpha   \), since \( \alpha   \) is an ordinal, it's transitive, and we get \( \gamma \in  \alpha   \), which implies \( \gamma \in \alpha + 1  \). Thus \( \alpha +1  \) is transitive.
+
+=Well-ordered:= 
+
+We show that we have a total order. Let \( \beta , \gamma  \in \alpha +1  \) with \( \beta \ne \gamma   \). Then either \( \beta , \gamma \in \alpha   \), in which case, from the total order on \( \alpha   \) we have that \( \beta \in \gamma   \) or \( \gamma \in \beta   \). Or one of the two is equal to \( \alpha   \). Without loss of generality say \( \gamma = \alpha   \). Then \( \beta \in \alpha   \) and we're done.
+
+** Transfinite induction
+
+Let \( \phi   \) be a first order formula on the ordinals. If
+\[
+\forall \alpha \left( \left( \forall \beta \in  \alpha , \phi (\beta ) \right) \rightarrow \phi (\alpha ) \right)
+\]
+then \( \phi (\alpha )  \) holds for all ordinals \( \alpha   \).
+
+*** Proof
+
+Say there is some ordinal \( \gamma   \) such that \( \phi (\gamma )  \) is false. Then use the Axiom Schema of Separation to write \( S = \left\{ \beta \in \gamma + 1 \mid \neg \phi (\beta ) \right\}  \). 
+
+Now \( S \subseteq \gamma + 1  \), and \( \gamma +1  \) is an ordinal and thus well-ordered, so \( S  \) has a minimal element with respect to \( \in   \), say \( \mu   \). 
+
+Then by minimality, for all \( \nu \in \mu   \), when have \( \phi (\nu )  \) is true. Then by assumption, \( \phi (\mu )  \) is true, so \( \mu \notin S  \). Contradiction.
+
+Thus we must have that \( \phi (\gamma )  \) is true for all \( \gamma .  \)
+
+** Well-ordered induction
+
+** Transfinite recursion
+
+Let \( W  \) be well-ordered and \( A  \) be an arbitrary set. Let 
+\[
+\phi : \left\{ W_{< x} \rightarrow A \mid x \in W \right\}
+\]
+where \( W_{<x} = \left\{ w \in  W \mid w < x \right\}  \). 
+
+Then there exists a unique function \( f: W \rightarrow A \) such that 
+\[
+f(x) = \phi (f|_{W_{<x}})
+\]
+
+*** Proof
+
+We use Replacement.
 
 ** Ordered pairs exist
 
@@ -155,12 +266,6 @@ Let \( (a,b) = \left\{ \{a \} , \{a,b \} \right\}  \). Then \( \forall a \forall
 *** Proof
 
 By definition \( \left\{ a \right\}  \) is the set defined by the pairing axiom by pairing \( a  \) with itself. Similarly we have a set \( \left\{ a,b \right\}  \) from pairing. Then we can pair those sets to get \( (a,b)  \).
-
-** No self-membership
-
-\( \forall x (x \notin x)  \)
-
-*** Proof
 
 
 
