@@ -224,16 +224,18 @@ class="math inline">0, 1</span> having arity zero, and <span
 class="math inline">×, +</span> having arity two.</p></li>
 </ol>
 <h2 id="theories">Theories</h2>
-<h2 id="models">Models</h2>
 <h2 id="signatures">Signatures</h2>
-<p>A signature <span
-class="math inline"><em>L</em> = (<em>F</em>, <em>R</em>, <em>f</em>)</span>
-is a collection made up of a set <span
-class="math inline"><em>F</em></span> called <strong>function
-symbols</strong>, a set <span class="math inline"><em>R</em></span>
-called <strong>relation symbols</strong> and a function <span
-class="math inline"><em>f</em> : <em>F</em> ⊔ <em>R</em> → ℕ</span>
-called the <strong>arity function</strong></p>
+<p>A <strong>signature</strong> <span
+class="math inline"><em>L</em> = (<em>F</em>, <em>R</em>, <em>α</em>)</span>
+is a collection of sets</p>
+<ul>
+<li>A set of function symbols <span
+class="math inline"><em>F</em></span></li>
+<li>A set of relation symbols <span
+class="math inline"><em>R</em></span></li>
+</ul>
+<p>Along with an arity functon <span
+class="math inline"><em>α</em> : <em>F</em> ⊔ <em>R</em> → ℕ</span>.</p>
 <p><code class="verbatim">Morphisms:</code> A morphism <span
 class="math inline"><em>ϕ</em> : <em>L</em><sub>1</sub> → <em>L</em><sub>2</sub></span>
 is a collection of maps <span
@@ -241,9 +243,327 @@ class="math inline"><em>ϕ</em><sub><em>F</em></sub> : <em>F</em><sub>1</sub
 and <span
 class="math inline"><em>ϕ</em><sub><em>R</em></sub> : <em>R</em><sub>1</sub> → <em>R</em><sub>2</sub></span>
 that preserve arity: <span
-class="math inline"><em>f</em><sub>1</sub>(<em>x</em>) = <em>f</em><sub>2</sub>(<em>ϕ</em>(<em>x</em>))</span>.</p>
-<h2 id="first-order-sentences">First order sentences</h2>
-<p><code class="verbatim">Closed:</code></p>
+class="math inline"><em>α</em><sub>1</sub>(<em>x</em>) = <em>α</em><sub>2</sub>(<em>ϕ</em>(<em>x</em>))</span>.</p>
+<h3 id="notes">Notes</h3>
+<p><code class="verbatim">Arity zero:</code> The functions of arity zero
+are called <strong>constants.</strong> The relations of arity zero are
+called <strong>propositional variables.</strong></p>
+<h2 id="logical-symbols-1">Logical symbols</h2>
+<p>The set of logical symbols for first order logic <span
+class="math inline"><em>U</em></span> is made up of</p>
+<p><code class="verbatim">Logical connectives:</code> Negation <span
+class="math inline">¬</span> and implication <span
+class="math inline">→</span> (all other logical connectives are built
+from these).</p>
+<p><code class="verbatim">Variables:</code> A countably infinite
+collection of variables <span
+class="math inline">{<em>x</em><sub>0</sub>, <em>x</em><sub>1</sub>, …}</span>,
+which we also denote by things like <span
+class="math inline"><em>x</em>, <em>y</em>, <em>z</em></span></p>
+<p><code class="verbatim">Equality:</code> The logical symbol <span
+class="math inline">=</span></p>
+<p><code class="verbatim">Quantifiers:</code> The symbol <span
+class="math inline">∀</span>. We define <span
+class="math inline">∃<em>x</em><em>ϕ</em></span> as shorthand for <span
+class="math inline">∀<em>x</em>¬<em>ϕ</em></span>.</p>
+<h3 id="notes-1">Notes</h3>
+<p>You can define other logical symbols for other logics.</p>
+<p><code class="verbatim">Purpose:</code> When we look at models of our
+logics, only the signature gets mapped; the logical symbols have fixed
+definitions for any model.</p>
+<h2 id="syntax">Syntax</h2>
+<p>A <strong>syntax</strong> <span
+class="math inline">(<em>L</em>, <em>U</em>)</span> is a pair made up of
+a signature <span class="math inline"><em>L</em></span> and a set of
+logical symbols <span class="math inline"><em>U</em></span>.</p>
+<h2 id="terms">Terms</h2>
+<p>Given a syntax <span
+class="math inline">(<em>L</em>, <em>U</em>)</span>, the terms in that
+syntax are defined inductively:</p>
+<ul>
+<li>Every variable is a term</li>
+<li>If <span class="math inline"><em>f</em> ∈ <em>F</em></span> is an
+<span class="math inline"><em>n</em></span>-arity function then <span
+class="math inline"><em>f</em>(<em>t</em><sub>1</sub>, …, <em>t</em><sub><em>n</em></sub>)</span>
+is a term for any terms <span
+class="math inline"><em>t</em><sub><em>i</em></sub></span>.
+<ul>
+<li>in particular, the arity zero functions (constants) are all
+terms</li>
+</ul></li>
+</ul>
+<h3 id="intuition-1">Intuition</h3>
+<p>Terms are basically just functions applied to variables and
+constants. There's no logical things happening — it's entirely
+formal.</p>
+<h2 id="formulas">Formulas</h2>
+<p>Formulas are defined inductively:</p>
+<p><code class="verbatim">Atomic formulas:</code> Those of the form
+<span
+class="math inline"><em>R</em>(<em>t</em><sub>1</sub>, …, <em>t</em><sub><em>n</em></sub>)</span>,
+where <span class="math inline"><em>R</em></span> is an <span
+class="math inline"><em>n</em></span>-arity relation and <span
+class="math inline"><em>t</em><sub><em>i</em></sub></span> are terms and
+also <span
+class="math inline"><em>t</em><sub>1</sub> = <em>t</em><sub>2</sub></span>
+for any terms <span
+class="math inline"><em>t</em><sub>1</sub>, <em>t</em><sub>2</sub></span>.
+In particular, propositional variables are all atomic formulas.</p>
+<p><code class="verbatim">Formulas:</code> The set generated by the
+atomic formulas, along with the following applications of logical
+symbols:</p>
+<ul>
+<li>If <span class="math inline"><em>ϕ</em>, <em>ψ</em></span> are
+formulas then so is <span
+class="math inline"><em>ϕ</em> → <em>ψ</em></span></li>
+<li>If <span class="math inline"><em>ϕ</em></span> is a formula then so
+is <span class="math inline">¬<em>ϕ</em></span></li>
+<li>If <span class="math inline"><em>ϕ</em></span> is a formula and
+<span class="math inline"><em>x</em></span> is a variable then <span
+class="math inline">∀<em>x</em><em>ϕ</em></span> is a formula.</li>
+</ul>
+<h3 id="intuition-2">Intuition</h3>
+<p>To build formulas from terms, all we're allowed to do is apply
+relations. But once we apply a relation, we can then apply quantifiers
+and logical connectives.</p>
+<h2 id="signature-structures">Signature-structures</h2>
+<p>Let <span
+class="math inline"><em>L</em> = (<em>C</em>, <em>F</em>, <em>R</em>)</span>
+be a signature. An <span class="math inline"><em>L</em></span>-structure
+is a collection of sets <span
+class="math inline">(<em>M</em>, <em>F</em><sub><em>M</em></sub>, <em>R</em><sub><em>M</em></sub>)</span>
+such that for each <span
+class="math inline"><em>f</em> ∈ <em>F</em></span> with arity <span
+class="math inline"><em>n</em></span>, we have <span
+class="math inline"><em>f</em><sup><em>M</em></sup> : <em>M</em><sup><em>n</em></sup> → <em>M</em></span>
+and for each relation <span
+class="math inline"><em>r</em> ∈ <em>R</em></span> of arity <span
+class="math inline"><em>n</em></span>, we have a subset <span
+class="math inline"><em>r</em><sup><em>M</em></sup> ⊆ <em>M</em><sup><em>n</em></sup></span>.</p>
+<h3 id="intuition-3">Intuition</h3>
+<p><code class="verbatim">Functions:</code> The constants become actual
+elements of <span class="math inline"><em>M</em></span> since they get
+mapped to <span
+class="math inline"><em>f</em><sup><em>M</em></sup> : <em>M</em><sup>0</sup> ≅ * → <em>M</em></span>.</p>
+<p><code class="verbatim">Relations:</code> The propositional variables
+become truth values, since <span
+class="math inline"><em>r</em><sup><em>M</em></sup> ⊆ <em>M</em><sup>0</sup> ≅ *</span>.
+The only possible subsets are <span class="math inline">⌀</span> (False)
+and <span class="math inline">*</span> (True)</p>
+<h2 id="variable-assignment">Variable assignment</h2>
+<p>Let <span class="math inline">(<em>L</em>, <em>U</em>)</span> be a
+syntax and <span class="math inline"><em>M</em></span> an <span
+class="math inline"><em>L</em></span>-structure. Then a <strong>variable
+assignment function</strong> is a map of sets <span
+class="math inline"><em>σ</em> : <em>V</em> → <em>M</em></span> from the
+variables of our syntax into <span
+class="math inline"><em>M</em></span>.</p>
+<h3 id="intuition-4">Intuition</h3>
+<p>Given a variable assignment <span
+class="math inline"><em>σ</em> : <em>V</em> → <em>M</em></span>, we can
+take any term <span class="math inline"><em>t</em></span> and apply
+<span class="math inline"><em>σ</em></span> to it, since each term is
+made up of variables (which get sent to elements of <span
+class="math inline"><em>M</em></span> by <span
+class="math inline"><em>σ</em></span>) and functions. We write the
+application as <span class="math inline"><em>t</em>[<em>σ</em>]</span>
+or <span
+class="math inline"><em>t</em><sup><em>M</em></sup>[<em>σ</em>]</span></p>
+<h2 id="satisfaction-relation">Satisfaction relation</h2>
+<p>Let <span class="math inline"><em>M</em></span> be an <span
+class="math inline"><em>L</em></span>-structure for a syntax <span
+class="math inline">(<em>L</em>, <em>U</em>)</span>, and let <span
+class="math inline"><em>s</em> : <em>V</em> → <em>M</em></span> be a
+function from the variables of our syntax into <span
+class="math inline"><em>M</em></span>. Then we write <span
+class="math inline"><em>M</em>⊨<sub><em>s</em></sub><em>ϕ</em></span>
+(and say <span class="math inline"><em>M</em></span>
+<strong>satisfies</strong> <span class="math inline"><em>ϕ</em></span>
+under <span class="math inline"><em>σ</em></span>), defined by
+recursion:</p>
+<ul>
+<li><span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub>(<em>t</em><sub>1</sub> = <em>t</em><sub>2</sub>)</span>
+if and only if <span
+class="math inline"><em>t</em><sub>1</sub><sup><em>M</em></sup>[<em>σ</em>] = <em>t</em><sub>2</sub><sup><em>M</em></sup>[<em>σ</em>]</span></li>
+<li><span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub><em>R</em>(<em>t</em><sub>1</sub>, …, <em>t</em><sub><em>n</em></sub>)</span>
+if and only if <span
+class="math inline">(<em>t</em><sub>1</sub><sup><em>M</em></sup>[<em>σ</em>], …, <em>t</em><sub><em>n</em></sub><sup><em>M</em></sup>[<em>σ</em>]) ⊆ <em>R</em><sup><em>M</em></sup></span></li>
+<li><span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub>¬<em>ϕ</em></span>
+if and only if it is not the case that <span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub><em>ϕ</em></span></li>
+<li><span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub>(<em>ϕ</em> → <em>ψ</em>)</span>
+if and only if, if <span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub><em>ϕ</em></span>
+then <span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub><em>ψ</em></span></li>
+<li><span
+class="math inline"><em>M</em>⊨<sub><em>σ</em></sub>∀<em>x</em><em>ϕ</em></span>
+if and only if, for every <span
+class="math inline"><em>a</em> ∈ <em>M</em></span>, <span
+class="math inline"><em>M</em>⊨<sub><em>σ</em>[<em>x</em> → <em>a</em>]</sub><em>ϕ</em></span>,
+where <span
+class="math inline"><em>σ</em>[<em>x</em> → <em>a</em>]</span> is the
+same assignment function, except it maps <span
+class="math inline"><em>x</em> → <em>a</em></span>.</li>
+</ul>
+<h3 id="intuition-5">Intuition</h3>
+<p>Notice that we're using the <strong>metatheory</strong> here. We
+define the satisfaction relations for logical symbols using the
+metatheoretic language of what we want them to encode.</p>
+<h2 id="shorthand">Shorthand</h2>
+<p>There are a variety of shorthands in FOL once we set up the basic
+syntax. For example:</p>
+<ul>
+<li><span class="math inline">∀<em>x</em>, <em>ϕ</em></span> rather than
+<span class="math inline">∀<em>x</em><em>ϕ</em></span></li>
+<li></li>
+</ul>
+<h2 id="bound-variables">Bound variables</h2>
+<p>Let <span class="math inline"><em>ϕ</em></span> be a formula
+containing a variable <span class="math inline"><em>x</em></span>. The
+variable <span class="math inline"><em>x</em></span> is
+<strong>bound</strong> if it appears within a quantifier. Otherwise
+<span class="math inline"><em>x</em></span> is called
+<strong>free</strong>.</p>
+<p>A <strong>sentence</strong> is a formula with no free variables.</p>
+<h3 id="examples-1">Examples</h3>
+<p><span
+class="math inline">∃<em>x</em>(<em>y</em> = 2<em>x</em>)</span> The
+variable <span class="math inline"><em>x</em></span> is bound, but <span
+class="math inline"><em>y</em></span> is free</p>
+<p>We write formulas with free variables like <span
+class="math inline"><em>ϕ</em>(<em>x</em>)</span>. And those with bound
+variables like <span
+class="math inline">∀<em>x</em>, <em>ϕ</em>(<em>x</em>)</span></p>
+<h2 id="deductive-systems">Deductive systems</h2>
+<p>Let <span class="math inline">(<em>L</em>, <em>U</em>)</span> be a
+syntax, and <span class="math inline">Form</span> be the formulas. Then
+a <strong>deductive system</strong> (or <strong>Tarskian consequence
+relation</strong>) on this syntax is a binary relation <span
+class="math display">⊢  ⊂ <em>P</em>(Form) × Form</span> satisfying</p>
+<ul>
+<li>If <span class="math inline"><em>ϕ</em> ∈ <em>Γ</em></span> then
+<span class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span> for all <span
+class="math inline"><em>Γ</em> ∈ <em>P</em>(Form)</span></li>
+<li>If <span class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span> and
+<span class="math inline"><em>Γ</em> ⊆ <em>Δ</em></span> then <span
+class="math inline"><em>Δ</em> ⊢ <em>ϕ</em></span></li>
+<li>If <span class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span> for all
+<span class="math inline"><em>ϕ</em> ∈ <em>Δ</em></span> and <span
+class="math inline"><em>Δ</em> ⊢ <em>ψ</em></span> then <span
+class="math inline"><em>Γ</em> ⊢ <em>ψ</em></span></li>
+</ul>
+<p>There are some extra axioms you can include</p>
+<p><code class="verbatim">Finitary:</code> If <span
+class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span>, then there exists
+some <strong>finite subset</strong> <span
+class="math inline"><em>Γ</em><sub>0</sub> ⊆ <em>Γ</em></span> such that
+<span
+class="math inline"><em>Γ</em><sub>0</sub> ⊢ <em>ϕ</em></span>.</p>
+<p><code class="verbatim">Structural:</code> If <span
+class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span> then <span
+class="math inline"><em>σ</em>(<em>Γ</em>) ⊢ <em>σ</em>(<em>ϕ</em>)</span>
+, for any substitution <span class="math inline"><em>σ</em></span></p>
+<h3 id="intuition-6">Intuition</h3>
+<p>The relation <span class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span>
+means that from the formulas in <span
+class="math inline"><em>Γ</em></span>, you can deduce the formula <span
+class="math inline"><em>ϕ</em></span>. Then the axioms correspond to
+saying that (1) you can always deduce anything assumed, (2) adding
+axioms doesn't change what you can deduce, (3) if you can deduce <span
+class="math inline"><em>ϕ</em></span> from a set of assumptions <span
+class="math inline"><em>Δ</em></span>, and deduce all of the assumptions
+in <span class="math inline"><em>Δ</em></span> from <span
+class="math inline"><em>Γ</em></span>, then you can deduce <span
+class="math inline"><em>ϕ</em></span> from <span
+class="math inline"><em>Γ</em></span>.</p>
+<p><code class="verbatim">Finitary:</code> This means that anything we
+can deduce, we can deduce from only finitely many assumptions</p>
+<p><code class="verbatim">Intensional:</code> Most of the time, we
+define a deductive system inductively from the ground up. For example, a
+<strong>Hilbert-style</strong> deductive system is a pair <span
+class="math inline">(<em>Λ</em>, <em>ρ</em>)</span>, where <span
+class="math inline"><em>Λ</em> ⊆ Form</span> is a set of axioms, and
+<span
+class="math inline"><em>ρ</em> ⊆ Form<sup><em>k</em></sup> × Form</span>
+is a set of <strong>inference rules</strong> that let you take <span
+class="math inline"><em>k</em></span> formulas and derive a new formula
+from it.</p>
+<p><code class="verbatim">Categories:</code> We can view a Hilbert-style
+deductive system as a presentation of a multicategory (or coloured
+operad) by generators and relations — the objects are the formulas, the
+generating multimorphisms are the inference rules <span
+class="math inline"><em>ρ</em></span>, that map <span
+class="math inline">(<em>ϕ</em><sub>1</sub>, …, <em>ϕ</em><sub><em>n</em></sub>) → <em>ψ</em></span>.
+And the elements of the free multicategory that gets generated are
+exactly the <strong>derivations</strong> — paths generated by the
+rules.</p>
+<h3 id="closure-operator">Closure operator</h3>
+<p>Every relation <span
+class="math inline"> ⊢  ⊆ <em>P</em>(Form) × Form</span> is equivalent
+to a map <span
+class="math inline"><em>C</em> : <em>P</em>(Form) → <em>P</em>(Form)</span>
+defined by <span
+class="math display"><em>C</em>(<em>Γ</em>) = {<em>ϕ</em> ∈ Form ∣ <em>Γ</em> ⊢ <em>ϕ</em>}</span></p>
+<p>The first three axioms are equivalent to defining a closure
+operator:</p>
+<ul>
+<li><span
+class="math inline"><em>Γ</em> ⊆ <em>C</em>(<em>Γ</em>)</span></li>
+<li>If <span class="math inline"><em>Γ</em> ⊆ <em>Δ</em></span> then
+<span
+class="math inline"><em>C</em>(<em>Γ</em>) ⊆ <em>C</em>(<em>Δ</em>)</span></li>
+<li>If <span
+class="math inline"><em>Δ</em> ⊆ <em>C</em>(<em>Γ</em>)</span> then
+<span
+class="math inline"><em>C</em>(<em>Δ</em>) ⊆ <em>C</em>(<em>Γ</em>)</span></li>
+</ul>
+<p>This third one implies that <span
+class="math inline"><em>C</em><sup>2</sup>(<em>Γ</em>) ⊆ <em>C</em>(<em>Γ</em>)</span>
+and thus <span
+class="math inline"><em>C</em><sup>2</sup>(<em>Γ</em>) = <em>C</em>(<em>Γ</em>)</span>
+for all <span class="math inline"><em>Γ</em></span> (in fact it's
+actually equivalent to that)</p>
+<p><code class="verbatim">Closed sets:</code> <span
+class="math inline"><em>Γ</em> = <em>C</em>(<em>Γ</em>)</span> means
+that <span class="math inline"><em>Γ</em> ⊢ <em>ϕ</em></span> if and
+only if <span class="math inline"><em>ϕ</em> ∈ <em>Γ</em></span>. These
+are called <strong>deductively closed theories.</strong></p>
+<p><code class="verbatim">Dense sets:</code> If <span
+class="math inline"><em>C</em>(<em>Γ</em>) = Form</span> then the
+assumptions are trivializing. This typically happens when the
+assumptions are <strong>inconsistent</strong> ( <span
+class="math inline"><em>Γ</em> ⊢ ⊥</span> , assuming <span
+class="math inline">⊥ ⊢ <em>ϕ</em></span> for all <span
+class="math inline"><em>ϕ</em></span> ).</p>
+<p><code class="verbatim">Non-trivial:</code> A non-trivial theory <span
+class="math inline"><em>Γ</em></span> is a set of formulas such that
+<span class="math inline"><em>C</em>(<em>Γ</em>) ≠ Form</span>.</p>
+<p><code class="verbatim">Negation-consistent:</code> A
+negation-consistent theory is one where there is no formula <span
+class="math inline"><em>ϕ</em></span> such that both <span
+class="math inline"><em>ϕ</em> ∈ <em>C</em>(<em>Γ</em>)</span> and <span
+class="math inline">¬<em>ϕ</em> ∈ <em>C</em>(<em>Γ</em>)</span>. These
+are sometimes just called <strong>consistent</strong> theories.</p>
+<p><code class="verbatim">Complete theories:</code> Maximal proper
+closed</p>
+<p><code class="verbatim">Finitarity:</code> If <span
+class="math inline"><em>ϕ</em> ∈ <em>C</em>(<em>Γ</em>)</span> there is
+some finite <span class="math inline"><em>Γ</em><sub>0</sub></span> such
+that <span
+class="math inline"><em>ϕ</em> ∈ <em>C</em>(<em>Γ</em><sub>0</sub>)</span>.
+This turns our closure operator into an <strong>algebraic closure
+operator</strong>, meaning that the closed sets form an algebraic
+lattice</p>
+<h2 id="deductive-logic">Deductive logic</h2>
+<p>A <strong>deductive logic</strong> <span
+class="math inline">(𝒟, ℒ)</span> is a logic <span
+class="math inline">ℒ</span> and a deductive system <span
+class="math inline">𝒟</span> on it.</p>
 <h2 id="translation-of-formulas">Translation of formulas</h2>
 <h2 id="syntactic-functor">Syntactic functor</h2>
 <p>The syntactic functor <span
@@ -255,11 +575,6 @@ order sentences over <span class="math inline"><em>L</em>.</span></p>
 <p><code class="verbatim">Morphisms:</code> Maps <span
 class="math inline"><em>f</em> : <em>L</em><sub>1</sub> → <em>L</em><sub>2</sub></span>
 to the translation of formulas</p>
-<h2 id="signature-structures">Signature-structures</h2>
-<p>Let <span class="math inline"><em>L</em></span> be a signature. Then
-an <span class="math inline"><em>L</em></span>-structure <span
-class="math inline">ℳ = (<em>M</em>, <em>F</em><sub><em>M</em></sub>, <em>R</em><sub><em>M</em></sub>)</span>
-is a set <span class="math inline"><em>M</em></span>, and</p>
 <h2 id="semantic-functor">Semantic functor</h2>
 <p>The semantic functor <span
 class="math inline">Mod : Sig<sup><em>o</em><em>p</em></sup> → Cat</span>
@@ -277,14 +592,13 @@ morphisms are <span class="math inline"><em>L</em></span>-morphisms.</p>
 <p>A <strong>logic</strong> is a functor <span
 class="math inline">Lang → Sent</span> which sends each language to a
 set of sentences.</p>
-<h2 id="terms">Terms</h2>
-<p>Given a logic <span class="math inline"></span></p>
-<h2 id="non-logical-symbols">Non-logical symbols</h2>
 <h1 id="theorems">Theorems</h1>
+<h2 id="satisfaction-only-depends-on-free-variables">Satisfaction only
+depends on free variables</h2>
 <h2 id="gödels-completeness-theorem">Gödel's completeness theorem</h2>
 <h2 id="löwenhim-skolem-theorems">Löwenhim-Skolem theorems</h2>
 <h2 id="lindströms-theorem">Lindström's theorem</h2>
 <h2 id="the-compactness-theorem">The compactness theorem</h2>
-<h1 id="examples-1">Examples</h1>
+<h1 id="examples-2">Examples</h1>
 </body>
 </html>

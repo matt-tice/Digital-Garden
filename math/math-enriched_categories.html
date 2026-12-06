@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>enriched categories</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">enriched categories</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<h1 id="definitions">Definitions</h1>
+<h2 id="enriched-categories-1">Enriched categories</h2>
+<p>Let <span class="math inline">𝒱</span> be a monoidal category. An
+<strong>enriched category</strong> <span class="math inline">𝒞</span>
+over <span class="math inline">𝒱</span> is:</p>
+<ul>
+<li>A class of objects <span class="math inline">Obj</span></li>
+<li>For each pair of objects <span
+class="math inline"><em>A</em>, <em>B</em> ∈ Obj</span> an object <span
+class="math inline">𝒞(<em>A</em>, <em>B</em>) ∈ 𝒱</span></li>
+<li>Maps <span
+class="math inline">1<sub><em>A</em></sub> : <em>I</em> → 𝒞(<em>A</em>, <em>A</em>)</span></li>
+<li>Maps <span
+class="math inline">∘<sub><em>A</em><em>B</em><em>C</em></sub> : 𝒞(<em>B</em>, <em>C</em>) ⊗ 𝒞(<em>A</em>, <em>B</em>) → 𝒞(<em>A</em>, <em>C</em>)</span></li>
+</ul>
+<p>which satisfy</p>
+<ul>
+<li><span
+class="math inline"><em>α</em>(<em>i</em><em>d</em> ⊗ ∘<sub><em>A</em><em>B</em><em>C</em></sub>)∘<sub><em>A</em><em>C</em><em>D</em></sub> = (∘<sub><em>B</em><em>C</em><em>D</em></sub> ⊗ <em>i</em><em>d</em>)∘<sub><em>A</em><em>B</em><em>D</em></sub></span></li>
+<li><span
+class="math inline">(1<sub><em>B</em></sub> ⊗ <em>i</em><em>d</em>)∘<sub><em>A</em><em>B</em><em>B</em></sub> = <em>λ</em><sub>𝒞(<em>A</em>, <em>B</em>)</sub></span></li>
+<li><span
+class="math inline">(<em>i</em><em>d</em> ⊗ 1<sub><em>A</em></sub>)∘<sub><em>A</em><em>A</em><em>B</em></sub> = <em>ρ</em><sub>𝒞(<em>A</em>, <em>B</em>)</sub></span></li>
+</ul>
+<h3 id="intuition">Intuition</h3>
+<p>Using my arrow notation the diagrams become</p>
+<ul>
+<li><span
+class="math inline">[<em>i</em><em>d</em>, <em>α</em>] : (∘<sub><em>B</em><em>C</em><em>D</em></sub> ⊗ <em>i</em><em>d</em>)(∘<sub><em>A</em><em>B</em><em>D</em></sub>) → (<em>i</em><em>d</em> ⊗ ∘<sub><em>A</em><em>B</em><em>C</em></sub>)∘<sub><em>A</em><em>C</em><em>D</em></sub></span>
+<ul>
+<li>Since <span class="math inline"><em>α</em></span> is an isomorphism
+this is the same as</li>
+</ul></li>
+</ul>
+<p><span
+class="math display">[<em>i</em><em>d</em>, <em>α</em><sup>−1</sup>] : (<em>i</em><em>d</em> ⊗ ∘<sub><em>A</em><em>B</em><em>C</em></sub>)∘<sub><em>A</em><em>C</em><em>D</em></sub> → (∘<sub><em>B</em><em>C</em><em>D</em></sub> ⊗ <em>i</em><em>d</em>)∘<sub><em>A</em><em>B</em><em>D</em></sub></span></p>
+<ul>
+<li><span
+class="math inline">[∘<sub><em>A</em><em>B</em><em>B</em></sub>, <em>i</em><em>d</em>] : 1<sub><em>B</em></sub> ⊗ <em>i</em><em>d</em> → <em>λ</em></span></li>
+<li><span
+class="math inline">[∘<sub><em>A</em><em>A</em><em>B</em></sub>, <em>i</em><em>d</em>] : <em>i</em><em>d</em> ⊗ 1<sub><em>A</em></sub> → <em>ρ</em></span></li>
+</ul>
+<p>From this perspective, it's easier to see what's happening — the
+associativity condition says that the associator in the monoidal
+category acts as a homotopy between the compositions, turning the
+compositions associative.</p>
+<p>The unitor conditions then say that the left and right unitors are
+themselves equivalent to multiplying on the left or right by the
+identity maps</p>
+<h2 id="enriched-functors">Enriched functors</h2>
+<p>Let <span class="math inline">𝒞, 𝒟</span> be enriched in <span
+class="math inline">𝒱</span>. Then an enriched functor <span
+class="math inline"><em>F</em> : 𝒞 → 𝒟</span> is a map</p>
+<p><code class="verbatim">Objects:</code> Sends each <span
+class="math inline"><em>A</em> ∈ Obj(<em>A</em>) → <em>F</em>(<em>A</em>) ∈ Obj(<em>B</em>)</span></p>
+<p><code class="verbatim">Morphisms:</code> Has morphisms <span
+class="math inline"><em>F</em><sub><em>A</em><em>B</em></sub> : 𝒞(<em>A</em>, <em>B</em>) → 𝒟(<em>F</em>(<em>A</em>), <em>F</em>(<em>B</em>))</span></p>
+<p>such that the following diagrams hold</p>
+<p><span
+class="math inline">1<sub><em>A</em></sub><em>F</em><sub><em>A</em><em>A</em></sub> = 1<sub><em>F</em>(<em>A</em>)</sub></span>
+<span
+class="math inline">(<em>F</em><sub><em>B</em><em>C</em></sub> ⊗ <em>F</em><sub><em>A</em><em>B</em></sub>)∘ = ∘<em>F</em><sub><em>A</em><em>C</em></sub></span></p>
+<h3 id="intuition-1">Intuition</h3>
+<p>In the arrow notation</p>
+<p><span
+class="math inline">[<em>i</em><em>d</em>, 1<sub><em>A</em></sub>] : 1<sub><em>F</em>(<em>A</em>)</sub> → <em>F</em><sub><em>A</em><em>A</em></sub></span>
+<span
+class="math inline">[∘, ∘] : <em>F</em><sub><em>B</em><em>C</em></sub> ⊗ <em>F</em><sub><em>A</em><em>B</em></sub> → <em>F</em><sub><em>A</em><em>C</em></sub></span></p>
+<h2 id="representable-mathcalv-functor">Representable <span
+class="math inline">𝒱</span> functor</h2>
+<p>Let <span class="math inline">𝒱</span> be closed For all <span
+class="math inline"><em>A</em> ∈ Obj(𝒞)</span> we define the
+representable <span class="math inline">𝒱</span> functor to be <span
+class="math display">𝒞(<em>A</em>, −) : 𝒞 → 𝒱</span> sending <span
+class="math inline"><em>B</em> → 𝒞(<em>A</em>, <em>B</em>)</span> and
+<span
+class="math inline">𝒞(<em>A</em>, −)<sub><em>B</em><em>C</em></sub> : 𝒞(<em>B</em>, <em>C</em>) → 𝒱(𝒞(<em>A</em>, <em>B</em>), 𝒞(<em>A</em>, <em>C</em>))</span>
+by the adjunction <span
+class="math inline">𝒱(<em>A</em> ⊗ <em>B</em>, <em>C</em>) ≅ 𝒱(<em>A</em>, [<em>B</em>, <em>C</em>])</span>
+acting on <span
+class="math inline">∘ : 𝒞(<em>B</em>, <em>C</em>) ⊗ 𝒞(<em>A</em>, <em>B</em>) → 𝒞(<em>A</em>, <em>C</em>)</span>,
+since <span class="math inline">𝒱</span> is closed.</p>
+<h3 id="intuition-2">Intuition</h3>
+<p><span class="math inline">$ \circ \dashv \tilde{\circ}  $</span></p>
+<h2 id="natural-transformation">Natural transformation</h2>
+<p>Let <span class="math inline"><em>F</em>, <em>G</em> : 𝒞 → 𝒟</span>
+be enriched functors. An enriched natural transformation is a collection
+of maps <span
+class="math inline"><em>η</em><sub><em>A</em></sub> : <em>F</em>(<em>A</em>) → <em>G</em>(<em>A</em>)</span>
+such that</p>
+<p><span
+class="math inline"><em>η</em><sub><em>A</em></sub> : <em>I</em> → 𝒟(<em>F</em>(<em>A</em>), <em>G</em>(<em>A</em>))</span></p>
+<p><span
+class="math display"><em>F</em><sub><em>A</em><em>B</em></sub>𝒟(1, <em>η</em><sub><em>B</em></sub>) = <em>G</em><sub><em>A</em><em>B</em></sub>𝒟(<em>η</em><sub><em>A</em></sub>, 1)</span></p>
+<h2 id="bénabou-cosmoi">Bénabou cosmoi</h2>
+<p>A <strong>Bénabou cosmos</strong> is a complete and cocomplete closed
+symmetric monoidal category.</p>
+<p>We will just call these things <strong>cosmoi</strong>, and if we use
+some other type of cosmos, we'll explicitly mention it.</p>
+<h3 id="notes">Notes</h3>
+<p>Cosmoi are the categories that you enriched over in enriched category
+theory.</p>
+<h2 id="copowered-enriched-category">(co)Powered enriched category</h2>
+<p>Let <span class="math inline">𝒱</span> be a cosmos.</p>
+<p>Let <span class="math inline">𝒞</span> be enriched over <span
+class="math inline">𝒱</span>. Let <span
+class="math inline"><em>A</em> ∈ 𝒞</span> and <span
+class="math inline"><em>V</em> ∈ 𝒱</span>. The <strong>copower</strong>
+of <span class="math inline"><em>A</em></span> by <span
+class="math inline"><em>V</em></span>, denoted <span
+class="math inline"><em>V</em> ⊗ <em>A</em></span> is an object of <span
+class="math inline">𝒞</span> such that <span
+class="math display">𝒞(<em>V</em> ⊗ <em>A</em>, <em>B</em>) ≅ 𝒱(<em>V</em>, 𝒞(<em>A</em>, <em>B</em>))</span>
+for all <span class="math inline"><em>B</em> ∈ 𝒞</span>.</p>
+<p>Dually, the <strong>power</strong> of <span
+class="math inline"><em>B</em></span> by <span
+class="math inline"><em>V</em></span>, denoted <span
+class="math inline">[<em>V</em>, <em>B</em>]</span> or <span
+class="math inline"><em>B</em><sup><em>V</em></sup></span> is such that
+<span
+class="math display">𝒱(<em>V</em>, 𝒞(<em>A</em>, <em>B</em>)) ≅ 𝒞(<em>A</em>, [<em>V</em>, <em>B</em>])</span>
+for all <span class="math inline"><em>A</em> ∈ 𝒞</span>.</p>
+<p>If copowers exist for all objects and assemble into a functor <span
+class="math inline">𝒱 × 𝒞 → 𝒞</span> we say that <span
+class="math inline">𝒞</span> is <strong>copowered.</strong> Dually, if
+the powers assemble into a functor <span
+class="math inline">𝒱<sup><em>o</em><em>p</em></sup> × 𝒞 → 𝒞</span>, we
+say that <span class="math inline">𝒞</span> is
+<strong>powered.</strong></p>
+<h3 id="intuition-3">Intuition</h3>
+<p>The direction for the power looks a little bit odd, but the idea is
+that you think of writing <span
+class="math inline">(<em>A</em>, [<em>V</em>, <em>B</em>]) ≅ (<em>A</em> ⊗ <em>V</em>, <em>B</em>) ≅ (<em>V</em> ⊗ <em>A</em>, <em>B</em>) ≅ (<em>V</em>, [<em>A</em>, <em>B</em>])</span></p>
+<p><code class="verbatim">Distributions:</code> I just realized that
+this is all basically just <strong>distribution theory!</strong> When we
+solve <a
+href="https:/Digital-Garden/math/math-partial_differential_equations.html">partial
+differential equations</a> using distibutions, we have some space of
+test functions (which behaves like our <span
+class="math inline">𝒱</span> ). We then define our distribution space,
+wherein all of our operations, like derivatives and fourier transforms
+are defined by shoving them into the test functions: <span
+class="math inline">∂<em>ϕ</em></span> is defined to be the distribution
+that acts as <span
+class="math inline">⟨∂<em>ϕ</em>, <em>f</em>⟩ = −⟨<em>ϕ</em>, ∂<em>f</em>⟩</span>.
+This is the same as shoving things into <span
+class="math inline">𝒱</span> using <span
+class="math inline">𝒞(<em>A</em>, [<em>V</em>, <em>B</em>]) ≅ 𝒱(<em>V</em>, [<em>A</em>, <em>B</em>]) ≅ 𝒞(<em>V</em> ⊗ <em>A</em>, <em>B</em>)</span>.</p>
+<p>We can make this more precise by rearranging things a little bit: we
+view our enriched category as our test functions <span
+class="math inline">𝒞</span>. Then we take enriched presheaves <span
+class="math inline">[𝒞<sup><em>o</em><em>p</em></sup>, 𝒱]</span>, which
+are our distributions. They have nice properties like being complete,
+cocomplete, powered, copowered, etc. The <a
+href="https:/Digital-Garden/math/math-yoneda_lemma.html">yoneda
+lemma</a> and embedding correspond to viewing the test functions as a
+subset of the distributions <span
+class="math display">⟨<em>f</em>, −⟩ = ∫<em>f</em>(−)</span></p>
+<p>Then doing something like finding a weighted limit or colimit in
+<span class="math inline">[𝒞<sup><em>o</em><em>p</em></sup>, 𝒱]</span>
+corresponds to solving a differential equation in distributions. And
+finally, <strong>elliptic regularity</strong> (recovering an ordinary
+test function as your solution) corresponds to showing that a presheaf
+that you end up with is <strong>representable!</strong></p>
+<p>Apparently Lawvere noticed this, and it was part of the motivation
+for <strong>Synthetic Differential Geometry!</strong></p>
+<h1 id="theorems">Theorems</h1>
+<h1 id="examples">Examples</h1>
+<h2 id="ordinary-categories">Ordinary categories</h2>
+<h2 id="preorders">Preorders</h2>
+<h2 id="lawvere-metric-space">Lawvere metric space</h2>
+<h2 id="preadditive-categories">Preadditive categories</h2>
+<h2 id="strict-2-categories">Strict 2-categories</h2>
+</body>
+</html>

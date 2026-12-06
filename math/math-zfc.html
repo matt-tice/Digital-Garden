@@ -321,10 +321,11 @@ some object of ordinals which <span
 class="math inline"><em>x</em></span> is a part of; it's just a formal
 string of symbols in the metatheory which stands for a particular
 <strong>first order formula</strong></p>
-<h2 id="zfc-axioms">ZFC Axioms</h2>
-<p>We write in the first order language <span
-class="math inline"><em>L</em><sub>∈</sub> = ∈</span>. We have
-variables, equality and the <span class="math inline">∈</span></p>
+<h2 id="zf-axioms">ZF Axioms</h2>
+<p>We work in the first order language <span
+class="math inline"><em>L</em><sub>∈</sub></span>, which has a single
+relation of arity two: <span class="math inline">∈</span>. The following
+axioms define ZFC</p>
 <p><code class="verbatim">Extensionality:</code> Two sets are equal if
 and only if they have the same elements: <span
 class="math display">∀<em>x</em>∀<em>y</em>[∀<em>z</em>(<em>z</em> ∈ <em>x</em> ↔︎ <em>z</em> ∈ <em>y</em>) → <em>x</em> = <em>y</em>]</span>
@@ -332,11 +333,25 @@ The converse of this statement is a theorem of first order logic with
 equality.</p>
 <p><code class="verbatim">Empty set:</code> <span
 class="math display">∃<em>x</em>∀<em>y</em>(<em>y</em> ∉ <em>x</em>)</span></p>
+<p>We denote this set <span class="math inline">⌀</span>.</p>
 <p><code class="verbatim">Pairing:</code> <span
 class="math display">∀<em>x</em>∀<em>y</em>∃<em>z</em>∀<em>w</em>(<em>w</em> ∈ <em>z</em> ↔︎ (<em>w</em> = <em>x</em> ∨ <em>w</em> = <em>y</em>))</span></p>
+<p>We denote this set by <span
+class="math inline">{<em>x</em>, <em>y</em>}</span>. We denote the
+singleton of a set <span class="math inline"><em>x</em></span> by <span
+class="math inline">{<em>x</em>, <em>x</em>}</span> or just <span
+class="math inline">{<em>x</em>}</span>.</p>
 <p><code class="verbatim">Union:</code> Interpret the set <span
-class="math inline">ℱ</span> as a family of sets <span
+class="math inline">ℱ</span> as a family of sets. Then the axiom is
+<span
 class="math display">∀ℱ∃<em>U</em>∀<em>x</em>(<em>x</em> ∈ <em>U</em> ↔︎ ∃<em>A</em> ∈ ℱ(<em>x</em> ∈ <em>A</em>))</span></p>
+<p>We denote <span
+class="math inline"><em>U</em> = ⋃<sub><em>A</em> ∈ ℱ</sub><em>A</em></span>.
+In particular, given two sets <span
+class="math inline"><em>A</em>, <em>B</em></span>, we can form the set
+<span class="math inline">ℱ = {<em>A</em>, <em>B</em>}</span>. Then we
+denote <span
+class="math inline"><em>A</em> ∪ <em>B</em> = ⋃<sub><em>X</em> ∈ ℱ</sub><em>X</em></span>.</p>
 <p><code class="verbatim">Separation:</code> (Schema) For every first
 order formula <span
 class="math inline"><em>ϕ</em>(<em>x</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)</span>
@@ -348,6 +363,10 @@ class="math inline"><em>ϕ</em></span>, since they live in the
 first-order languge <span
 class="math inline"><em>L</em><sub>∈</sub></span>, which would require a
 second-order language.</p>
+<p>We denote the sets coming from this schema by <span
+class="math inline">{<em>x</em> ∈ <em>A</em> ∣ <em>ϕ</em>(<em>x</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)}</span>.</p>
+<p>In particular, this axiom allows us to define <span
+class="math inline"><em>A</em> ∩ <em>B</em> = {<em>x</em> ∈ <em>A</em> ∣ <em>x</em> ∈ <em>B</em>}</span></p>
 <p><code class="verbatim">Power sets:</code> Let <span
 class="math inline"><em>S</em> ⊆ <em>A</em></span> be shorthand for
 <span
@@ -355,6 +374,8 @@ class="math inline">∀<em>z</em>(<em>z</em> ∈ <em>S</em> → <em>z</e
 Then the axiom is</p>
 <p><span
 class="math display">∀<em>A</em>∃<em>P</em>∀<em>S</em>(<em>S</em> ∈ <em>P</em> ↔︎ <em>S</em> ⊆ <em>A</em>)</span></p>
+<p>We denote this set by <span
+class="math inline"><em>P</em>(<em>A</em>)</span>.</p>
 <p><code class="verbatim">Infinity:</code> We have that <span
 class="math inline">⌀</span> is the set from the axiom of the empty set.
 And <span class="math inline">{<em>x</em>}</span> is the defined from
@@ -365,34 +386,173 @@ by applying the axiom of union to the pairing set <span
 class="math inline">{<em>x</em>, {<em>x</em>, <em>x</em>}}</span></p>
 <p><span
 class="math display">∃<em>I</em>(⌀ ∈ <em>I</em> ∧ ∀<em>x</em> ∈ <em>I</em>(<em>x</em> ∪ {<em>x</em>} ∈ <em>I</em>))</span></p>
+<p>We denote this set <span class="math inline"><em>ω</em></span>; it's
+the countable ordinal.</p>
 <p><code class="verbatim">Replacement:</code> (Schema) For every first
 order formula <span
 class="math inline"><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>)</span>
 <span
 class="math display">∀<em>A</em>∀<em>p</em><sub>1</sub>…∀<em>p</em><sub><em>n</em></sub>[∀<em>x</em> ∈ <em>A</em>∃!<em>y</em><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>) → ∃<em>B</em>∀<em>y</em>(<em>y</em> ∈ <em>B</em> ↔︎ ∃<em>x</em> ∈ <em>A</em><em>ϕ</em>(<em>x</em>, <em>y</em>, <em>p</em><sub>1</sub>, …, <em>p</em><sub><em>n</em></sub>))]</span></p>
-<p><code class="verbatim">Foundation:</code> We use <span
-class="math inline"><em>A</em> ∩ <em>B</em></span> to mean</p>
+<p>This says that if you have a formula that defines a unique <span
+class="math inline"><em>y</em></span> for any input <span
+class="math inline"><em>x</em></span> (which is just a function, in the
+metatheory sense), then there exists a set that is exactly the image of
+that function.</p>
+<p>So for any <span
+class="math inline"><em>f</em> : <em>A</em> → <em>B</em></span> (in the
+metatheory) there is a set <span
+class="math inline"><em>f</em>(<em>A</em>)</span>.</p>
+<p><code class="verbatim">Foundation:</code> Every non-empty set has
+some element that is disjoint from the set</p>
 <p><span
 class="math display">∀<em>x</em>[<em>x</em> ≠ ⌀ → ∃<em>y</em> ∈ <em>x</em>(<em>y</em> ∩ <em>x</em> = ⌀)]</span></p>
+<p>Note that this implies that <span
+class="math inline"><em>y</em> ∉ <em>y</em></span>. So this tells us
+that every set contains an element that doesn't contain itself. But then
+to show that every set doesn't contain itself, we use pairing to write
+<span class="math inline">{<em>x</em>}</span>. Now applying the axiom of
+foundation, we get <span
+class="math inline"><em>y</em> ∈ {<em>x</em>}</span>, which implies that
+<span class="math inline"><em>y</em> = <em>x</em></span>, and <span
+class="math inline"><em>y</em> ∩ {<em>x</em>} = <em>x</em> ∩ {<em>x</em>} = ⌀</span>.
+It follows that <span
+class="math inline"><em>x</em> ∉ <em>x</em></span>, since <span
+class="math inline"><em>x</em> ∈ {<em>x</em>}</span>.</p>
+<h2 id="zfc-1">ZFC</h2>
 <p><code class="verbatim">Axiom of Choice:</code> <span
 class="math display">∀ℱ[(∀<em>A</em> ∈ ℱ(<em>A</em> ≠ ⌀)) → ∃<em>f</em>(Func (<em>f</em>) ∧ dom (<em>f</em>) = ℱ ∧ ∀<em>A</em> ∈ ℱ(<em>f</em>(<em>A</em>) ∈ <em>A</em>))]</span></p>
+<h2 id="transitive-sets">Transitive sets</h2>
+<p>A set <span class="math inline"><em>T</em></span> is
+<strong>transitive</strong> if <span
+class="math inline">∀<em>x</em> ∈ <em>T</em>, <em>x</em> ⊆ <em>T</em></span>.</p>
+<h3 id="intuition-1">Intuition</h3>
+<p>In other words, if <span
+class="math inline"><em>a</em> ∈ <em>x</em> ∈ <em>T</em></span>, then
+<span class="math inline"><em>a</em> ∈ <em>T</em></span>. That's why
+it's called <em>transitive.</em></p>
+<p>Transitive sets are the ones you want to use when building models.
+They're downward closed under <span class="math inline"> ∈ .</span></p>
+<h2 id="transfinite-induction">Transfinite induction</h2>
+<h2 id="recursion">Recursion</h2>
+<h2 id="well-ordered-sets">Well-ordered sets</h2>
+<p>A set <span class="math inline"><em>A</em></span> is
+<strong>well-ordered</strong> under <span class="math inline">∈</span>
+if the following three formulas hold</p>
+<ol>
+<li><span
+class="math inline">∀<em>x</em>, <em>y</em>, <em>z</em> ∈ <em>A</em>((<em>x</em> ∈ <em>y</em> ∧ <em>y</em> ∈ <em>z</em>) → <em>x</em> ∈ <em>z</em>)</span></li>
+<li><span
+class="math inline">∀<em>x</em>, <em>y</em> ∈ <em>A</em>, (<em>x</em> ≠ <em>y</em> → <em>x</em> ∈ <em>y</em> ∨ <em>y</em> ∈ <em>x</em>)</span></li>
+<li><span
+class="math inline">∀<em>X</em> ⊆ <em>A</em>, (<em>X</em> ≠ ⌀ → ∃<em>a</em> ∈ <em>X</em>, ∀<em>x</em> ∈ <em>X</em>, (<em>x</em> ≠ <em>a</em> → <em>a</em> ∈ <em>x</em>))</span></li>
+</ol>
+<p>In other words, <span class="math inline">∈</span> is transitive on
+<span class="math inline"><em>A</em></span>, <span
+class="math inline">∈</span> is a total order on <span
+class="math inline"><em>A</em></span>, and every subset of <span
+class="math inline"><em>A</em></span> has a minimal element with respect
+to <span class="math inline">∈</span>.</p>
+<h3 id="notes">Notes</h3>
+<p>Here we used <span
+class="math inline"><em>x</em> ∈ <em>y</em> ∨ <em>y</em> ∈ <em>x</em></span>
+instead of the exclusive or, because one of the ZF axioms says that
+<span
+class="math inline"><em>x</em> ∈ <em>y</em> ∧ <em>y</em> ∈ <em>x</em> → <em>x</em> = <em>y</em></span>,
+but our assumption was <span
+class="math inline"><em>x</em> ≠ <em>y</em>.</span></p>
+<h2 id="ordinals">Ordinals</h2>
+<p>Inside of ZF, the <strong>ordinals</strong> are the sets <span
+class="math inline"><em>A</em></span> that are transitive and
+well-ordered under <span class="math inline">∈</span>.</p>
+<p>actually you don't even need well-ordering; you just need a total
+order; regularity implies the rest</p>
 <h1 id="theorems">Theorems</h1>
+<h2 id="total-order-implies-well-ordered">Total order implies
+well-ordered</h2>
+<h2 id="ordinals-1">Ordinals</h2>
+<p>If <span class="math inline"><em>α</em></span> is an ordinal, then
+<span
+class="math inline"><em>α</em> + 1 = <em>α</em> ∪ {<em>α</em>}</span> is
+also an ordinal.</p>
+<h3 id="proof">Proof</h3>
+<p><code class="verbatim">Transitive:</code> Let <span
+class="math inline"><em>β</em> ∈ <em>α</em> + 1</span>. Then either
+<span class="math inline"><em>β</em> ∈ <em>α</em></span> or <span
+class="math inline"><em>β</em> = <em>α</em></span>. If <span
+class="math inline"><em>β</em> = <em>α</em></span> then for all <span
+class="math inline"><em>γ</em> ∈ <em>β</em> = <em>α</em></span> we have
+<span class="math inline"><em>γ</em> ∈ <em>α</em> + 1</span>. If <span
+class="math inline"><em>β</em> ∈ <em>α</em></span>, then if <span
+class="math inline"><em>γ</em> ∈ <em>β</em> ∈ <em>α</em></span>, since
+<span class="math inline"><em>α</em></span> is an ordinal, it's
+transitive, and we get <span
+class="math inline"><em>γ</em> ∈ <em>α</em></span>, which implies <span
+class="math inline"><em>γ</em> ∈ <em>α</em> + 1</span>. Thus <span
+class="math inline"><em>α</em> + 1</span> is transitive.</p>
+<p><code class="verbatim">Well-ordered:</code></p>
+<p>We show that we have a total order. Let <span
+class="math inline"><em>β</em>, <em>γ</em> ∈ <em>α</em> + 1</span> with
+<span class="math inline"><em>β</em> ≠ <em>γ</em></span>. Then either
+<span class="math inline"><em>β</em>, <em>γ</em> ∈ <em>α</em></span>, in
+which case, from the total order on <span
+class="math inline"><em>α</em></span> we have that <span
+class="math inline"><em>β</em> ∈ <em>γ</em></span> or <span
+class="math inline"><em>γ</em> ∈ <em>β</em></span>. Or one of the two is
+equal to <span class="math inline"><em>α</em></span>. Without loss of
+generality say <span class="math inline"><em>γ</em> = <em>α</em></span>.
+Then <span class="math inline"><em>β</em> ∈ <em>α</em></span> and we're
+done.</p>
+<h2 id="transfinite-induction-1">Transfinite induction</h2>
+<p>Let <span class="math inline"><em>ϕ</em></span> be a first order
+formula on the ordinals. If <span
+class="math display">∀<em>α</em>((∀<em>β</em> ∈ <em>α</em>, <em>ϕ</em>(<em>β</em>)) → <em>ϕ</em>(<em>α</em>))</span>
+then <span class="math inline"><em>ϕ</em>(<em>α</em>)</span> holds for
+all ordinals <span class="math inline"><em>α</em></span>.</p>
+<h3 id="proof-1">Proof</h3>
+<p>Say there is some ordinal <span class="math inline"><em>γ</em></span>
+such that <span class="math inline"><em>ϕ</em>(<em>γ</em>)</span> is
+false. Then use the Axiom Schema of Separation to write <span
+class="math inline"><em>S</em> = {<em>β</em> ∈ <em>γ</em> + 1 ∣ ¬<em>ϕ</em>(<em>β</em>)}</span>.</p>
+<p>Now <span class="math inline"><em>S</em> ⊆ <em>γ</em> + 1</span>, and
+<span class="math inline"><em>γ</em> + 1</span> is an ordinal and thus
+well-ordered, so <span class="math inline"><em>S</em></span> has a
+minimal element with respect to <span class="math inline">∈</span>, say
+<span class="math inline"><em>μ</em></span>.</p>
+<p>Then by minimality, for all <span
+class="math inline"><em>ν</em> ∈ <em>μ</em></span>, when have <span
+class="math inline"><em>ϕ</em>(<em>ν</em>)</span> is true. Then by
+assumption, <span class="math inline"><em>ϕ</em>(<em>μ</em>)</span> is
+true, so <span class="math inline"><em>μ</em> ∉ <em>S</em></span>.
+Contradiction.</p>
+<p>Thus we must have that <span
+class="math inline"><em>ϕ</em>(<em>γ</em>)</span> is true for all <span
+class="math inline"><em>γ</em>.</span></p>
+<h2 id="well-ordered-induction">Well-ordered induction</h2>
+<h2 id="transfinite-recursion">Transfinite recursion</h2>
+<p>Let <span class="math inline"><em>W</em></span> be well-ordered and
+<span class="math inline"><em>A</em></span> be an arbitrary set. Let
+<span
+class="math display"><em>ϕ</em> : {<em>W</em><sub> &lt; <em>x</em></sub> → <em>A</em> ∣ <em>x</em> ∈ <em>W</em>}</span>
+where <span
+class="math inline"><em>W</em><sub> &lt; <em>x</em></sub> = {<em>w</em> ∈ <em>W</em> ∣ <em>w</em> &lt; <em>x</em>}</span>.</p>
+<p>Then there exists a unique function <span
+class="math inline"><em>f</em> : <em>W</em> → <em>A</em></span> such
+that <span
+class="math display"><em>f</em>(<em>x</em>) = <em>ϕ</em>(<em>f</em>|<sub><em>W</em><sub> &lt; <em>x</em></sub></sub>)</span></p>
+<h3 id="proof-2">Proof</h3>
+<p>We use Replacement.</p>
 <h2 id="ordered-pairs-exist">Ordered pairs exist</h2>
 <p>Let <span
 class="math inline">(<em>a</em>, <em>b</em>) = {{<em>a</em>}, {<em>a</em>, <em>b</em>}}</span>.
 Then <span
 class="math inline">∀<em>a</em>∀<em>b</em>∃(<em>a</em>, <em>b</em>)</span></p>
-<h3 id="proof">Proof</h3>
+<h3 id="proof-3">Proof</h3>
 <p>By definition <span class="math inline">{<em>a</em>}</span> is the
 set defined by the pairing axiom by pairing <span
 class="math inline"><em>a</em></span> with itself. Similarly we have a
 set <span class="math inline">{<em>a</em>, <em>b</em>}</span> from
 pairing. Then we can pair those sets to get <span
 class="math inline">(<em>a</em>, <em>b</em>)</span>.</p>
-<h2 id="no-self-membership">No self-membership</h2>
-<p><span
-class="math inline">∀<em>x</em>(<em>x</em> ∉ <em>x</em>)</span></p>
-<h3 id="proof-1">Proof</h3>
 <h1 id="examples">Examples</h1>
 </body>
 </html>

@@ -178,6 +178,14 @@
 structure (covariant), and a geometric structure (contravariant) and you
 glue things together to form a global structure.</p>
 <h1 id="definitions">Definitions</h1>
+<h2 id="cowedges">(co)Wedges</h2>
+<p>Let <span
+class="math inline"><em>F</em> : 𝒞<sup><em>o</em><em>p</em></sup> × 𝒞 → 𝒱</span>
+be an enriched functor, where <span class="math inline">𝒱</span> is a
+symmetric monoidal closed category and <span
+class="math inline">𝒞</span> is <span
+class="math inline">𝒱</span>-enriched.</p>
+<p>A <strong>wedge</strong></p>
 <h2 id="ends">Ends</h2>
 <p>Let <span
 class="math inline"><em>F</em> : 𝒞<sup><em>o</em><em>p</em></sup> × 𝒞 → 𝒱</span>
@@ -239,10 +247,98 @@ and the functors as your modules.</p>
 <p>The <strong>left Kan extension of F along K</strong> is</p>
 <p>(L<sub>K</sub> F)[Y] = ∫<sup>X</sup> Mor(K(X), Y) ċ F(X)</p>
 <p>where ċ is the copwoer</p>
+<h2 id="bénabou-cosmoi">Bénabou cosmoi</h2>
+<p>A <strong>Bénabou cosmos</strong> is a complete and cocomplete closed
+symmetric monoidal category.</p>
+<p>We will just call these things <strong>cosmoi</strong>, and if we use
+some other type of cosmos, we'll explicitly mention it.</p>
+<h3 id="notes">Notes</h3>
+<p>Cosmoi are the categories that you enriched over in enriched category
+theory.</p>
+<h2 id="enriched-ends">Enriched ends</h2>
+<p>Let <span class="math inline">𝒱</span> be a cosmos and <span
+class="math inline">𝒞</span> be <span
+class="math inline">𝒱</span>-enriched and small.</p>
+<h2 id="enriched-coends">Enriched coends</h2>
 <h1 id="theorems">Theorems</h1>
-<h2 id="yoneda">Yoneda</h2>
-<p>∫<sup>A</sup> Mor(A,B) ⊗ F(A) ≅ F(B)</p>
-<p>∫<sub>A</sub> Hom(Mor(B, A), F(A)) ≅ F(B)</p>
+<h2 id="enriched-natural-transformations">Enriched natural
+transformations</h2>
+<p>Let <span class="math inline">𝒱</span> be a <strong>closed</strong>
+symmetric monoidal category with all small limits and <span
+class="math inline">𝒟</span> be <span
+class="math inline">𝒱</span>-enriched and <span
+class="math inline">𝒞</span> be <span
+class="math inline">𝒱</span>-enriched and small.</p>
+<p><span
+class="math inline">[<em>F</em>, <em>G</em>]<sub>𝒟<sup>𝒞</sup></sub> = ∫<sub><em>C</em></sub>𝒟(<em>F</em>(<em>C</em>), <em>G</em>(<em>C</em>))</span>
+We define this to be the <strong>enriched natural
+transformations</strong></p>
+<h2 id="ninja-yoneda-lemma">Ninja Yoneda lemma</h2>
+<p>Let <span class="math inline">𝒱</span> be a <strong>closed</strong>
+symmetric monoidal category with all small limits and <span
+class="math inline">𝒞</span> be <span
+class="math inline">𝒱</span>-enriched and small. Then the enriched
+functor category is closed. The hom objects are, for any enriched
+functors <span
+class="math inline"><em>F</em>, <em>G</em> : 𝒞 → 𝒱</span>,</p>
+<p><span
+class="math inline">[<em>F</em>, <em>G</em>]<sub>𝒱<sup>𝒞</sup></sub> = ∫<sub><em>C</em></sub>𝒱(<em>F</em>(<em>C</em>), <em>G</em>(<em>C</em>))</span></p>
+<p><span
+class="math inline">∫<sub><em>C</em></sub>[𝒞(<em>X</em>, <em>C</em>), <em>F</em>(<em>C</em>)]<sub>𝒱</sub> ≅ <em>F</em>(<em>X</em>)</span></p>
+<p>where <span class="math inline">[−, −]<sub>𝒱</sub></span> is the
+internal hom, since <span class="math inline">𝒱</span> is closed, but
+can also be thought of as the actual hom <span
+class="math inline">𝒱(−, −)</span>, where <span
+class="math inline">𝒱</span> is enriched over itself.</p>
+<p>Contravariant</p>
+<p><span
+class="math inline">∫<sub><em>C</em></sub>[𝒞(<em>C</em>, <em>X</em>), <em>F</em>(<em>C</em>)]<sub>𝒱</sub> ≅ <em>F</em>(<em>X</em>)</span></p>
+<p>If <span class="math inline">𝒱</span> is also cocomplete, we have
+<span
+class="math inline">∫<sup><em>C</em></sup>𝒞(<em>C</em>, <em>X</em>) ⊗ <em>F</em>(<em>C</em>) ≅ <em>F</em>(<em>X</em>)</span></p>
+<p>Contravariant <span
+class="math inline">∫<sup><em>C</em></sup>𝒞(<em>X</em>, <em>C</em>) ⊗ <em>F</em>(<em>C</em>) ≅ <em>F</em>(<em>X</em>)</span></p>
+<p>∫<sup>X</sup> Mor(X,B) ⊗ F(X) ≅ F(B)</p>
+<p><span
+class="math inline">∫<sub><em>X</em></sub>Hom (Hom (<em>A</em>, <em>X</em>), <em>F</em>(<em>X</em>)) ≅ <em>F</em>(<em>A</em>)</span></p>
+<p>Contravariant</p>
+<p>∫<sup>X</sup> Mor(A,X) ⊗ F(X) ≅ F(A)</p>
+<p>∫<sub>X</sub> Hom(Hom(X, B), F(X)) ≅ F(B)</p>
+<h2 id="yoneda-lemma">Yoneda lemma</h2>
+<p><span
+class="math inline">Nat (Hom (<em>A</em>, −)<em>F</em>) ≅ <em>F</em>(<em>A</em>)</span></p>
+<h3 id="proof">Proof</h3>
+<p><span
+class="math inline">Nat (Hom (<em>A</em>, −)<em>F</em>) ≅ ∫<sub><em>C</em></sub>Hom (Hom (<em>A</em>, <em>C</em>), <em>F</em>(<em>C</em>)) ≅ <em>F</em>(<em>A</em>)</span></p>
+<p>In the case that <span class="math inline"><em>F</em></span> is
+contravariant we have</p>
+<p><span
+class="math inline">Nat (Hom (−, <em>A</em>)<em>F</em>) ≅ ∫<sub><em>C</em></sub>Hom (Hom (<em>C</em>, <em>A</em>), <em>F</em>(<em>C</em>)) ≅ <em>F</em>(<em>A</em>)</span></p>
+<h2 id="fubinis-theorem">Fubini's theorem</h2>
+<h2 id="continuity-of-hom">Continuity of hom</h2>
+<p>Let <span class="math inline">𝒱</span> be complete symmetric monoidal
+closed. And let <span class="math inline">𝒞, 𝒟</span> are <span
+class="math inline">𝒱</span>-enriched. If <span
+class="math inline"><em>F</em> : 𝒞<sup><em>o</em><em>p</em></sup> × 𝒞 → 𝒟</span>
+is a <span class="math inline">𝒱</span>-functor, then</p>
+<p><span
+class="math inline">Hom (∫<sup><em>A</em></sup><em>F</em>(<em>A</em>, <em>A</em>), <em>X</em>) ≅ ∫<sub><em>A</em></sub>Hom (<em>F</em>(<em>A</em>, <em>A</em>), <em>X</em>)</span></p>
+<p><span
+class="math inline">Hom (<em>X</em>, ∫<sub><em>A</em></sub><em>F</em>(<em>A</em>, <em>A</em>)) ≅ ∫<sub><em>A</em></sub>Hom (<em>X</em>, <em>F</em>(<em>A</em>, <em>A</em>))</span></p>
+<h2 id="section"></h2>
+<p><span
+class="math inline">Nat(∫<sup><em>c</em> ∈ 𝒞</sup><em>P</em><em>c</em> × 𝒞(−, <em>c</em>), <em>Q</em>) ≅ ∫<sub><em>x</em> ∈ 𝒞</sub><strong>S</strong><strong>e</strong><strong>t</strong>(∫<sup><em>c</em> ∈ 𝒞</sup><em>P</em><em>c</em> × 𝒞(<em>x</em>, <em>c</em>), <em>Q</em><em>x</em>)</span></p>
+<h3 id="proof-1">Proof</h3>
+<p>Expressing natural transformations as an end we have <span
+class="math inline">Nat(∫<sup><em>C</em></sup><em>F</em>(<em>C</em>) ⊗ 𝒞(−, <em>C</em>)) ≅ ∫<sub><em>X</em></sub>𝒱(∫<sup><em>C</em></sup><em>F</em>(<em>C</em>) ⊗ 𝒞(<em>X</em>, <em>C</em>), <em>G</em>(<em>X</em>))</span></p>
+<p><span
+class="math inline">∫<sub><em>X</em></sub>∫<sub><em>C</em></sub>𝒱(<em>F</em>(<em>C</em>) ⊗ 𝒞(<em>X</em>, <em>C</em>), <em>G</em>(<em>X</em>)) ≅ ∫<sub><em>X</em></sub>∫<sub><em>C</em></sub>𝒱(<em>F</em>(<em>C</em>), [𝒞(<em>X</em>, <em>C</em>), <em>G</em>(<em>X</em>)])</span></p>
+<p>Let <span
+class="math inline"><em>F</em> : 𝒞<sup><em>o</em><em>p</em></sup> → 𝒱</span>
+be an enriched presheaf. Then <span
+class="math display"><em>F</em> ≅ ∫<sup><em>C</em></sup><em>F</em>(<em>C</em>) ⊗ Hom (−, <em>C</em>)</span>
+by the ninja Yoneda lemma.</p>
+<p></p>
 <h1 id="examples">Examples</h1>
 <h2 id="geometric-realization">Geometric realization <span class="tag"
 data-tag-name="coends"><span class="smallcaps">coends</span></span></h2>
@@ -303,8 +399,12 @@ that can be appropriately restricted to each local open set.</p>
 <h2 id="natural-transformations">Natural transformations <span
 class="tag" data-tag-name="ends"><span
 class="smallcaps">ends</span></span></h2>
+<p><span
+class="math display">Nat(<em>F</em>, <em>G</em>) = ∫<sub><em>C</em></sub>Hom(<em>F</em>(<em>C</em>), <em>G</em>(<em>C</em>))</span></p>
 <p><code class="verbatim">Algebra:</code></p>
 <p><code class="verbatim">Geometry:</code></p>
+<h3 id="proof-2">Proof</h3>
+<p>A wedge in this case is</p>
 <h2 id="group-invariants">Group Invariants <span class="tag"
 data-tag-name="ends"><span class="smallcaps">ends</span></span></h2>
 <p>We again consider the delooping of some group acting on a space.</p>
@@ -318,7 +418,7 @@ that sends the unique object to the singleton.</p>
 class="math inline"><em>G</em></span>-invariants</p>
 <p><span
 class="math display">∫<sub><em>B</em><em>G</em></sub>Mor(*, <em>X</em>)</span></p>
-<h2 id="section"></h2>
+<h2 id="section-1"></h2>
 <p><code class="verbatim">Algebra:</code></p>
 <p><code class="verbatim">Geometry:</code></p>
 </body>

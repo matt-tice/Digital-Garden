@@ -241,6 +241,19 @@ class="math display">(<em>F</em> ⊛ <em>G</em>)[<em>n</em>] = ⨁<sub><
 class="math inline">𝒱</span></p>
 <p><span
 class="math display">(<em>B</em> ⊙ <em>F</em>)(<em>X</em>) = <em>B</em>⊗<sub>𝒱</sub><em>F</em>(<em>X</em>)</span></p>
+<h3 id="intuition-1">Intuition</h3>
+<p>In the case that <span class="math inline"><em>B</em></span> is a
+set, we define <span
+class="math inline">1<sub><em>B</em></sub> = ⨆<sub><em>b</em> ∈ <em>B</em></sub>1</span>
+to be the disjoint union of a bunch of copies of the monoidal unit. Then
+<span
+class="math inline">(1<sub><em>B</em></sub> ⊙ <em>F</em>)(<em>X</em>) = (⨆<sub><em>B</em></sub>1) ⊗ <em>F</em>(<em>X</em>) ≅ ⨆<sub><em>B</em></sub><em>F</em>(<em>X</em>)</span>
+in the case that the tensor distributes over arbitrary coproducts.</p>
+<p>This is why we often see people write <span
+class="math inline">(<em>B</em> ⊙ <em>F</em>)(<em>X</em>) = ⨆<sub><em>B</em></sub><em>F</em>(<em>X</em>)</span>
+; it's just abuse of notation, where we use <span
+class="math inline"><em>B</em></span> instead of <span
+class="math inline">1<sub><em>B</em></sub></span>.</p>
 <h2 id="substitution-product">Substitution product</h2>
 <p><span
 class="math display">(<em>P</em> ∘ <em>Q</em>)[<em>A</em>] = ∫<sup><em>B</em></sup><em>P</em>(<em>B</em>) ⊙ <em>Q</em><sup>⊛<em>B</em></sup></span></p>
@@ -268,7 +281,7 @@ that <span
 class="math display"><em>f</em> = <em>g</em> ∘ <em>ϕ</em></span></p>
 <p>A <strong>symmetric sequence</strong> is a functor <span
 class="math display"><em>F</em> : <em>S</em>[<em>C</em>] × <em>C</em> → 𝒱</span></p>
-<h3 id="intuition-1">Intuition</h3>
+<h3 id="intuition-2">Intuition</h3>
 <p>The category <span class="math inline"><em>S</em>[<em>C</em>]</span>
 is really almost the <strong>category of elements</strong> of the
 presheaf <span class="math inline">Mor (−, <em>C</em>)</span></p>
@@ -291,7 +304,7 @@ on the indices.</p>
 class="math inline"><em>C</em></span>-sequence</strong> in a symmetric
 monoidal category <span class="math inline">𝒱</span> is a functor <span
 class="math display"><em>F</em> : <em>S</em>[<em>C</em>]<sup><em>o</em><em>p</em></sup> × <em>C</em> → 𝒱</span></p>
-<h3 id="intuition-2">Intuition</h3>
+<h3 id="intuition-3">Intuition</h3>
 <p><code class="verbatim">Permutations:</code> Since <span
 class="math inline"><em>S</em>[<em>C</em>]</span> has all bijections,
 each of the permutation groups acts on all the appropriately sized
