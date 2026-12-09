@@ -1,0 +1,57 @@
+:PROPERTIES:
+:ID:       a5606bf0-499a-4650-b377-c149759d9dba
+:END:
+#+title: group theory
+#+filetags: :math:algebra:
+
+* References
+
+
+
+* Summary
+
+
+What is the purpose of group theory today? 
+
+=CFSG:= (Classification of finite simple groups) This was one of the largest achievements of the math community ever. The proof is mainly *local analysis.* 
+
+If something is proven without the CFSG, it's actually notable.
+To prove something for *all finite groups* is pretty much only done by appealing to the CFSG. Anything involving all of the permutation group, random generation, word maps, maximal subgroups, or inverse Galois theory all use the CFSG.
+
+Conceptual proofs are great when they're found, because they *generalize to profinite, locally finite, or algebraic* settings.
+
+The Jordan-Hölder theorem
+
+=Steinberg's recipe:= Most of the CFSG is actually *very nice* --- take a simpel algebraic group over the algebraic closure of \( F_{p}  \) along with a surjective endomorphism on the group \( \phi : G \rightarrow G  \) with finite fixed-point subgroup. This actually explains the majority of the CSFG.
+
+=Happy family:= 20 of the 26 sporadic groups live inside of the monster.
+
+
+=O'Nan-Scott:= Every finite primitive permutation group sits inside one of handful of groups
+
+=P-groups:= The CFSG says nothing about them.
+
+=Local analysis:= We localize by fixing a prime that divides the order of \( G  \). Then we look at subgroups of order \( p^k.  \) For example, the Sylow subgroups. We look at their normalizers, which we call *\( p  \)-local subgroups*.
+
+=Coclass theory:= 
+
+=Profinite:= 
+
+=Fusion:= 
+
+=Algebraic groups:= 
+
+=Gromov-hyperbolic:= 
+
+=Growth rates:= 
+
+=:= 
+
+* Definitions
+
+
+
+
+* Theorems
+
+* Examples

@@ -1,0 +1,58 @@
+:PROPERTIES:
+:ID:       8899fb12-71af-4d32-b5ae-8315bbb7a76f
+:END:
+#+title: local analysis on groups
+#+filetags: :math:group_theory:algebra:
+
+* References
+
+
+
+* Summary
+
+** Proof technique
+
+Pick a prime \( p  \). Look at the normalizer \( N_{G}(P)  \) and \( C_{G}(x)  \) inside of a minimal counterexample using induction.
+
+Determine when two elements or subgroups of a Sylow \( p  \) subgroup \( H  \) become conjugate in \( G  \) even though tyt aren't conjugate in \( H  \).
+        * Burnside
+        * Alperin's fusion theorem
+        * transfer
+
+Compare \( p  \)-local and \( q  \)-local subgroups to force a contradiction
+        - signalizer functors
+        - uniqueness theorems
+
+Alternatively, pin down \( G  \)'s structure enough to be able to use character theory and generators/relations
+
+
+
+* Definitions
+
+** \( p  \)-group
+
+A group of order \( p^{k}  \)
+
+** \( p  \)-local subgroup
+
+Let \( G  \) be a finite group and \( p  \) be a prime that divides the order of \( G  \). Then a *\( p  \)-local subgroup* of \( G  \) is a group of the form
+\[
+N_{G}(P)
+\]
+where \( N_{G}  \) is the normalizer and \( P  \) is a \( p  \)-group.
+
+* Theorems
+
+** Feit-Thompson
+
+Local analysis is the major part of the proof; it pins down the structure enough to use generators and relations and character theory
+
+** Classification of Finite Simple Groups
+
+Built around \( 2  \)-local analysis, along with odd-prime local methods
+
+** Fusion systems
+
+A modern "coordinate free" version of local analysis, where you don't need an ambient group
+
+* Examples
