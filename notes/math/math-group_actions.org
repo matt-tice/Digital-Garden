@@ -1,0 +1,323 @@
+:PROPERTIES:
+:ID:       e0f63aa1-fcc7-4d23-93c8-b0511a60c45e
+:END:
+#+title: group actions
+#+filetags: :math:group_theory:algebra:
+
+* References
+
+
+
+* Summary
+
+
+
+
+* Definitions
+
+** Group action
+
+Let \( G  \) be a group and \( X  \) be a set. An *action* of \( G  \) on \( X  \) is a group homomorphism \( \phi : G \rightarrow \mathrm{Bij}(X)  \)
+
+=Faithful:= An action is called *faithful* if \( \ker \phi \cong 1  \).
+
+** Fixed points
+
+Let \( G  \) act on a set \( X  \). The *fixed points* of the action are 
+\( X_{G} = \left\{ x \in X \mid g x = x, \forall x \right\}  \)
+
+** Orbit
+
+Let \( G  \) act on a set \( X  \). The *orbit* of the action on an element \( x \in  X  \) is 
+\[
+G x = \left\{ g \cdot x \mid g \in  G \right\}
+\]
+
+
+*** Terminology
+
+=Transitive:= A group action is called *transitive* if there is only one orbit.
+
+** Stabilizer
+
+Let \( G  \) act on a set \( X  \). The *stabilizer subgroup* with respect to an element \( x \in  X  \) is 
+\[
+G_{x} = \left\{ g \in G \mid g \cdot x = x  \right\}
+\]
+
+=Free:= If \( G_{x} = 1  \) for all \( x  \) then the action of \( G  \) is called *free* 
+In other words, if \( gx = hx  \) then \( g^{-1} h = 1  \) so \( g = h  \)
+
+
+** Normalizer
+
+Let \( H \leq G  \) be a subgroup. The normalizer of \( H  \) is the subgroup
+\[
+N_{G}(H) = \left\{ g \in G \mid g H g^{-1} = H \right\}
+\]
+
+*** Notes
+
+\( N_{G}(H)  \) is the stabilizer under the conjugation action of \( G  \) on its subgroups. The corresponding orbit is \( G \cdot H = \left\{ g h g^{-1} \mid g \in G , h \in  H \right\}  \), the *conjugacy class of subgroups of \( H  \).* 
+
+=Graph bundles:= We have a base graph made up of the subgroups. Each element of \( G  \) becomes an action: \( g \rightarrow c_{g}  \) with \( c_{g} \cdot H = g H g^{-1}   \), which sends subgroups to subgroups, so \( G  \) acts on the set of its subgroups. If we pick any subgroup as a basepoint, we get living over top of it, the normalizer \( N_{G}(H)  \) as its fiber. 
+
+The bundle \( \pi : G \rightarrow \mathcal{C}(H)  \) , where \( \mathcal{C}(H) = \left\{ g H g^{-1} \mid g \in  G \right\}  \) is a principal \( N_{G}(H)  \) bundle. The fibers over other points in the space are the cosets \( g N_{G}(H)  \) and the size of the orbit is \( [G : N_{G}(H)]  \) , the number of cosets (which is equal to the number of fibers, since it's a principal bundle).
+
+** Centralizer
+
+\( C_{G}(H) = \left\{ g \in G \mid g h g^{-1} = h, \ \forall h \in  H \right\}  \)
+
+
+*** Notes
+
+=Geometry:= \( C_{G}(H)  \) is the stabilizer under the action of \( G  \) on *injections* \( \phi : H \rightarrow G  \) by \( (g \cdot \phi )(h) = g \phi (h) g^{-1} .  \) We think of these injections geometrically as *framings* of the subgroup \( H  \). 
+
+Since \( \phi   \) is an injection, \( \phi (H)  \) is a copy of \( H  \). The the stabilizer is those \( g  \) such that \( g \cdot \phi = \phi   \). So \( G_{\phi } = \left\{ g \in  G \mid g \phi (h) g^{-1} = \phi (h), \ \forall h \right\}  \)
+
+Consider the inclusion  \( \eta: H \rightarrow G  \)
+
+=Base point:= Look at the connected component of \( \eta   \). The action sends \( (g \cdot \eta)(h) = g h g^{-1}    \). So our space (orbit) is the conjugations acting on \( H  \), \( \mathfrak{C}_{G}(H) = \left\{ c_{g} : H \rightarrow G \mid c_{g}(h) = g h g^{-1}  \right\}  \).
+
+This isn't just a set, it's actually *a group* in itself, since \( c_{g} c_{h} = c_{gh}  \) (it's not necessarily isomorphic to \( G  \) though, since we could have \( c_{g} = c_{h}  \) , for \( g \ne h  \) ; so it's really the quotient of \( G  \) by the kernel of the map \( c_{-} : G \rightarrow \mathrm{Aut}(G)  \) ).
+
+The stabilizer \( G_{\eta } = C_{G}(H)  \). So we get a principal \( C_{G}(H)  \) bundle on \( \mathfrak{C}_{G}(H)  \). The fiber over the base point is \( C_{G}(H)  \) and the fibers over the other points are the cosets.
+
+=Frame bundle:= Now instead of having the framing, let's just look at the image of the framing \( c_{g}(H) = g H g^{-1}   \). This is in general less info, since we can have two different conjugations that give the same image. Now we get an action by the conjugations \( c_{h} (g H g^{-1} ) = (hg) H (hg)^{-1}  \). So If \( \mathcal{C}(H)  \) is the set of conjugate subgroups of \( H  \), then \( \mathfrak{C}_{G}(H)  \) acts on it (recalling that \( \mathfrak{C}_{G}(H)  \) is a group). This is basically the *frame bundle* 
+
+If we take the basepoint to be \( H  \), then the fiber over it is those \( c_{g}  \) with \( c_{g}(H) = g H g^{-1} = H  \). This isn't quite the  *normalizer* \( N_{G}(H)  \), because, again, we can have different \( c_{g} = c_{h}  \). But we have that \( c_{g} = c_{k}  \) if and only if \( g h g^{-1} = k h k^{-1}   \) for all \( h \in  H  \), which is if and only if \( (k^{-1} g) h (k^{-1} g)^{-1} = h  \) , if and only if \( k^{-1} g \in C_{G}(H)  \). So we get that the fiber over \( H  \) is really 
+
+\[
+N_{G}(H) / C_{G}(H)
+\]
+
+[you can check that \( C_{G}(H) \triangleleft N_{G}(H)  \) , so this is the actual quotient group]
+
+
+** Cayley Graph
+
+Let \( G  \) be a group and \( S \subseteq G  \) be a generating set of elements. The *Cayley graph* \( \Gamma (G,S)  \) is the directed graph whose vertices are the elements of \( G  \), and edges are labelled by elements of \( S  \), where \( x,y  \) have edge \( g  \) if \( x = gy  \).
+
+** Schreier coset graph
+
+Let \( G  \) be a group acting on a set \( X  \) and \( S \subseteq G  \) be a generating set of \( G  \). The *Schreier graph* \( \Gamma(G, X, S)  \) is the graph whose vertices are the elements of \( X  \), and edges are of the form \( x \xrightarrow{g} g \cdot x  \)
+
+=Notation:= When \( S = G  \), we drop it from our notation
+
+*** examples
+
+The Cayley graph is \( \Gamma (G, G, S)  \)
+
+
+
+cosets \( g H  \) and whose edges are of the form \( gH \xrightarrow{x} xgH  \)
+
+* Theorems
+
+
+** Orbits partition \( X  \)
+
+Let \( G  \) act on a set \( X  \). Then the sets \( Gx  \) for all \( x \in  X  \) form a partition of \( X  \).
+
+In other words, we have an equivalence relation \( x \sim y  \) if and only if \( Gx = Gy  \).
+
+*** Proof
+
+The fact that this is an equivalence relation just amounts to the fact that it's defined bijectively in terms of equality, which is an equivalence relation.
+
+=Reflexivity:= \( Gx = Gx  \)
+
+=Symmetry:= \( Gx = Gy  \) implies \( Gy = Gx  \)
+
+=Transitivity:= \( Gx = Gy = Gz  \) implies \( Gx = Gz  \).
+
+
+** Orbit-stabilizer theorem
+
+Let \( G  \) act on a set \( X  \). Let \( x \in  X  \) and denote by \( G / G_{x}  \) the *set* of cosets of \( G  \) under the stabilizer subgroup with respect to \( x  \). Then
+
+\[
+G/G_{x} \cong G x
+\]
+
+That is, they're the same size.
+
+*** Proof
+
+Let \( \phi : G/G_{x} \rightarrow Gx  \) send \( \phi ([g]) = gx  \). 
+
+Note that \( g x = h x  \) if and only if \( g^{-1} h x = x  \) , if and only if \( g^{-1} h \in  G_{x}  \), if and only if \( [g] = [h]  \) give the same coset.
+
+This shows both that \( \phi   \) doesn't depend on the chosen representive, and that the map \( \phi   \) is injective.
+
+For surjectivity, note that by definition an arbitrary element of \( Gx  \) is of the form \( gx  \), and therefore is hit by \( [g] . \)
+
+
+*** Geometry
+
+We can think of the orbit-stabilizer theorem as something like a *fiber bundle* result.
+
+Fix a basepoint \( x_{0} \in G   \) . Consider a map \( \phi_{x_{0}}  : \Gamma (G) \rightarrow \Gamma (G,X)  \) from the Cayley graph to the Schreier graph generated by the action, where on vertices \( \phi_{x_{0}}(g) = g \cdot x_{0}  \), and on edges \( \phi_{x_{0}} (g: h \rightarrow gh) = (g: h \cdot x_{0} \rightarrow gh \cdot x_{0})  \)
+
+Note that the image of the map will be those vertices \( x  \) such that \( x = g \cdot x_{0}  \) --- this is the orbit \( G \cdot x_{0}  \)
+ 
+Then the fiber \( \phi^{-1}_{x_{0}} (x_{0}) = \left\{ g \mid g \cdot x_{0} = x_{0} \right\}  \) --- this is just the stabilizer! \( G_{x_{0}}  \).
+
+Now let \( y \in G \cdot x_{0}  \) be any other element that gets hit by the projection, so \( y = h_{y} \cdot x_{0}  \). Then 
+\( \phi^{-1}_{x_{0}}(y) = \left\{ g \mid g \cdot x_{0} = y = h_{y} \cdot x_{0} \right\}  \). This is the same as
+\( \left\{ g \mid h_{y}^{-1} g \cdot x_{0} = x_{0} \right\} = \left\{ h_{y} k \mid k \cdot x_{0} = x_{0} \right\} \), which is the coset
+\[
+h_{y} G_{x_{0}}
+\]
+
+So the fiber above any point \( y  \) in \( G \cdot x_{0}  \) is just a coset of the stabilizer.
+
+Then the total number of vertices in the Schreir graph, which is \( G \cdot x_{0}  \) is the same as the number of fibers, which is the same as the cosets! \( | G/G_{x_{0}}|  \)
+
+This is what the orbit-stabilizer theorem says!
+
+** Fixed points of \( p  \)-group
+
+Let \( P  \) be a \( p  \)-group acting on a finite set \( X  \). Then
+\( |X| \equiv | X_{P} |  \) mod \( p  \),
+
+where \( X_{P} = \left\{ x \in X \mid px = x, \ \forall p \in  P \right\}  \)
+
+*** Proof
+
+Partition \( X  \) into orbits. By orbit-stabilizer \( |P| / |P_{x}| = |P x|  \). The left hand side is some power of \( p  \), since \( P  \) is a \( p  \)-group. Thus either \( Px = x  \), or \( |Px| = p^{a}  \) for some \( a \geq 1  \). 
+
+Now all of the \( x  \) with \( Px = x  \) together form \( X_{P}  \), and the rest of the orbits have cardinality zero mod \( p  \). Thus the size of \( X  \) reduces to the size of the fixed points, mod \( p.  \)
+
+** Conjugation preserves orders
+
+
+
+** Class equation
+
+Let \( G  \) be a finite group. Then
+ \( |G| =  |Z(G)| + \sum_{j \mid [G : C_{G}(x_{j})] > 1} [G: C_{G}(x_{j})] \)
+
+*** Proof
+
+\( Z(G) = \left\{ g \mid g h = h g,  \forall h \in G \right\} = \left\{ g \mid h^{-1} g h = g, \forall h \right\}  \). 
+So \( g \in Z(G)  \) if and only if \( c_{h}(g) = g  \) for all \( h  \). 
+
+Consider the action of \( G  \) on itself by conjugation. Pick an element in each orbit \( x_{i}  \). Since the orbits partition \( G  \), we can write the size of \( G  \) as the sum of the sizes of the orbits. 
+
+=Trivial orbits:= Since \(  g \in  Z(G) \) if and only if it's preserved by every conjugation, which is if and only if it has an orbit of size one, the center is equal to the sum over all of the orbits of size one.
+
+Now we just account for the rest of the orbits:
+
+=Orbit-stabilizer:= Given an orbit \( G \cdot x_{i}  \), we have by orbit-stabilizer \( [G : C_{G}(x_{i})] = |G \cdot x_{i} | \). 
+
+So the total size of \( G  \) is \( \sum_{i} [G : C_{G}(x_{i})] = |Z(G)| + \sum_{j \mid [G : C_{G}(x_{j})] > 1} [G: C_{G}(x_{j})] \)
+
+
+** Burnside's lemma
+
+Let \( G  \) be a finite group acting on a set \( X  \). Then we have a bijection
+
+\[
+G \times X/G \cong \bigsqcup_{g \in  G} X_{g}
+\]
+
+where \( X/G = \left\{ Gx \mid x \in X \right\} \) denotes the set of orbits of the action.
+
+In particular, for a finite group, we have
+\(|X/G| = \dfrac{1}{|G|} \sum_{g} |X_{g}| \)
+
+
+*** Proof in words
+
+Consider all of the orbits, and pick a single representative for each one. Each orbit has the Cayley graph sitting above it, from our discussion of the proof of the Orbit-Stabilizer theorem in terms of graphs.
+
+So the copies of \( \Gamma (G)  \) sitting above each \( G \cdot x  \) form our set \( G \times X/G  \). But over each orbit, the size of \( G  \) is the same as the total sizes of all of the fibers. 
+
+Now in each one of the orbits (connected components) we have that the elements of \( G  \) are partitioned by the fibers. Each of the fibers is of the form \( \left\{ g \mid g \cdot x_{0} = y \right\}  \) at the point \( y.  \)
+
+Note \( g \cdot x = x  \) if and only if \( h^{-1} (g h) (h^{-1} ) \cdot x = h^{-1} x  \). So if \( y = h^{-1} x  \), then \( g \cdot x = x  \) if and only if \( h^{-1} g h \cdot y = y  \). Because of this, we can transport stabilizing elements around the orbit, so we can just focus on those elements that preserve the basepoint; the rest of the preservations will be achieved  by moving things around
+
+So if \( g \cdot x_{0} = x_{0}  \) , that means that \( g \in G_{x_{0}}  \). The stabilizer at \( y = h_{y}^{-1} x \) is then \( h_{y}^{-1} G_{x_{0}} h_{y}  \), which has the same size, since conjugation is a bijection. Thus the total size of the stabilizers at each point in a connected component is just the stabilizer repeated for each point, which is the same as the cosets of the stabilizer, which is the same as \( |G|  \), by orbit-stabilizer.
+
+*** Proof in math
+
+Pick a representative for each orbit, \( \left\{ b_{\alpha } \right\}  \). Then \( g \cdot (h \cdot b_{\alpha }) = h \cdot b_{\alpha}  \) if and only if \( h^{-1} g h \cdot b_{\alpha } = b_{\alpha }  \). So \( G_{b_{\alpha}} = h^{-1}  G_{h \cdot b_{\alpha}} h \). By definition, in the orbit, every element is of the form \( h \cdot b_{\alpha}  \) for some \( h \in G.  \)
+
+Now let \( (x,g) \in X_{g}  \), meaning \( x \in X  \) and \( g \cdot x = x  \). Then \( x  \) is in a unique orbit \( G \cdot b_{\alpha}  \), and so we can associate \( g  \) with an action in the orbit, on the point \( x = h \cdot b_{\alpha }  \). In other words, \( h^{-1}  g h \cdot (h^{-1} \cdot x) = h^{-1} g h \cdot b_{\alpha} = h^{-1} g \cdot x = b_{\alpha}  \).
+This is how we get our bijection:
+
+Say \( h,k  \) are in the fiber at \( x  \), so \( h \cdot b_{\alpha} = k \cdot b_{\alpha} = x  \). Then \( k h^{-1} \cdot x = x  \). Geometrically, we're saying that to fix \( x  \), you start in \( x  \) (pick something in the fiber), move into \( b_{\alpha}  \), and then move back to \( x  \). All of the stabilizing maps will be precisely this form. So this is how we'll define our bijection
+
+=Note:= This is *very non-canonical*, not only do we pick a basepoint representation  \( \{ b_{\alpha} \}  \), we also fix a representative of each fiber \( h_{x}  \) with \( x = h_{x} b_{\alpha }  \), that we always use to travel back to \( b_{\alpha}  \) before returning with an arbitrary element of the fiber. 
+
+Now we can define our bijection: Let \( x \in X_{g}  \) so \( g \cdot  x = x  \). Then  \( \phi(x,g) = (g h_{x}, G \cdot b_{\alpha}) \), where \( x = h_{x} \cdot b_{\alpha}  \) uses our fixed representatives. Now we just check that it's a bijection
+
+=Injective:= If \( \phi (x,g) = \phi (y,k)  \) then  \( (g h_{x}, G \cdot b_{\alpha_{x}}) = (k h_{y} , G \cdot b_{\alpha_y})  \). So in particular we have \( \alpha_{x} = \alpha_{y}  \), since we started by choosing a set of orbit representatives. We would also have \( gh_{x} = k h_{y}  \), so 
+
+\( x = g \cdot x = g h_{x} \cdot b_{\alpha_{x}} = k h_{y} \cdot b_{\alpha_{y}} = k \cdot y = y \).
+Since these are the same, \( x  \) and \( y  \) must have the same representative at the fiber: \( h_{x} = h_{y}  \). Thus \( gh_{x} = k h_{y} = k h_{x}  \), so \( g = k  \). Thus \( (x,g) = (y,k)  \).
+
+=Surjective:= Let \( (g, G \cdot b) \in  G \times X/G  \). Now we consider \( x = g \cdot b  \). Using our unique representative, we have \( x = g \cdot b = h_{x} \cdot b  \). So \( g h_{x}^{-1} \cdot x = g \cdot b = x  \). Thus \( 
+(x, gh_{x}^{-1} ) \in X_{gh_{x}^{-1} }  \) is a well-defined element, and  \( \phi(x, g h_{x}^{-1} ) = \phi (g \cdot b, g h_{x}^{-1} ) = (g h_{x}^{-1} h_{x}, G \cdot b) = (g, G \cdot b) \) .
+
+
+*** Notes on the proof
+
+=Non-canonical:= We have too different forms of non-canonicality in our proof: we pick the basepoints, and then we also choose an element of each fiber. The second one is very interesting, because this is the same thing, in the bundle framework, as picking a *global section!* 
+
+=Holonomy:= If we have a bundle with connection, and we fix a basepoint, we can parallel transport around a loop at the basepoint to get an element of the holonomy group. This element depends on the curvature determined by the connection. For flat connections, the curvature is zero, so we only depend on the homotopy class of the loop --- this is *monodromy*. But for general connections, the curvature also impacts things, so you get *holonomy* --- the holonomy detects curvature, which the monodromy doesn't notice.
+
+=Riemann-Hilbert:= This is actually nicely related to the [[id:80a34522-8d16-42a4-94bf-b82e4eb63fa3][riemann hilbert correspondence]] --- consider a connected manifold \( M  \) and pick a base point. We look at \( \pi_{1} (M, b) \). If we have a flat bundle over \( M  \), then the curvature is non-existent, so we can look at the monodromy. We have a nice choice of flat bundle: we pick the *universal cover* \( \tilde{M} \rightarrow M  \) and for any representation of the fundamental group, \( \rho: \pi_{1}(M, b) \rightarrow GL(V),  \) we take the pullback \( E_{\rho} = \tilde{M} \times_{\pi_{1}(M, b)} V \). The bundles \( E_{\rho} \rightarrow M  \) give an equivalence between the representations of the fundamental group and the flat holomorphic vector bundles. This is the clasical Riemann-Hilbert correspondence!
+
+=Section:= 
+
+
+** Every subgroup is a stabilizer
+
+Let \( G  \) be a group and \( H \leq G  \) be a subgroup. Then the set of cosets \( G/H = \left\{ g H \mid g \in G \right\}  \) is acted upon by \( G  \), and the stabilizer of \( H  \) is exactly \( H.  \)
+
+*** Proof
+
+If \( g H = H \) then \( gh \in H  \) for all \( h  \), multiplying on the left by \( h^{-1}   \) gives \( g \in  H  \). And if \( g \in H  \) then \( g H \subseteq H  \),  and \( g^{-1} \in H  \),  since \( H  \) is a subgroup, so \( g^{-1} h \in H  \), and thus \( g (g^{-1} h) = h \in H \). So \( gH = H  \).
+
+Thus \( G_{H} = H  \).
+
+*** Discussion
+
+This tells us that we can view any subgroup and its cosets in this bundle framework!
+
+Consider any group homomorphism \( \phi : G \rightarrow H  \). By the first isomorphism theorem, we have that \( \phi (G) \cong G/ \ker \phi   \).
+
+View this as a bundle \( \pi : G \rightarrow G/ \ker \phi   \). Because \( \ker \phi   \) is normal, this projection actually gives us a group homomorphism! (this is just how the quotient group works).
+
+If we take a global section, that's a set map \( s: G / \ker \phi  \rightarrow G  \) picking out something in the fiber at each point. This isn't necessarily a homomorphism though.
+
+The fiber of \( \ker \phi   \) is just \( \ker \phi   \), and the other fibers are the cosets. So this section is the same as *picking a coset representative* for each coset!
+
+To try to write this out cleanly, denote the cosets by  representatives \( [g] = g \ker \phi  \). We have that for each coset, we get a representative \( s[g]  \). But \( s[gh]  \) isn't necessarily \( s[g] s[h]  \), since we just have a set map.
+
+However, we can look at the element \( s[g]s[h]s[gh]^{-1} \in G  \). We view this as living in the bundle and we project down. Since we have a homomorphism for our projection, 
+\( \pi (s[g]s[h]s[gh]^{-1} ) = \pi (s[g]) \pi (s[h]) \pi (s[gh])^{-1}   \)
+And by the defining property of sections, we have \( \pi \circ s = id  \). So this is
+\[
+[g][h] [gh]^{-1} = [e] = \ker \phi 
+\]
+
+This means that the element \( s[g]s[h]s[gh]^{-1}   \) is living in the fiber of the kernel (the identity coset), which is just the kernel itself! 
+\[
+s[g] s[h] s[gh]^{-1} \in \ker \phi 
+\]
+
+It follows that 
+\[
+s[g] s[h] = \alpha_{gh} s[gh]
+\]
+where \( \alpha_{gh} \in  \ker \phi   \)
+
+This actually leads you to *group cohomology*, where we view \( \alpha_{gh}  \) as a 2-cocycle!
+
+
+** Cayley's theorem
+
+* Examples

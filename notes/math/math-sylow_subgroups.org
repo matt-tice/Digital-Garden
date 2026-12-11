@@ -21,124 +21,7 @@ Sylow theorems are what allows us to [[id:8899fb12-71af-4d32-b5ae-8315bbb7a76f][
 
 Let \( G  \) be a finite group of order \( p^{a} m  \) with \( p \nmid m  \) and \( a \geq 1.  \) Then a *Sylow \( p  \)-subgroup* is a subgroup \( P \leq G  \) with \( |P| = p^{a}  \).
 
-** Orbit
-
-Let \( G  \) act on a set \( X  \). The *orbit* of the action on an element \( x \in  X  \) is 
-\[
-G x = \left\{ g \cdot x \mid g \in  G \right\}
-\]
-
-
-*** Notes
-
-
-
-** Stabilizer
-
-Let \( G  \) act on a set \( X  \). The *stabilizer subgroup* with respect to an element \( x \in  X  \) is 
-\[
-G_{x} = \left\{ g \in G \mid g \cdot x = x  \right\}
-\]
-
-
-*** Notes
-
-If \( G_{x} = 1  \) for all \( x  \) then the action of \( G  \) is called *transitive* 
-In other words, if \( gx = hx  \) then \( g^{-1} h = 1  \) so \( g = h  \)
-
-** Normalizer
-
-Let \( H \leq G  \) be a subgroup. The normalizer of \( H  \) is the subgroup
-\[
-N_{G}(H) = \left\{ g \in G \mid g H g^{-1} = H \right\}
-\]
-
-*** Notes
-
-\( N_{G}(H)  \) is the stabilizer under the conjugation action of \( G  \) on its subgroups. The corresponding orbit is \( G \cdot H = \left\{ g h g^{-1} \mid g \in G , h \in  H \right\}  \), the *conjugacy class of subgroups of \( H  \).* 
-
-** Centralizer
-
-\( C_{G}(H) = \left\{ g \in G \mid g h g^{-1} = h, \ \forall h \in  H \right\}  \)
-
-
-*** Notes
-
-\( C_{G}(H)  \) is the stabilizer under the action of \( G  \) on *injections* \( \phi : H \rightarrow G  \) by \( (g \phi )(h) = g \phi (h) g^{-1} .  \)
-
-Since \( \phi   \) is an injection, \( \phi (H)  \) is a copy of \( H  \). Then the stabilizer is those \( g  \) such that \( g \phi = \phi   \). So \( G_{\phi } = \left\{ g \in  G \mid g \phi (h) g^{-1} = \phi (h), \ \forall h \right\}  \)
-
-In particular, if \( in: H \rightarrow G  \) is the inclusion then \( G_{in} = C_{G}(H)  \). 
-
-The corresponding orbit is \( G \cdot in = \left\{ \phi_{g} \mid \phi_{g} (h) = g h g^{-1}   \right\}  \).
-
-Now instead of acting all of \( G  \), just act by the normalizer \( N_{G}(H)  \). We have that this still gives a map on injections \( H \rightarrow G  \). Now take the stabilizer with respect to the inclusion. We get 
-\( \left\{ g \in  N_{G}(H) \mid g h g^{-1} = h, \forall h \right\}  \)
-
-Note that if \( g \in C_{G}(H)  \) then in particular \( g H g^{-1} = H  \), since \( g  \) preserves every element --- so \( C_{G}(H) \subseteq N_{G}(H)  \). Thus our stabilizer is still \( C_{G}(H)  \).
-
-So orbit stabilizer this time gives us
-\( |N_{G}(H)| / |C_{G}(H)| \cong \left\{ \phi_{g} \mid g \in N_{G}(H) \right\}  \)
-
-as sets. But interestingly, we actually get an isomorphism of groups.
-
 * Theorems
-
-** Orbits partition \( X  \)
-
-Let \( G  \) act on a set \( X  \). Then the sets \( Gx  \) for all \( x \in  X  \) form a partition of \( X  \).
-
-In other words, we have an equivalence relation \( x \sim y  \) if and only if \( Gx = Gy  \).
-
-
-*** Proof
-
-The fact that this is an equivalence relation just amounts to the fact that it's defined bijectively in terms of equality, which is an equivalence relation.
-
-=Reflexivity:= \( Gx = Gx  \)
-
-=Symmetry:= \( Gx = Gy  \) implies \( Gy = Gx  \)
-
-=Transitivity:= \( Gx = Gy = Gz  \) implies \( Gx = Gz  \).
-
-** Orbit-stabilizer theorem
-
-Let \( G  \) act on a set \( X  \). Let \( x \in  X  \) and denote by \( G / G_{x}  \) the *set* of cosets of \( G  \) under the stabilizer subgroup with respect to \( x  \). Then
-
-\[
-G/G_{x} \cong G x
-\]
-
-That is, they're the same size.
-
-*** Proof
-
-Let \( \phi : G/G_{x} \rightarrow Gx  \) send \( \phi ([g]) = gx  \). 
-
-Note that \( g x = h x  \) if and only if \( g^{-1} h x = x  \) , if and only if \( g^{-1} h \in  G_{x}  \), if and only if \( [g] = [h]  \) give the same coset.
-
-This shows both that \( \phi   \) doesn't depend on the chosen representive, and that the map \( \phi   \) is injective.
-
-For surjectivity, note that by definition an arbitrary element of \( Gx  \) is of the form \( gx  \), and therefore is hit by \( [g] . \)
-
-
-
-
-** 
-
-Let \( P  \) be a \( p  \)-group acting on a finite set \( X  \). Then
-\( |X| \equiv | \mathrm{Fix}_{P}(X) |  \) mod \( p  \),
-
-where \( \mathrm{Fix}_{P}(X) = \left\{ x \in X \mid px = x, \ \forall p \in  P \right\}  \)
-
-
-*** Proof
-
-Partition \( X  \) into orbits. By orbit-stabilizer \( |P| / |P_{x}| = |P x|  \). The left hand side is some power of \( p  \), since \( P  \) is a \( p  \)-group. Thus either \( Px = x  \), or \( |Px| = p^{a}  \) for some \( a \geq 1  \). 
-
-Now all of the \( x  \) with \( Px = x  \) together form \( \mathrm{Fix}_{P}(X)  \), and the rest of the orbits have cardinality zero mod \( p  \). Thus the size of \( X  \) reduces to the size of the fixed points, mod \( p.  \)
-
-** Conjugation preserves orders
 
 ** Sylow theorem I: Existence
 
@@ -189,6 +72,7 @@ P = g Q g^{-1}
 
 *** Proof
 
+
 ** Sylow theorem III: Counting
 
 Let \( G  \) be a finite group with \( p  \) dividing its order. Let \( n_{p}  \) be the number of Sylow \( p  \)-subgroups. Then
@@ -198,8 +82,6 @@ n_{p} \equiv 1 \text{ mod } p
 
 And if \( |G| = p^{a} m  \) with \( p \nmid m  \) then \( n_{p} \mid m  \).
 
-
-** Orbit-Stabilizer
 
 ** Order of \( G  \)
 
@@ -212,6 +94,7 @@ Let \( G  \) be simple
 Act \( G  \) on itself by conjugation. This preserves the Sylow \( p  \)-subgroups, so we get a map \( G \rightarrow S_{n_{p}}  \). If \( G  \) is simple then this map must be injective. So 
 
 Also check that \( P  \) isn't a normal subgroup
+
 
 ** Frattini argument
 
