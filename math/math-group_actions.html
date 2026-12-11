@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>group actions</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">group actions</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<h1 id="definitions">Definitions</h1>
+<h2 id="group-action">Group action</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group and <span
+class="math inline"><em>X</em></span> be a set. An
+<strong>action</strong> of <span class="math inline"><em>G</em></span>
+on <span class="math inline"><em>X</em></span> is a group homomorphism
+<span
+class="math inline"><em>ϕ</em> : <em>G</em> → Bij(<em>X</em>)</span></p>
+<p><code class="verbatim">Faithful:</code> An action is called
+<strong>faithful</strong> if <span
+class="math inline">ker <em>ϕ</em> ≅ 1</span>.</p>
+<h2 id="fixed-points">Fixed points</h2>
+<p>Let <span class="math inline"><em>G</em></span> act on a set <span
+class="math inline"><em>X</em></span>. The <strong>fixed points</strong>
+of the action are <span
+class="math inline"><em>X</em><sub><em>G</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>g</em><em>x</em> = <em>x</em>, ∀<em>x</em>}</span></p>
+<h2 id="orbit">Orbit</h2>
+<p>Let <span class="math inline"><em>G</em></span> act on a set <span
+class="math inline"><em>X</em></span>. The <strong>orbit</strong> of the
+action on an element <span
+class="math inline"><em>x</em> ∈ <em>X</em></span> is <span
+class="math display"><em>G</em><em>x</em> = {<em>g</em> ⋅ <em>x</em> ∣ <em>g</em> ∈ <em>G</em>}</span></p>
+<h3 id="terminology">Terminology</h3>
+<p><code class="verbatim">Transitive:</code> A group action is called
+<strong>transitive</strong> if there is only one orbit.</p>
+<h2 id="stabilizer">Stabilizer</h2>
+<p>Let <span class="math inline"><em>G</em></span> act on a set <span
+class="math inline"><em>X</em></span>. The <strong>stabilizer
+subgroup</strong> with respect to an element <span
+class="math inline"><em>x</em> ∈ <em>X</em></span> is <span
+class="math display"><em>G</em><sub><em>x</em></sub> = {<em>g</em> ∈ <em>G</em> ∣ <em>g</em> ⋅ <em>x</em> = <em>x</em>}</span></p>
+<p><code class="verbatim">Free:</code> If <span
+class="math inline"><em>G</em><sub><em>x</em></sub> = 1</span> for all
+<span class="math inline"><em>x</em></span> then the action of <span
+class="math inline"><em>G</em></span> is called <strong>free</strong> In
+other words, if <span
+class="math inline"><em>g</em><em>x</em> = <em>h</em><em>x</em></span>
+then <span
+class="math inline"><em>g</em><sup>−1</sup><em>h</em> = 1</span> so
+<span class="math inline"><em>g</em> = <em>h</em></span></p>
+<h2 id="normalizer">Normalizer</h2>
+<p>Let <span class="math inline"><em>H</em> ≤ <em>G</em></span> be a
+subgroup. The normalizer of <span class="math inline"><em>H</em></span>
+is the subgroup <span
+class="math display"><em>N</em><sub><em>G</em></sub>(<em>H</em>) = {<em>g</em> ∈ <em>G</em> ∣ <em>g</em><em>H</em><em>g</em><sup>−1</sup> = <em>H</em>}</span></p>
+<h3 id="notes">Notes</h3>
+<p><span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+is the stabilizer under the conjugation action of <span
+class="math inline"><em>G</em></span> on its subgroups. The
+corresponding orbit is <span
+class="math inline"><em>G</em> ⋅ <em>H</em> = {<em>g</em><em>h</em><em>g</em><sup>−1</sup> ∣ <em>g</em> ∈ <em>G</em>, <em>h</em> ∈ <em>H</em>}</span>,
+the <strong>conjugacy class of subgroups of <span
+class="math inline"><em>H</em></span>.</strong></p>
+<p><code class="verbatim">Graph bundles:</code> We have a base graph
+made up of the subgroups. Each element of <span
+class="math inline"><em>G</em></span> becomes an action: <span
+class="math inline"><em>g</em> → <em>c</em><sub><em>g</em></sub></span>
+with <span
+class="math inline"><em>c</em><sub><em>g</em></sub> ⋅ <em>H</em> = <em>g</em><em>H</em><em>g</em><sup>−1</sup></span>,
+which sends subgroups to subgroups, so <span
+class="math inline"><em>G</em></span> acts on the set of its subgroups.
+If we pick any subgroup as a basepoint, we get living over top of it,
+the normalizer <span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+as its fiber.</p>
+<p>The bundle <span
+class="math inline"><em>π</em> : <em>G</em> → 𝒞(<em>H</em>)</span> ,
+where <span
+class="math inline">𝒞(<em>H</em>) = {<em>g</em><em>H</em><em>g</em><sup>−1</sup> ∣ <em>g</em> ∈ <em>G</em>}</span>
+is a principal <span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+bundle. The fibers over other points in the space are the cosets <span
+class="math inline"><em>g</em><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+and the size of the orbit is <span
+class="math inline">[<em>G</em> : <em>N</em><sub><em>G</em></sub>(<em>H</em>)]</span>
+, the number of cosets (which is equal to the number of fibers, since
+it's a principal bundle).</p>
+<h2 id="centralizer">Centralizer</h2>
+<p><span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>) = {<em>g</em> ∈ <em>G</em> ∣ <em>g</em><em>h</em><em>g</em><sup>−1</sup> = <em>h</em>, ∀<em>h</em> ∈ <em>H</em>}</span></p>
+<h3 id="notes-1">Notes</h3>
+<p><code class="verbatim">Geometry:</code> <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>
+is the stabilizer under the action of <span
+class="math inline"><em>G</em></span> on <strong>injections</strong>
+<span class="math inline"><em>ϕ</em> : <em>H</em> → <em>G</em></span> by
+<span
+class="math inline">(<em>g</em> ⋅ <em>ϕ</em>)(<em>h</em>) = <em>g</em><em>ϕ</em>(<em>h</em>)<em>g</em><sup>−1</sup>.</span>
+We think of these injections geometrically as <strong>framings</strong>
+of the subgroup <span class="math inline"><em>H</em></span>.</p>
+<p>Since <span class="math inline"><em>ϕ</em></span> is an injection,
+<span class="math inline"><em>ϕ</em>(<em>H</em>)</span> is a copy of
+<span class="math inline"><em>H</em></span>. The the stabilizer is those
+<span class="math inline"><em>g</em></span> such that <span
+class="math inline"><em>g</em> ⋅ <em>ϕ</em> = <em>ϕ</em></span>. So
+<span
+class="math inline"><em>G</em><sub><em>ϕ</em></sub> = {<em>g</em> ∈ <em>G</em> ∣ <em>g</em><em>ϕ</em>(<em>h</em>)<em>g</em><sup>−1</sup> = <em>ϕ</em>(<em>h</em>), ∀<em>h</em>}</span></p>
+<p>Consider the inclusion <span
+class="math inline"><em>η</em> : <em>H</em> → <em>G</em></span></p>
+<p><code class="verbatim">Base point:</code> Look at the connected
+component of <span class="math inline"><em>η</em></span>. The action
+sends <span
+class="math inline">(<em>g</em> ⋅ <em>η</em>)(<em>h</em>) = <em>g</em><em>h</em><em>g</em><sup>−1</sup></span>.
+So our space (orbit) is the conjugations acting on <span
+class="math inline"><em>H</em></span>, <span
+class="math inline">ℭ<sub><em>G</em></sub>(<em>H</em>) = {<em>c</em><sub><em>g</em></sub> : <em>H</em> → <em>G</em> ∣ <em>c</em><sub><em>g</em></sub>(<em>h</em>) = <em>g</em><em>h</em><em>g</em><sup>−1</sup>}</span>.</p>
+<p>This isn't just a set, it's actually <strong>a group</strong> in
+itself, since <span
+class="math inline"><em>c</em><sub><em>g</em></sub><em>c</em><sub><em>h</em></sub> = <em>c</em><sub><em>g</em><em>h</em></sub></span>
+(it's not necessarily isomorphic to <span
+class="math inline"><em>G</em></span> though, since we could have <span
+class="math inline"><em>c</em><sub><em>g</em></sub> = <em>c</em><sub><em>h</em></sub></span>
+, for <span class="math inline"><em>g</em> ≠ <em>h</em></span> ; so it's
+really the quotient of <span class="math inline"><em>G</em></span> by
+the kernel of the map <span
+class="math inline"><em>c</em><sub>−</sub> : <em>G</em> → Aut(<em>G</em>)</span>
+).</p>
+<p>The stabilizer <span
+class="math inline"><em>G</em><sub><em>η</em></sub> = <em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>.
+So we get a principal <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>
+bundle on <span
+class="math inline">ℭ<sub><em>G</em></sub>(<em>H</em>)</span>. The fiber
+over the base point is <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>
+and the fibers over the other points are the cosets.</p>
+<p><code class="verbatim">Frame bundle:</code> Now instead of having the
+framing, let's just look at the image of the framing <span
+class="math inline"><em>c</em><sub><em>g</em></sub>(<em>H</em>) = <em>g</em><em>H</em><em>g</em><sup>−1</sup></span>.
+This is in general less info, since we can have two different
+conjugations that give the same image. Now we get an action by the
+conjugations <span
+class="math inline"><em>c</em><sub><em>h</em></sub>(<em>g</em><em>H</em><em>g</em><sup>−1</sup>) = (<em>h</em><em>g</em>)<em>H</em>(<em>h</em><em>g</em>)<sup>−1</sup></span>.
+So If <span class="math inline">𝒞(<em>H</em>)</span> is the set of
+conjugate subgroups of <span class="math inline"><em>H</em></span>, then
+<span class="math inline">ℭ<sub><em>G</em></sub>(<em>H</em>)</span> acts
+on it (recalling that <span
+class="math inline">ℭ<sub><em>G</em></sub>(<em>H</em>)</span> is a
+group). This is basically the <strong>frame bundle</strong></p>
+<p>If we take the basepoint to be <span
+class="math inline"><em>H</em></span>, then the fiber over it is those
+<span class="math inline"><em>c</em><sub><em>g</em></sub></span> with
+<span
+class="math inline"><em>c</em><sub><em>g</em></sub>(<em>H</em>) = <em>g</em><em>H</em><em>g</em><sup>−1</sup> = <em>H</em></span>.
+This isn't quite the <strong>normalizer</strong> <span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>,
+because, again, we can have different <span
+class="math inline"><em>c</em><sub><em>g</em></sub> = <em>c</em><sub><em>h</em></sub></span>.
+But we have that <span
+class="math inline"><em>c</em><sub><em>g</em></sub> = <em>c</em><sub><em>k</em></sub></span>
+if and only if <span
+class="math inline"><em>g</em><em>h</em><em>g</em><sup>−1</sup> = <em>k</em><em>h</em><em>k</em><sup>−1</sup></span>
+for all <span class="math inline"><em>h</em> ∈ <em>H</em></span>, which
+is if and only if <span
+class="math inline">(<em>k</em><sup>−1</sup><em>g</em>)<em>h</em>(<em>k</em><sup>−1</sup><em>g</em>)<sup>−1</sup> = <em>h</em></span>
+, if and only if <span
+class="math inline"><em>k</em><sup>−1</sup><em>g</em> ∈ <em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>.
+So we get that the fiber over <span
+class="math inline"><em>H</em></span> is really</p>
+<p><span
+class="math display"><em>N</em><sub><em>G</em></sub>(<em>H</em>)/<em>C</em><sub><em>G</em></sub>(<em>H</em>)</span></p>
+<p>[you can check that <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>) ⊲ <em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+, so this is the actual quotient group]</p>
+<h2 id="cayley-graph">Cayley Graph</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group and <span
+class="math inline"><em>S</em> ⊆ <em>G</em></span> be a generating set
+of elements. The <strong>Cayley graph</strong> <span
+class="math inline"><em>Γ</em>(<em>G</em>, <em>S</em>)</span> is the
+directed graph whose vertices are the elements of <span
+class="math inline"><em>G</em></span>, and edges are labelled by
+elements of <span class="math inline"><em>S</em></span>, where <span
+class="math inline"><em>x</em>, <em>y</em></span> have edge <span
+class="math inline"><em>g</em></span> if <span
+class="math inline"><em>x</em> = <em>g</em><em>y</em></span>.</p>
+<h2 id="schreier-coset-graph">Schreier coset graph</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group acting on
+a set <span class="math inline"><em>X</em></span> and <span
+class="math inline"><em>S</em> ⊆ <em>G</em></span> be a generating set
+of <span class="math inline"><em>G</em></span>. The <strong>Schreier
+graph</strong> <span
+class="math inline"><em>Γ</em>(<em>G</em>, <em>X</em>, <em>S</em>)</span>
+is the graph whose vertices are the elements of <span
+class="math inline"><em>X</em></span>, and edges are of the form <span
+class="math inline">$ x \xrightarrow{g} g \cdot x  $</span></p>
+<p><code class="verbatim">Notation:</code> When <span
+class="math inline"><em>S</em> = <em>G</em></span>, we drop it from our
+notation</p>
+<h3 id="examples">examples</h3>
+<p>The Cayley graph is <span
+class="math inline"><em>Γ</em>(<em>G</em>, <em>G</em>, <em>S</em>)</span></p>
+<p>cosets <span class="math inline"><em>g</em><em>H</em></span> and
+whose edges are of the form <span class="math inline">$ gH
+\xrightarrow{x} xgH  $</span></p>
+<h1 id="theorems">Theorems</h1>
+<h2 id="orbits-partition-x">Orbits partition <span
+class="math inline"><em>X</em></span></h2>
+<p>Let <span class="math inline"><em>G</em></span> act on a set <span
+class="math inline"><em>X</em></span>. Then the sets <span
+class="math inline"><em>G</em><em>x</em></span> for all <span
+class="math inline"><em>x</em> ∈ <em>X</em></span> form a partition of
+<span class="math inline"><em>X</em></span>.</p>
+<p>In other words, we have an equivalence relation <span
+class="math inline"><em>x</em> ∼ <em>y</em></span> if and only if <span
+class="math inline"><em>G</em><em>x</em> = <em>G</em><em>y</em></span>.</p>
+<h3 id="proof">Proof</h3>
+<p>The fact that this is an equivalence relation just amounts to the
+fact that it's defined bijectively in terms of equality, which is an
+equivalence relation.</p>
+<p><code class="verbatim">Reflexivity:</code> <span
+class="math inline"><em>G</em><em>x</em> = <em>G</em><em>x</em></span></p>
+<p><code class="verbatim">Symmetry:</code> <span
+class="math inline"><em>G</em><em>x</em> = <em>G</em><em>y</em></span>
+implies <span
+class="math inline"><em>G</em><em>y</em> = <em>G</em><em>x</em></span></p>
+<p><code class="verbatim">Transitivity:</code> <span
+class="math inline"><em>G</em><em>x</em> = <em>G</em><em>y</em> = <em>G</em><em>z</em></span>
+implies <span
+class="math inline"><em>G</em><em>x</em> = <em>G</em><em>z</em></span>.</p>
+<h2 id="orbit-stabilizer-theorem">Orbit-stabilizer theorem</h2>
+<p>Let <span class="math inline"><em>G</em></span> act on a set <span
+class="math inline"><em>X</em></span>. Let <span
+class="math inline"><em>x</em> ∈ <em>X</em></span> and denote by <span
+class="math inline"><em>G</em>/<em>G</em><sub><em>x</em></sub></span>
+the <strong>set</strong> of cosets of <span
+class="math inline"><em>G</em></span> under the stabilizer subgroup with
+respect to <span class="math inline"><em>x</em></span>. Then</p>
+<p><span
+class="math display"><em>G</em>/<em>G</em><sub><em>x</em></sub> ≅ <em>G</em><em>x</em></span></p>
+<p>That is, they're the same size.</p>
+<h3 id="proof-1">Proof</h3>
+<p>Let <span
+class="math inline"><em>ϕ</em> : <em>G</em>/<em>G</em><sub><em>x</em></sub> → <em>G</em><em>x</em></span>
+send <span
+class="math inline"><em>ϕ</em>([<em>g</em>]) = <em>g</em><em>x</em></span>.</p>
+<p>Note that <span
+class="math inline"><em>g</em><em>x</em> = <em>h</em><em>x</em></span>
+if and only if <span
+class="math inline"><em>g</em><sup>−1</sup><em>h</em><em>x</em> = <em>x</em></span>
+, if and only if <span
+class="math inline"><em>g</em><sup>−1</sup><em>h</em> ∈ <em>G</em><sub><em>x</em></sub></span>,
+if and only if <span
+class="math inline">[<em>g</em>] = [<em>h</em>]</span> give the same
+coset.</p>
+<p>This shows both that <span class="math inline"><em>ϕ</em></span>
+doesn't depend on the chosen representive, and that the map <span
+class="math inline"><em>ϕ</em></span> is injective.</p>
+<p>For surjectivity, note that by definition an arbitrary element of
+<span class="math inline"><em>G</em><em>x</em></span> is of the form
+<span class="math inline"><em>g</em><em>x</em></span>, and therefore is
+hit by <span class="math inline">[<em>g</em>].</span></p>
+<h3 id="geometry">Geometry</h3>
+<p>We can think of the orbit-stabilizer theorem as something like a
+<strong>fiber bundle</strong> result.</p>
+<p>Fix a basepoint <span
+class="math inline"><em>x</em><sub>0</sub> ∈ <em>G</em></span> .
+Consider a map <span
+class="math inline"><em>ϕ</em><sub><em>x</em><sub>0</sub></sub> : <em>Γ</em>(<em>G</em>) → <em>Γ</em>(<em>G</em>, <em>X</em>)</span>
+from the Cayley graph to the Schreier graph generated by the action,
+where on vertices <span
+class="math inline"><em>ϕ</em><sub><em>x</em><sub>0</sub></sub>(<em>g</em>) = <em>g</em> ⋅ <em>x</em><sub>0</sub></span>,
+and on edges <span
+class="math inline"><em>ϕ</em><sub><em>x</em><sub>0</sub></sub>(<em>g</em> : <em>h</em> → <em>g</em><em>h</em>) = (<em>g</em> : <em>h</em> ⋅ <em>x</em><sub>0</sub> → <em>g</em><em>h</em> ⋅ <em>x</em><sub>0</sub>)</span></p>
+<p>Note that the image of the map will be those vertices <span
+class="math inline"><em>x</em></span> such that <span
+class="math inline"><em>x</em> = <em>g</em> ⋅ <em>x</em><sub>0</sub></span>
+— this is the orbit <span
+class="math inline"><em>G</em> ⋅ <em>x</em><sub>0</sub></span></p>
+<p>Then the fiber <span
+class="math inline"><em>ϕ</em><sub><em>x</em><sub>0</sub></sub><sup>−1</sup>(<em>x</em><sub>0</sub>) = {<em>g</em> ∣ <em>g</em> ⋅ <em>x</em><sub>0</sub> = <em>x</em><sub>0</sub>}</span>
+— this is just the stabilizer! <span
+class="math inline"><em>G</em><sub><em>x</em><sub>0</sub></sub></span>.</p>
+<p>Now let <span
+class="math inline"><em>y</em> ∈ <em>G</em> ⋅ <em>x</em><sub>0</sub></span>
+be any other element that gets hit by the projection, so <span
+class="math inline"><em>y</em> = <em>h</em><sub><em>y</em></sub> ⋅ <em>x</em><sub>0</sub></span>.
+Then <span
+class="math inline"><em>ϕ</em><sub><em>x</em><sub>0</sub></sub><sup>−1</sup>(<em>y</em>) = {<em>g</em> ∣ <em>g</em> ⋅ <em>x</em><sub>0</sub> = <em>y</em> = <em>h</em><sub><em>y</em></sub> ⋅ <em>x</em><sub>0</sub>}</span>.
+This is the same as <span
+class="math inline">{<em>g</em> ∣ <em>h</em><sub><em>y</em></sub><sup>−1</sup><em>g</em> ⋅ <em>x</em><sub>0</sub> = <em>x</em><sub>0</sub>} = {<em>h</em><sub><em>y</em></sub><em>k</em> ∣ <em>k</em> ⋅ <em>x</em><sub>0</sub> = <em>x</em><sub>0</sub>}</span>,
+which is the coset <span
+class="math display"><em>h</em><sub><em>y</em></sub><em>G</em><sub><em>x</em><sub>0</sub></sub></span></p>
+<p>So the fiber above any point <span
+class="math inline"><em>y</em></span> in <span
+class="math inline"><em>G</em> ⋅ <em>x</em><sub>0</sub></span> is just a
+coset of the stabilizer.</p>
+<p>Then the total number of vertices in the Schreir graph, which is
+<span class="math inline"><em>G</em> ⋅ <em>x</em><sub>0</sub></span> is
+the same as the number of fibers, which is the same as the cosets! <span
+class="math inline">|<em>G</em>/<em>G</em><sub><em>x</em><sub>0</sub></sub>|</span></p>
+<p>This is what the orbit-stabilizer theorem says!</p>
+<h2 id="fixed-points-of-p--group">Fixed points of <span
+class="math inline"><em>p</em></span>-group</h2>
+<p>Let <span class="math inline"><em>P</em></span> be a <span
+class="math inline"><em>p</em></span>-group acting on a finite set <span
+class="math inline"><em>X</em></span>. Then <span
+class="math inline">|<em>X</em>| ≡ |<em>X</em><sub><em>P</em></sub>|</span>
+mod <span class="math inline"><em>p</em></span>,</p>
+<p>where <span
+class="math inline"><em>X</em><sub><em>P</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>p</em><em>x</em> = <em>x</em>, ∀<em>p</em> ∈ <em>P</em>}</span></p>
+<h3 id="proof-2">Proof</h3>
+<p>Partition <span class="math inline"><em>X</em></span> into orbits. By
+orbit-stabilizer <span
+class="math inline">|<em>P</em>|/|<em>P</em><sub><em>x</em></sub>| = |<em>P</em><em>x</em>|</span>.
+The left hand side is some power of <span
+class="math inline"><em>p</em></span>, since <span
+class="math inline"><em>P</em></span> is a <span
+class="math inline"><em>p</em></span>-group. Thus either <span
+class="math inline"><em>P</em><em>x</em> = <em>x</em></span>, or <span
+class="math inline">|<em>P</em><em>x</em>| = <em>p</em><sup><em>a</em></sup></span>
+for some <span class="math inline"><em>a</em> ≥ 1</span>.</p>
+<p>Now all of the <span class="math inline"><em>x</em></span> with <span
+class="math inline"><em>P</em><em>x</em> = <em>x</em></span> together
+form <span class="math inline"><em>X</em><sub><em>P</em></sub></span>,
+and the rest of the orbits have cardinality zero mod <span
+class="math inline"><em>p</em></span>. Thus the size of <span
+class="math inline"><em>X</em></span> reduces to the size of the fixed
+points, mod <span class="math inline"><em>p</em>.</span></p>
+<h2 id="conjugation-preserves-orders">Conjugation preserves orders</h2>
+<h2 id="class-equation">Class equation</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a finite group.
+Then <span
+class="math inline">|<em>G</em>| = |<em>Z</em>(<em>G</em>)|+∑<sub><em>j</em> ∣ [<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)] &gt; 1</sub>[<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)]</span></p>
+<h3 id="proof-3">Proof</h3>
+<p><span
+class="math inline"><em>Z</em>(<em>G</em>) = {<em>g</em> ∣ <em>g</em><em>h</em> = <em>h</em><em>g</em>, ∀<em>h</em> ∈ <em>G</em>} = {<em>g</em> ∣ <em>h</em><sup>−1</sup><em>g</em><em>h</em> = <em>g</em>, ∀<em>h</em>}</span>.
+So <span class="math inline"><em>g</em> ∈ <em>Z</em>(<em>G</em>)</span>
+if and only if <span
+class="math inline"><em>c</em><sub><em>h</em></sub>(<em>g</em>) = <em>g</em></span>
+for all <span class="math inline"><em>h</em></span>.</p>
+<p>Consider the action of <span class="math inline"><em>G</em></span> on
+itself by conjugation. Pick an element in each orbit <span
+class="math inline"><em>x</em><sub><em>i</em></sub></span>. Since the
+orbits partition <span class="math inline"><em>G</em></span>, we can
+write the size of <span class="math inline"><em>G</em></span> as the sum
+of the sizes of the orbits.</p>
+<p><code class="verbatim">Trivial orbits:</code> Since <span
+class="math inline"><em>g</em> ∈ <em>Z</em>(<em>G</em>)</span> if and
+only if it's preserved by every conjugation, which is if and only if it
+has an orbit of size one, the center is equal to the sum over all of the
+orbits of size one.</p>
+<p>Now we just account for the rest of the orbits:</p>
+<p><code class="verbatim">Orbit-stabilizer:</code> Given an orbit <span
+class="math inline"><em>G</em> ⋅ <em>x</em><sub><em>i</em></sub></span>,
+we have by orbit-stabilizer <span
+class="math inline">[<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>i</em></sub>)] = |<em>G</em> ⋅ <em>x</em><sub><em>i</em></sub>|</span>.</p>
+<p>So the total size of <span class="math inline"><em>G</em></span> is
+<span
+class="math inline">∑<sub><em>i</em></sub>[<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>i</em></sub>)] = |<em>Z</em>(<em>G</em>)|+∑<sub><em>j</em> ∣ [<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)] &gt; 1</sub>[<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)]</span></p>
+<h2 id="burnsides-lemma">Burnside's lemma</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a finite group
+acting on a set <span class="math inline"><em>X</em></span>. Then we
+have a bijection</p>
+<p><span
+class="math display"><em>G</em> × <em>X</em>/<em>G</em> ≅ ⨆<sub><em>g</em> ∈ <em>G</em></sub><em>X</em><sub><em>g</em></sub></span></p>
+<p>where <span
+class="math inline"><em>X</em>/<em>G</em> = {<em>G</em><em>x</em> ∣ <em>x</em> ∈ <em>X</em>}</span>
+denotes the set of orbits of the action.</p>
+<p>In particular, for a finite group, we have <span
+class="math inline">$|X/G| = \dfrac{1}{|G|} \sum_{g} |X_{g}|
+$</span></p>
+<h3 id="proof-in-words">Proof in words</h3>
+<p>Consider all of the orbits, and pick a single representative for each
+one. Each orbit has the Cayley graph sitting above it, from our
+discussion of the proof of the Orbit-Stabilizer theorem in terms of
+graphs.</p>
+<p>So the copies of <span
+class="math inline"><em>Γ</em>(<em>G</em>)</span> sitting above each
+<span class="math inline"><em>G</em> ⋅ <em>x</em></span> form our set
+<span class="math inline"><em>G</em> × <em>X</em>/<em>G</em></span>. But
+over each orbit, the size of <span class="math inline"><em>G</em></span>
+is the same as the total sizes of all of the fibers.</p>
+<p>Now in each one of the orbits (connected components) we have that the
+elements of <span class="math inline"><em>G</em></span> are partitioned
+by the fibers. Each of the fibers is of the form <span
+class="math inline">{<em>g</em> ∣ <em>g</em> ⋅ <em>x</em><sub>0</sub> = <em>y</em>}</span>
+at the point <span class="math inline"><em>y</em>.</span></p>
+<p>Note <span
+class="math inline"><em>g</em> ⋅ <em>x</em> = <em>x</em></span> if and
+only if <span
+class="math inline"><em>h</em><sup>−1</sup>(<em>g</em><em>h</em>)(<em>h</em><sup>−1</sup>) ⋅ <em>x</em> = <em>h</em><sup>−1</sup><em>x</em></span>.
+So if <span
+class="math inline"><em>y</em> = <em>h</em><sup>−1</sup><em>x</em></span>,
+then <span
+class="math inline"><em>g</em> ⋅ <em>x</em> = <em>x</em></span> if and
+only if <span
+class="math inline"><em>h</em><sup>−1</sup><em>g</em><em>h</em> ⋅ <em>y</em> = <em>y</em></span>.
+Because of this, we can transport stabilizing elements around the orbit,
+so we can just focus on those elements that preserve the basepoint; the
+rest of the preservations will be achieved by moving things around</p>
+<p>So if <span
+class="math inline"><em>g</em> ⋅ <em>x</em><sub>0</sub> = <em>x</em><sub>0</sub></span>
+, that means that <span
+class="math inline"><em>g</em> ∈ <em>G</em><sub><em>x</em><sub>0</sub></sub></span>.
+The stabilizer at <span
+class="math inline"><em>y</em> = <em>h</em><sub><em>y</em></sub><sup>−1</sup><em>x</em></span>
+is then <span
+class="math inline"><em>h</em><sub><em>y</em></sub><sup>−1</sup><em>G</em><sub><em>x</em><sub>0</sub></sub><em>h</em><sub><em>y</em></sub></span>,
+which has the same size, since conjugation is a bijection. Thus the
+total size of the stabilizers at each point in a connected component is
+just the stabilizer repeated for each point, which is the same as the
+cosets of the stabilizer, which is the same as <span
+class="math inline">|<em>G</em>|</span>, by orbit-stabilizer.</p>
+<h3 id="proof-in-math">Proof in math</h3>
+<p>Pick a representative for each orbit, <span
+class="math inline">{<em>b</em><sub><em>α</em></sub>}</span>. Then <span
+class="math inline"><em>g</em> ⋅ (<em>h</em> ⋅ <em>b</em><sub><em>α</em></sub>) = <em>h</em> ⋅ <em>b</em><sub><em>α</em></sub></span>
+if and only if <span
+class="math inline"><em>h</em><sup>−1</sup><em>g</em><em>h</em> ⋅ <em>b</em><sub><em>α</em></sub> = <em>b</em><sub><em>α</em></sub></span>.
+So <span
+class="math inline"><em>G</em><sub><em>b</em><sub><em>α</em></sub></sub> = <em>h</em><sup>−1</sup><em>G</em><sub><em>h</em> ⋅ <em>b</em><sub><em>α</em></sub></sub><em>h</em></span>.
+By definition, in the orbit, every element is of the form <span
+class="math inline"><em>h</em> ⋅ <em>b</em><sub><em>α</em></sub></span>
+for some <span class="math inline"><em>h</em> ∈ <em>G</em>.</span></p>
+<p>Now let <span
+class="math inline">(<em>x</em>, <em>g</em>) ∈ <em>X</em><sub><em>g</em></sub></span>,
+meaning <span class="math inline"><em>x</em> ∈ <em>X</em></span> and
+<span class="math inline"><em>g</em> ⋅ <em>x</em> = <em>x</em></span>.
+Then <span class="math inline"><em>x</em></span> is in a unique orbit
+<span
+class="math inline"><em>G</em> ⋅ <em>b</em><sub><em>α</em></sub></span>,
+and so we can associate <span class="math inline"><em>g</em></span> with
+an action in the orbit, on the point <span
+class="math inline"><em>x</em> = <em>h</em> ⋅ <em>b</em><sub><em>α</em></sub></span>.
+In other words, <span
+class="math inline"><em>h</em><sup>−1</sup><em>g</em><em>h</em> ⋅ (<em>h</em><sup>−1</sup> ⋅ <em>x</em>) = <em>h</em><sup>−1</sup><em>g</em><em>h</em> ⋅ <em>b</em><sub><em>α</em></sub> = <em>h</em><sup>−1</sup><em>g</em> ⋅ <em>x</em> = <em>b</em><sub><em>α</em></sub></span>.
+This is how we get our bijection:</p>
+<p>Say <span class="math inline"><em>h</em>, <em>k</em></span> are in
+the fiber at <span class="math inline"><em>x</em></span>, so <span
+class="math inline"><em>h</em> ⋅ <em>b</em><sub><em>α</em></sub> = <em>k</em> ⋅ <em>b</em><sub><em>α</em></sub> = <em>x</em></span>.
+Then <span
+class="math inline"><em>k</em><em>h</em><sup>−1</sup> ⋅ <em>x</em> = <em>x</em></span>.
+Geometrically, we're saying that to fix <span
+class="math inline"><em>x</em></span>, you start in <span
+class="math inline"><em>x</em></span> (pick something in the fiber),
+move into <span
+class="math inline"><em>b</em><sub><em>α</em></sub></span>, and then
+move back to <span class="math inline"><em>x</em></span>. All of the
+stabilizing maps will be precisely this form. So this is how we'll
+define our bijection</p>
+<p><code class="verbatim">Note:</code> This is <strong>very
+non-canonical</strong>, not only do we pick a basepoint representation
+<span class="math inline">{<em>b</em><sub><em>α</em></sub>}</span>, we
+also fix a representative of each fiber <span
+class="math inline"><em>h</em><sub><em>x</em></sub></span> with <span
+class="math inline"><em>x</em> = <em>h</em><sub><em>x</em></sub><em>b</em><sub><em>α</em></sub></span>,
+that we always use to travel back to <span
+class="math inline"><em>b</em><sub><em>α</em></sub></span> before
+returning with an arbitrary element of the fiber.</p>
+<p>Now we can define our bijection: Let <span
+class="math inline"><em>x</em> ∈ <em>X</em><sub><em>g</em></sub></span>
+so <span
+class="math inline"><em>g</em> ⋅ <em>x</em> = <em>x</em></span>. Then
+<span
+class="math inline"><em>ϕ</em>(<em>x</em>, <em>g</em>) = (<em>g</em><em>h</em><sub><em>x</em></sub>, <em>G</em> ⋅ <em>b</em><sub><em>α</em></sub>)</span>,
+where <span
+class="math inline"><em>x</em> = <em>h</em><sub><em>x</em></sub> ⋅ <em>b</em><sub><em>α</em></sub></span>
+uses our fixed representatives. Now we just check that it's a
+bijection</p>
+<p><code class="verbatim">Injective:</code> If <span
+class="math inline"><em>ϕ</em>(<em>x</em>, <em>g</em>) = <em>ϕ</em>(<em>y</em>, <em>k</em>)</span>
+then <span
+class="math inline">(<em>g</em><em>h</em><sub><em>x</em></sub>, <em>G</em> ⋅ <em>b</em><sub><em>α</em><sub><em>x</em></sub></sub>) = (<em>k</em><em>h</em><sub><em>y</em></sub>, <em>G</em> ⋅ <em>b</em><sub><em>α</em><sub><em>y</em></sub></sub>)</span>.
+So in particular we have <span
+class="math inline"><em>α</em><sub><em>x</em></sub> = <em>α</em><sub><em>y</em></sub></span>,
+since we started by choosing a set of orbit representatives. We would
+also have <span
+class="math inline"><em>g</em><em>h</em><sub><em>x</em></sub> = <em>k</em><em>h</em><sub><em>y</em></sub></span>,
+so</p>
+<p><span
+class="math inline"><em>x</em> = <em>g</em> ⋅ <em>x</em> = <em>g</em><em>h</em><sub><em>x</em></sub> ⋅ <em>b</em><sub><em>α</em><sub><em>x</em></sub></sub> = <em>k</em><em>h</em><sub><em>y</em></sub> ⋅ <em>b</em><sub><em>α</em><sub><em>y</em></sub></sub> = <em>k</em> ⋅ <em>y</em> = <em>y</em></span>.
+Since these are the same, <span class="math inline"><em>x</em></span>
+and <span class="math inline"><em>y</em></span> must have the same
+representative at the fiber: <span
+class="math inline"><em>h</em><sub><em>x</em></sub> = <em>h</em><sub><em>y</em></sub></span>.
+Thus <span
+class="math inline"><em>g</em><em>h</em><sub><em>x</em></sub> = <em>k</em><em>h</em><sub><em>y</em></sub> = <em>k</em><em>h</em><sub><em>x</em></sub></span>,
+so <span class="math inline"><em>g</em> = <em>k</em></span>. Thus <span
+class="math inline">(<em>x</em>, <em>g</em>) = (<em>y</em>, <em>k</em>)</span>.</p>
+<p><code class="verbatim">Surjective:</code> Let <span
+class="math inline">(<em>g</em>, <em>G</em> ⋅ <em>b</em>) ∈ <em>G</em> × <em>X</em>/<em>G</em></span>.
+Now we consider <span
+class="math inline"><em>x</em> = <em>g</em> ⋅ <em>b</em></span>. Using
+our unique representative, we have <span
+class="math inline"><em>x</em> = <em>g</em> ⋅ <em>b</em> = <em>h</em><sub><em>x</em></sub> ⋅ <em>b</em></span>.
+So <span
+class="math inline"><em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup> ⋅ <em>x</em> = <em>g</em> ⋅ <em>b</em> = <em>x</em></span>.
+Thus <span
+class="math inline">(<em>x</em>, <em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup>) ∈ <em>X</em><sub><em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup></sub></span>
+is a well-defined element, and <span
+class="math inline"><em>ϕ</em>(<em>x</em>, <em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup>) = <em>ϕ</em>(<em>g</em> ⋅ <em>b</em>, <em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup>) = (<em>g</em><em>h</em><sub><em>x</em></sub><sup>−1</sup><em>h</em><sub><em>x</em></sub>, <em>G</em> ⋅ <em>b</em>) = (<em>g</em>, <em>G</em> ⋅ <em>b</em>)</span>
+.</p>
+<h3 id="notes-on-the-proof">Notes on the proof</h3>
+<p><code class="verbatim">Non-canonical:</code> We have too different
+forms of non-canonicality in our proof: we pick the basepoints, and then
+we also choose an element of each fiber. The second one is very
+interesting, because this is the same thing, in the bundle framework, as
+picking a <strong>global section!</strong></p>
+<p><code class="verbatim">Holonomy:</code> If we have a bundle with
+connection, and we fix a basepoint, we can parallel transport around a
+loop at the basepoint to get an element of the holonomy group. This
+element depends on the curvature determined by the connection. For flat
+connections, the curvature is zero, so we only depend on the homotopy
+class of the loop — this is <strong>monodromy</strong>. But for general
+connections, the curvature also impacts things, so you get
+<strong>holonomy</strong> — the holonomy detects curvature, which the
+monodromy doesn't notice.</p>
+<p><code class="verbatim">Riemann-Hilbert:</code> This is actually
+nicely related to the <a
+href="https:/Digital-Garden/math/math-riemann_hilbert_correspondence.html">riemann
+hilbert correspondence</a> — consider a connected manifold <span
+class="math inline"><em>M</em></span> and pick a base point. We look at
+<span
+class="math inline"><em>π</em><sub>1</sub>(<em>M</em>, <em>b</em>)</span>.
+If we have a flat bundle over <span
+class="math inline"><em>M</em></span>, then the curvature is
+non-existent, so we can look at the monodromy. We have a nice choice of
+flat bundle: we pick the <strong>universal cover</strong> <span
+class="math inline"><em>M̃</em> → <em>M</em></span> and for any
+representation of the fundamental group, <span
+class="math inline"><em>ρ</em> : <em>π</em><sub>1</sub>(<em>M</em>, <em>b</em>) → <em>G</em><em>L</em>(<em>V</em>),</span>
+we take the pullback <span
+class="math inline"><em>E</em><sub><em>ρ</em></sub> = <em>M̃</em>×<sub><em>π</em><sub>1</sub>(<em>M</em>, <em>b</em>)</sub><em>V</em></span>.
+The bundles <span
+class="math inline"><em>E</em><sub><em>ρ</em></sub> → <em>M</em></span>
+give an equivalence between the representations of the fundamental group
+and the flat holomorphic vector bundles. This is the clasical
+Riemann-Hilbert correspondence!</p>
+<p><code class="verbatim">Section:</code></p>
+<h2 id="every-subgroup-is-a-stabilizer">Every subgroup is a
+stabilizer</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group and <span
+class="math inline"><em>H</em> ≤ <em>G</em></span> be a subgroup. Then
+the set of cosets <span
+class="math inline"><em>G</em>/<em>H</em> = {<em>g</em><em>H</em> ∣ <em>g</em> ∈ <em>G</em>}</span>
+is acted upon by <span class="math inline"><em>G</em></span>, and the
+stabilizer of <span class="math inline"><em>H</em></span> is exactly
+<span class="math inline"><em>H</em>.</span></p>
+<h3 id="proof-4">Proof</h3>
+<p>If <span class="math inline"><em>g</em><em>H</em> = <em>H</em></span>
+then <span class="math inline"><em>g</em><em>h</em> ∈ <em>H</em></span>
+for all <span class="math inline"><em>h</em></span>, multiplying on the
+left by <span class="math inline"><em>h</em><sup>−1</sup></span> gives
+<span class="math inline"><em>g</em> ∈ <em>H</em></span>. And if <span
+class="math inline"><em>g</em> ∈ <em>H</em></span> then <span
+class="math inline"><em>g</em><em>H</em> ⊆ <em>H</em></span>, and <span
+class="math inline"><em>g</em><sup>−1</sup> ∈ <em>H</em></span>, since
+<span class="math inline"><em>H</em></span> is a subgroup, so <span
+class="math inline"><em>g</em><sup>−1</sup><em>h</em> ∈ <em>H</em></span>,
+and thus <span
+class="math inline"><em>g</em>(<em>g</em><sup>−1</sup><em>h</em>) = <em>h</em> ∈ <em>H</em></span>.
+So <span
+class="math inline"><em>g</em><em>H</em> = <em>H</em></span>.</p>
+<p>Thus <span
+class="math inline"><em>G</em><sub><em>H</em></sub> = <em>H</em></span>.</p>
+<h3 id="discussion">Discussion</h3>
+<p>This tells us that we can view any subgroup and its cosets in this
+bundle framework!</p>
+<p>Consider any group homomorphism <span
+class="math inline"><em>ϕ</em> : <em>G</em> → <em>H</em></span>. By the
+first isomorphism theorem, we have that <span
+class="math inline"><em>ϕ</em>(<em>G</em>) ≅ <em>G</em>/ker <em>ϕ</em></span>.</p>
+<p>View this as a bundle <span
+class="math inline"><em>π</em> : <em>G</em> → <em>G</em>/ker <em>ϕ</em></span>.
+Because <span class="math inline">ker <em>ϕ</em></span> is normal, this
+projection actually gives us a group homomorphism! (this is just how the
+quotient group works).</p>
+<p>If we take a global section, that's a set map <span
+class="math inline"><em>s</em> : <em>G</em>/ker <em>ϕ</em> → <em>G</em></span>
+picking out something in the fiber at each point. This isn't necessarily
+a homomorphism though.</p>
+<p>The fiber of <span class="math inline">ker <em>ϕ</em></span> is just
+<span class="math inline">ker <em>ϕ</em></span>, and the other fibers
+are the cosets. So this section is the same as <strong>picking a coset
+representative</strong> for each coset!</p>
+<p>To try to write this out cleanly, denote the cosets by
+representatives <span
+class="math inline">[<em>g</em>] = <em>g</em>ker <em>ϕ</em></span>. We
+have that for each coset, we get a representative <span
+class="math inline"><em>s</em>[<em>g</em>]</span>. But <span
+class="math inline"><em>s</em>[<em>g</em><em>h</em>]</span> isn't
+necessarily <span
+class="math inline"><em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>]</span>,
+since we just have a set map.</p>
+<p>However, we can look at the element <span
+class="math inline"><em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>]<em>s</em>[<em>g</em><em>h</em>]<sup>−1</sup> ∈ <em>G</em></span>.
+We view this as living in the bundle and we project down. Since we have
+a homomorphism for our projection, <span
+class="math inline"><em>π</em>(<em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>]<em>s</em>[<em>g</em><em>h</em>]<sup>−1</sup>) = <em>π</em>(<em>s</em>[<em>g</em>])<em>π</em>(<em>s</em>[<em>h</em>])<em>π</em>(<em>s</em>[<em>g</em><em>h</em>])<sup>−1</sup></span>
+And by the defining property of sections, we have <span
+class="math inline"><em>π</em> ∘ <em>s</em> = <em>i</em><em>d</em></span>.
+So this is <span
+class="math display">[<em>g</em>][<em>h</em>][<em>g</em><em>h</em>]<sup>−1</sup> = [<em>e</em>] = ker <em>ϕ</em></span></p>
+<p>This means that the element <span
+class="math inline"><em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>]<em>s</em>[<em>g</em><em>h</em>]<sup>−1</sup></span>
+is living in the fiber of the kernel (the identity coset), which is just
+the kernel itself! <span
+class="math display"><em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>]<em>s</em>[<em>g</em><em>h</em>]<sup>−1</sup> ∈ ker <em>ϕ</em></span></p>
+<p>It follows that <span
+class="math display"><em>s</em>[<em>g</em>]<em>s</em>[<em>h</em>] = <em>α</em><sub><em>g</em><em>h</em></sub><em>s</em>[<em>g</em><em>h</em>]</span>
+where <span
+class="math inline"><em>α</em><sub><em>g</em><em>h</em></sub> ∈ ker <em>ϕ</em></span></p>
+<p>This actually leads you to <strong>group cohomology</strong>, where
+we view <span
+class="math inline"><em>α</em><sub><em>g</em><em>h</em></sub></span> as
+a 2-cocycle!</p>
+<h2 id="cayleys-theorem">Cayley's theorem</h2>
+<h1 id="examples-1">Examples</h1>
+</body>
+</html>
