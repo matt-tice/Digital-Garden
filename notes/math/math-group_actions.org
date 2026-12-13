@@ -11,6 +11,31 @@
 * Summary
 
 
+[2026-12-12 Sat 17:23] 
+I've become completely convinced that the orbit-stabilizer theorem (and correspondingly, group actions) are basically the heart of group theory. It's really astonishing how much mileage you can get out of orbit-stabilizer by just changing the actions. At some point I think it would be worth creating an entire intro to group theory course entirely around orbit-stabilizer. You can prove
+        1. Lagrange's theorem
+                - Fermat's little theorem
+                - Euler's theorem 
+        2. Cayley's theorem
+        3. First isomorphism theorem
+        4. Smallest prime index is normal
+        5. \( p  \)-subgroups have larger normalizers
+        6. Second isomorphism theorem (products)
+        7. Double coset decomposition
+        8. \( p  \)-Groups have non-trivial center
+        9. Groups of order \( p^{2}  \) are abelian
+        10. \( A_{5}  \) is simple
+        11. N/C theorem
+        12. Poincare's theorem
+        13. The class equation
+        14. Burnside's lemma
+        15. All the Sylow theorems
+                 - Classification of groups of order \( pq  \)
+        16. Frattini argument
+        17. Cauchy's theorem
+        18. Centralizers and normalizers
+
+That's basically every single thing that you'd do in an intro group theory class (probably more, depending on how much time you have)
 
 
 * Definitions
@@ -21,10 +46,61 @@ Let \( G  \) be a group and \( X  \) be a set. An *action* of \( G  \) on \( X  
 
 =Faithful:= An action is called *faithful* if \( \ker \phi \cong 1  \).
 
+** Subsets of size \( k  \)
+
+Let \( G  \) be a group and denote the subsets of size \( k  \) by
+\[
+\Omega_{k} = \left\{ X \subseteq G \mid |X| = k \right\}
+\]
+
+*** Notation
+
+=All subsets:= Denote this by \( \Omega  \)
+
+=All subgroups:= \( \Omega^{G}  \) . Similarly, if \( X \subseteq G  \), let \( \Omega^{X} = \left\{ H \leq G \mid H \subseteq X \right\}  \)
+
+=All subgroups of order:= \( \Omega_{k}^{X} \left\{ H \leq G \mid H \subseteq X, |H| = k \right\}  \)
+
 ** Fixed points
 
 Let \( G  \) act on a set \( X  \). The *fixed points* of the action are 
-\( X_{G} = \left\{ x \in X \mid g x = x, \forall x \right\}  \)
+\( \mathcal{F}_{G}(X) = \left\{ x \in X \mid g x = x, \forall g \right\}  \)
+
+When the action is clear we might write \( \mathcal{F}_{G}  \) or even \( \mathcal{F}  \) for the fixed points.
+
+*** Examples
+
+The fixed points are all of the points \( x \in X  \) with trivial orbit. So using the fact that the orbits partition \( X  \), we get
+\[
+X \cong \mathcal{F}_{G} \sqcup \mathcal{F}^{c}_{G}
+\]
+where the non-trivial piece \( \mathcal{F}^{c}_{G} = \left\{ x \in X \mid \exists g \in G , g x \ne x \right\}  \). This is an obvious formula, but it's very useful.
+
+=Conjugation:= Let \( X \subseteq G  \) and let \( X  \) act on \( G  \) by conjugation. Then
+ \( \mathcal{F}_{X}(G) = \left\{ g \in G \mid x g x^{-1} = g, \forall x \in X \right\} = C_{G}(X)  \)
+In particular 
+\[
+\mathcal{F}_{G}(G) = Z(G).
+\]
+In this latter case, the above formula then yields the so-called *Class Equation* 
+
+
+Let \( H  \) act on the subgroups or order \( k  \),  \( \Omega^{G}_{k}  \), by conjugation. Then a fixed point is a subgroup \( K  \) with \( h K h^{-1} = K  \)  for all \( h \in  H  \). These are precisely the subgroups normal with respect to \( H  \)
+\[
+\mathcal{F}_{H}(\Omega^{G}_{k}) = \left\{ K \leq G \mid h K h^{-1} , \forall h \in H, |K| = k  \right\}
+\]
+ 
+In particular, If we act \( G  \) on its subgroups by conjugation, we get the set of *all normal subgroups*. 
+
+Let \( H  \) act on all subsets of \( G  \) by left multiplication. Then \( h X = X  \) for all \( h \in H  \) if and only if \( HX = X  \). In particular this implies \( Hx \subseteq X  \) for all \( x  \). And since \( 1 \in H  \), this implies \( X = \bigcup_{x \in  X} Hx  \)
+
+On the other hand, if \( X = \bigcup_{x} Hx  \), then \( h Hx = Hx  \), so \( hX = X  \) for all \( h \in H  \). 
+
+Thus the fixed points here are precisely the *unions of right cosets of \( H  \)*:
+\[
+\mathcal{F}_{H}(\Omega_{k}) = \left\{   \bigcup_{g \in S} H g \mid S \subseteq G, \left| \bigcup_{g \in S} H g \right| = k \right\}
+\]
+
 
 ** Orbit
 
@@ -112,6 +188,15 @@ The Cayley graph is \( \Gamma (G, G, S)  \)
 
 cosets \( g H  \) and whose edges are of the form \( gH \xrightarrow{x} xgH  \)
 
+
+** Product groups
+
+Let \( H, K  \) be groups. The *direct product* \( H \times K  \) is a group whose elements are of the form 
+\( \left\{ (h,k) \mid h \in H, k \in K \right\}  \) 
+with product
+\( (h_{1}, k_{1})(h_{2}, k}_{2}) = (h_{1} h_{2}, k_{1} k_{2})  \)
+
+
 * Theorems
 
 
@@ -175,19 +260,6 @@ So the fiber above any point \( y  \) in \( G \cdot x_{0}  \) is just a coset of
 Then the total number of vertices in the Schreir graph, which is \( G \cdot x_{0}  \) is the same as the number of fibers, which is the same as the cosets! \( | G/G_{x_{0}}|  \)
 
 This is what the orbit-stabilizer theorem says!
-
-** Fixed points of \( p  \)-group
-
-Let \( P  \) be a \( p  \)-group acting on a finite set \( X  \). Then
-\( |X| \equiv | X_{P} |  \) mod \( p  \),
-
-where \( X_{P} = \left\{ x \in X \mid px = x, \ \forall p \in  P \right\}  \)
-
-*** Proof
-
-Partition \( X  \) into orbits. By orbit-stabilizer \( |P| / |P_{x}| = |P x|  \). The left hand side is some power of \( p  \), since \( P  \) is a \( p  \)-group. Thus either \( Px = x  \), or \( |Px| = p^{a}  \) for some \( a \geq 1  \). 
-
-Now all of the \( x  \) with \( Px = x  \) together form \( X_{P}  \), and the rest of the orbits have cardinality zero mod \( p  \). Thus the size of \( X  \) reduces to the size of the fixed points, mod \( p.  \)
 
 ** Conjugation preserves orders
 
@@ -319,5 +391,124 @@ This actually leads you to *group cohomology*, where we view \( \alpha_{gh}  \) 
 
 
 ** Cayley's theorem
+
+Every group \( G  \) is isomorphic to a subgroup of a symmetric group \( S_{n}  \). 
+
+*** TODO Proof
+
+Let \( G  \) act on itself by left multiplication. Then consider the orbits of individual elements. There is a single orbit which contains everything, since if we take the basepoint to be \( 1  \), then \( g \cdot 1 = g  \) for all \( g \in  G  \). 
+
+The stabilizer is then trivial, so we have 
+
+** Lagrange's theorem
+
+Let \( G  \) be a group and \( H \leq G  \) a subgroup. Then we have a bijection
+\( G \cong G/H \times H  \)
+where \( G/H  \) is the set of cosets
+
+*** Proof
+
+This is just an easy application of orbit-stabilizer: 
+
+Let \( G  \) act on its set of subgroups by left-multiplication and pick the basepoint \( H  \). The orbit is the left cosets, and the stabilizer is \( H  \). Thus
+\[
+G \cong G/H \times H
+\]
+as sets.
+
+
+** Cauchy's theorem
+
+Let \( p \mid |G|  \) be prime. Then \( G  \) has an element of order \( p  \).
+
+
+*** TODO Proof
+
+=Idea:= We want to find a single element of order \( p  \). But this is the same as finding a copy of \( \mathbb{Z}_{p}  \). So let \( \Omega  \) be the set of all subsets of size \( p  \), and act on it by left multiplication of elements of \( G  \). 
+
+\( |\Omega| = \binom{|G|}{p}  \). Since \( p \mid |G|  \), write \( |G| = p^{k} m  \). Then \( \binom{p^{k} m}{p} = \dfrac{(p^{k}m)!}{p! (p^{k}m - p)!}  \)
+
+
+
+*show \( p^{k} \nmid |\Omega|  \)* 
+
+=Orbit-stabilizer:= By orbit-stabilizer, we have \( |\Omega| = (G \cdot  X) \times |G_{X}|  \). Partitioning \( \Omega  \) into orbits, since \( p^{k} \nmid |\Omega|  \), there is some subset \( X  \) of size \( p  \) such that \( p^{k} \nmid |G \cdot X|  \). So \( p \mid |G_{X}|  \)
+
+=Action two:= Now let \( X  \) act on the stabilizer \( G_{X}  \) by multiplication. \( X  \) isn't an actual group, so we can't do too much, but we can say that for any fixed \( x \in X  \), the map \( - \cdot x : g \rightarrow 
+
+Now we take \( x \in X  \). Since \( g \cdot X = X  \), we get \( g \cdot x \in X  \) for all  \( g \in  G_{X}  \). So there's a map \( - \cdot x: G_{X} \rightarrow G_{X}  \)
+
+=Injective:= Since \( x \in X \subseteq G  \), we haveg \cdot x = gx \) is injective, since  \( g x = h x  \) implies \( gxx^{-1} = g  = h  \). Thus we have an injection \( G_{X} \rightarrow X  \). Thus \( |G_{X}| \leq |X| = p  \). But \( p \mid |G_{X}|  \), so \( |G_{X}| = p  \)
+
+
+
+
+** Product formula
+
+Let \( H,K \leq G  \). Then if \( HK = \left\{ hk, h \in H, k \in K \right\} \), we have 
+
+\( HK \times H \cap K \cong H \times K  \)
+a bijection
+
+*** Proof
+
+We take the group \( H \times K  \) and act it on \( G  \) by \( (h,k) \cdot g = h g k^{-1}   \). This is well-defined since \( H,K \leq G.  \) 
+
+Then consider the orbit of the identity: it's precisely \( HK  \). The stabilizer is \( (h,k)  \) such that \( hk^{-1} = 1  \), which is \( (h,k)  \) with \( h = k  \). This is precisely the intersection \( H \cap K  \). So orbit-stabilizer gives 
+\( H \times K \cong HK \times H \cap K \)
+
+
+** Frattini's argument
+
+Let \( G  \) be finite,  \( H \trianglelefteq G  \), and \( P  \) be a Sylow subgroup of \( H  \). Then
+\[
+G = N_{G}(P) H
+\]
+
+*** TODO Proof
+
+Let \( G  \) act on \( P  \) by conjugation. Then the stabilizer \( G_{P} = N_{G}(P)  \). The orbit is all of the other Sylow subgroups
+
+\( [G : N_{G}(P)] = n_{p} = [H: N_{H}(P)] \)
+
+=Orbit-stabilizer:= \( |G| = [G: N_{G}(P)] N_{G}(P)  \)
+
+\( [H : N_{H}(P)] N_{H}(P) = |H|  \)
+
+\( |N_{G}(P)| |H| = |N_{G}(P) H| \times |N_{G}(P) \cap H|  \)
+
+** Normalizer-Centralizer theorem 
+
+Let \( H \leq G  \). Then the quotient group \( N_{G}(H) / C_{G}(H)  \) embeds into  \( \mathrm{Aut}(H)  \). 
+
+*** Proof
+
+Let \( N_{G}(H)  \) act on \( H  \) by conjugation. This gives us a map \( \phi : N_{G}(H) \rightarrow \text{Aut}(H)  \). We just need to show that the kernel is \( C_{G}(H)  \). But \( g \in \ker \phi   \) if and only if \( \phi_{g}(h) = g h g^{-1} = h  \) for all \( h \in H  \). This is precisely the centralizer \( C_{G}(H)  \).
+
+
+
+** Fixed points of \( p  \)-group
+
+Let \( P  \) be a \( p  \)-group acting on a finite set \( X  \). Then
+
+\( |X| \equiv | X_{P} |  \) mod \( p  \),
+where \( X_{P} = \left\{ x \in X \mid px = x, \ \forall p \in  P \right\}  \)
+
+*** Proof
+
+Partition \( X  \) into orbits. By orbit-stabilizer \( |P| / |P_{x}| = |P x|  \). The left hand side is some power of \( p  \), since \( P  \) is a \( p  \)-group. Thus either \( Px = x  \), or \( |Px| = p^{a}  \) for some \( a \geq 1  \). 
+
+Now all of the \( x  \) with \( Px = x  \) together form \( X_{P}  \), and the rest of the orbits have cardinality zero mod \( p  \). Thus the size of \( X  \) reduces to the size of the fixed points, mod \( p.  \)
+
+** \( p  \)-groups have non-trivial center
+
+Let \( G  \) be a \( p  \)-group. Then \( |Z(G)| > 1  \)
+
+*** Proof
+
+Let \( G  \) act on itself by conjugation. Then \( g \in Z(G)  \) if and only if it's orbit is trivial. Thus
+\( |G| = p^{k} \equiv |Z(G)| \text{ (mod p)} \)  
+
+So \( p \mid |Z(G)|  \). In particular \( Z(G)  \) is non-trivial.
 
 * Examples

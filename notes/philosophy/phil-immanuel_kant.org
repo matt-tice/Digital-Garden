@@ -1,0 +1,57 @@
+:PROPERTIES:
+:ID:       07fadb55-daf6-4113-8951-7ccb2425cbf2
+:END:
+#+title: Immanuel Kant
+#+filetags: :philosophy:
+
+* References
+
+
+
+* Summary
+
+* Critique of Pure Reason (1781)
+
+Prior to Kant, philosophers viewed our perceptions of external objects as being determined by the objects --- if something is blue, we perceive it that way; if something is sharp we perceive it in a corresponding way.
+
+In Kant's view, it's the opposite: objects conform to our modes of cognition
+
+** Epistemology
+
+=Synthetic:= 
+
+=A priori:= Knowledge that is independent of all experience.
+
+** Cognition
+
+There are two styles of cognition: sensibility and understanding. These two styles allow us to perceive two different worlds.
+
+=Sensibility:= Perception of stimuli. Brings to perception the subjective features of space and time.
+
+=Understanding:= Intellect. The Rationalists viewed understanding as the only type of cognition, with sensibility just being some type of intellect.
+
+=Noumena:= This is what the true nature of an object is. Originally, in the /Inaugural Dissertation/, Kant viewed this as part of the world that we use our understanding to grasp. He changed his mind in the Critique of Pure Reason, though --- he now thinks of understanding as giving us information that structures our sense-information. The *noumenal world* is then completely inaccessible to us
+
+=Morality:= Our moral judgements are based on pure understanding, never using sensibility
+
+** Transcendental idealism
+
+=Things in themselves:= Those things that exist in the universe independently of our perception.
+
+=Transcendental idealism:= The doctrine that all appearances of things are merely representations and not things in themselves, and that space and time are only forms of our intuition, not things in themselves or relationships or properties of things in themselves.
+
+=Appearances:= We we think of objects in terms of space and time, we're not really grasping the things in themselves; they are merely *appearances*. Similarly when we interpret our own mental states, we aren't intuiting ourselves, only *how we appear to ourselves* 
+
+We can't think about things outside of the way that we intuit them --- so we can only think about objects in terms of space and time. And yet, we're able to reason about things in themselves.
+
+*** Appearances
+
+What are these things? 
+
+*** Things in themselves
+
+
+
+*** 
+
+

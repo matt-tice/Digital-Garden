@@ -2,25 +2,151 @@
 :ID:       d51fd201-825e-46ba-9911-188b44c00065
 :END:
 #+title: inflation and deflation
-#+filetags: Economics:
+#+filetags: :Economics:
 
 * References 
 
 * Summary 
 
+* Entrenchment
 
-** High Inflation
+One of the worst things about inflation is that its effects are generally *permanent.* Even when prices stop rising they rarely fall. This means that any lost purchasing power is gone for good. This is the reason that central banks try to avoid high inflation at *all costs*, even if it means triggering a recession
 
-Economy improves
-Prices go up
+** Psychology
+
+This is the main reason that inflation entrenches: because people believe that it will.
+
+=Price hikes:= If a business expects prices to continue rising by 6% next year, they will increase their prices *now* to account for it. When all of the businesses do this, it creates the upward pressure that will create the expected price rise
+
+Similarly, landlords and service contracts build automatic rate increases into their contracts to account for expected inflation, which locks high prices in, even if the actual inflation rate goes down.
+
+If consumers expect prices to continue to rise, they spend cash now instead of saving it. This drives up demand, pushing prices even higher.
+
+=Credibility:= If the central bank ever fails to maintain the inflation rate at its goal (say 2% in Canada), that destroys its credibility, which causes people and businesses to expect even higher inflation going into the future; again driving prices higher.
+
+* Recession
+
+The good news about recessions is that they are *temporary* --- they create the scenario that undoes them.
+
+=Lowering rates:= Because the interest rates are set higher, the bank can lower them as soon as inflation is back on track. This stimulates the economy.
+
+=Excess supply:= During a downturn, unused apartments, inventory, and idle factory capacity force businesses to lower or flatten prices. This *boosts the buying power* of paychecks.
+
+=Pent-up demand:= Because people delay buying things they'll eventually want or need, during a downturn, once conditions start to improve, you get a huge surge in purchases, which pulls employment back up
+
+** Hysteresis
+
+If a recession is too deep or lasts too long, unemployed workers can lose job skills and drop out of the workforce, and businesses can cancel long-term investments
 
 
-** Low Inflation
+* Inflation
 
-Economy worsens
-Prices go down
+
+
+=Purchasing power:= 
+
+=Wage-price spiral:= As prices increase, employees demand higher wages, which causes businesses to raise prices to generate the money to pay the workers, this forces workers to demand even higher wages
+
+=Fixed income:= Retirees and other people on fixed pensions, along with those whose salaries don't adjust every year are impacted the most by inflation, since their money doesn't increase even though prices do
+
+* Causes
+
+** Demand-driven
+
+=Rate hikes:= Can be used to cool demand-driven inflation
+
+** Supply-driven
+
+=Shocks:= Wars, droughts, Strait closures, etc. drive fuel and grocery prices up, regardless of interest rates
+
+=Shortages:= Housing shortages can be caused by high immigration or low construction. This keeps rent rising even with higher interest rates
+
+=Oligopolies:= Sectors like telecom with limited competition can keep raising prices even with higher interest rates
+
+
+* Wages
+
+=Sticky:= Wages are called *sticky:* unlike prices, which change daily, wages *change slowly*. Most workers can only negotiate pay once every one to five years. On the other hand, grocery stores can change prices weekly.
+
+=Taxes:= If you get a 10% raise to match 10% inflation, but the extra gross pushes you into a higher tax bracket, your after-tax raise might be down to \( 7.5\%  \) while prices still rose 10%. This is called *bracket creep* 
+
+* Businesses
+
+
+=Unpredictable:= When inflation continues to increase prices, it becomes difficult for companies to predict what material or labour are going to cost several months down the line. This causes them to *stop investing and hiring* 
+
+=Hiring:= The surging supplier and import costs make it difficult for the businesses to tell what they'll be able to afford the next year, which causes them to ironically freeze hiring, cut bonuses, and hoard cash
+
+=Stability:= When inflation is steady and predictable, employers can plan ahead and feel confident giving steady raises
+
+* Currency
+
+=Devaluation:= As inflation increases, the purchasing power of the local currency decreases. 
+
+=Imports:= Surge in price
+
+
+* Overnight rate
+
+The [[id:f2735156-8b38-43fe-9337-c6f4e07ff448][bank of canada]] sets the overnight rate in order to impact inflation
+
+** Increasing rate
+
+This is used to *curb inflation* and *strengthen domestic currency* 
+
+=Saving:= Increases the saving rates on cash and low-risk assets like GICs,  and money market funds
+
+=Bonds:= Newly issued government bonds offer higher coupon rates, improving *long-term* income potential.
+
+=Debt:= The interest rate on debt increases. Banks and other lenders will increase the rate of borrowing, more than they increase the saving rate, giving them better margins
+
+=Inflation:= By making borrowing more expensive, consumers and businesses are less likely to spend and borrow money. This reduces upward pressure on prices.
+
+Businesses want to pass on the price increases to the customer, but because consumers also have more debt to deal with, they will decrease demand, making businesses compete with each other for fewer consumer dollars.
+
+There's a difference in the impact on essentials and luxuries. Because things like mortgages, car loans, and credit cards increase their costs on consumers, consumers have less disposable income for retail, dining, and travel.
+
+If a company hikes prices anyway, shoppers will switch to cheaper alternatives, which can heavily impact businesses --- far more than absorbing the higher interest costs
+
+So instead of raising prices, non-essentials will lower profit margins, halt expansion, or run discounts to clear unsold inventory
+
+=Essentials:= Discount grocers like Dollarama and No Frills tend to perform better during rate increases, since wallets are tighter. Also, costs of oil, fertilizer, and shipping decrease in order to maintain customers, helping decrease the price of food
+
+=Housing:= Rate hikes make mortgages more expensive. This cools the housing prices as demand decreases.
+
+=Currency:= Higher domestic interest rates attract foreign capital seeking better yields. This strengthens the currency. In turn, this makes imported goods like groceries and electronics more affordable.
+
+=Stabilizing bubbles:= Tighter credit conditions discourage speculative investment, creating more stability.
+
+=Wages:= Increasing the rate slows the rate of raises. It cools the job market. The central bank needs inflation to fall faster than wage growth slows.
+
+
+** Decreasing rate
+
+* Recessions
+
 
 
 * Stagflation
 
-High inflation + unemployment + stagnant growth
+When the rate of inflation stays higher than the rate of wage increases. Prices become sticky.
+
+=Supply/Demand:= Because rate hikes can only impact demand-driven wages, anything on the supply side can't be directly impacted. Because of this, supply-driven inflation can lead to *stagflation* 
+
+** Options
+
+=Volcker:= You keep raising the interest rate. This can create a deep recession; heavy job loss; wage growth stagnates
+
+=Pause:= You stop raising rates and tolerate the higher inflation. You manage to stave off the extra job losses, and wages still have modest increase, but the high inflation becomes *permanent* 
+
+=Cut:= You cut the rates back down. This creates hiring relief in the short-term, but subsequently leads to renewed wage erosion, which then requires raising the rates back up later.
+
+* Examples
+
+** 1970s - 80s
+
+** Paul Volcker (1981-1982)
+
+
+
+** Turkey 2021 - 2024
