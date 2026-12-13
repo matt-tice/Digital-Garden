@@ -174,6 +174,47 @@
 </header>
 <h1 id="references">References</h1>
 <h1 id="summary">Summary</h1>
+<p>[2026-12-12 Sat 17:23] I've become completely convinced that the
+orbit-stabilizer theorem (and correspondingly, group actions) are
+basically the heart of group theory. It's really astonishing how much
+mileage you can get out of orbit-stabilizer by just changing the
+actions. At some point I think it would be worth creating an entire
+intro to group theory course entirely around orbit-stabilizer. You can
+prove</p>
+<ol>
+<li>Lagrange's theorem
+<ul>
+<li>Fermat's little theorem</li>
+<li>Euler's theorem</li>
+</ul></li>
+<li>Cayley's theorem</li>
+<li>First isomorphism theorem</li>
+<li>Smallest prime index is normal</li>
+<li><span class="math inline"><em>p</em></span>-subgroups have larger
+normalizers</li>
+<li>Second isomorphism theorem (products)</li>
+<li>Double coset decomposition</li>
+<li><span class="math inline"><em>p</em></span>-Groups have non-trivial
+center</li>
+<li>Groups of order <span
+class="math inline"><em>p</em><sup>2</sup></span> are abelian</li>
+<li><span class="math inline"><em>A</em><sub>5</sub></span> is
+simple</li>
+<li>N/C theorem</li>
+<li>Poincare's theorem</li>
+<li>The class equation</li>
+<li>Burnside's lemma</li>
+<li>All the Sylow theorems
+<ul>
+<li>Classification of groups of order <span
+class="math inline"><em>p</em><em>q</em></span></li>
+</ul></li>
+<li>Frattini argument</li>
+<li>Cauchy's theorem</li>
+<li>Centralizers and normalizers</li>
+</ol>
+<p>That's basically every single thing that you'd do in an intro group
+theory class (probably more, depending on how much time you have)</p>
 <h1 id="definitions">Definitions</h1>
 <h2 id="group-action">Group action</h2>
 <p>Let <span class="math inline"><em>G</em></span> be a group and <span
@@ -185,11 +226,78 @@ class="math inline"><em>ϕ</em> : <em>G</em> → Bij(<em>X</em>)</span><
 <p><code class="verbatim">Faithful:</code> An action is called
 <strong>faithful</strong> if <span
 class="math inline">ker <em>ϕ</em> ≅ 1</span>.</p>
+<h2 id="subsets-of-size-k">Subsets of size <span
+class="math inline"><em>k</em></span></h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group and denote
+the subsets of size <span class="math inline"><em>k</em></span> by <span
+class="math display"><em>Ω</em><sub><em>k</em></sub> = {<em>X</em> ⊆ <em>G</em> ∣ |<em>X</em>| = <em>k</em>}</span></p>
+<h3 id="notation">Notation</h3>
+<p><code class="verbatim">All subsets:</code> Denote this by <span
+class="math inline"><em>Ω</em></span></p>
+<p><code class="verbatim">All subgroups:</code> <span
+class="math inline"><em>Ω</em><sup><em>G</em></sup></span> . Similarly,
+if <span class="math inline"><em>X</em> ⊆ <em>G</em></span>, let <span
+class="math inline"><em>Ω</em><sup><em>X</em></sup> = {<em>H</em> ≤ <em>G</em> ∣ <em>H</em> ⊆ <em>X</em>}</span></p>
+<p><code class="verbatim">All subgroups of order:</code> <span
+class="math inline"><em>Ω</em><sub><em>k</em></sub><sup><em>X</em></sup>{<em>H</em> ≤ <em>G</em> ∣ <em>H</em> ⊆ <em>X</em>, |<em>H</em>| = <em>k</em>}</span></p>
 <h2 id="fixed-points">Fixed points</h2>
 <p>Let <span class="math inline"><em>G</em></span> act on a set <span
 class="math inline"><em>X</em></span>. The <strong>fixed points</strong>
 of the action are <span
-class="math inline"><em>X</em><sub><em>G</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>g</em><em>x</em> = <em>x</em>, ∀<em>x</em>}</span></p>
+class="math inline">ℱ<sub><em>G</em></sub>(<em>X</em>) = {<em>x</em> ∈ <em>X</em> ∣ <em>g</em><em>x</em> = <em>x</em>, ∀<em>g</em>}</span></p>
+<p>When the action is clear we might write <span
+class="math inline">ℱ<sub><em>G</em></sub></span> or even <span
+class="math inline">ℱ</span> for the fixed points.</p>
+<h3 id="examples">Examples</h3>
+<p>The fixed points are all of the points <span
+class="math inline"><em>x</em> ∈ <em>X</em></span> with trivial orbit.
+So using the fact that the orbits partition <span
+class="math inline"><em>X</em></span>, we get <span
+class="math display"><em>X</em> ≅ ℱ<sub><em>G</em></sub> ⊔ ℱ<sub><em>G</em></sub><sup><em>c</em></sup></span>
+where the non-trivial piece <span
+class="math inline">ℱ<sub><em>G</em></sub><sup><em>c</em></sup> = {<em>x</em> ∈ <em>X</em> ∣ ∃<em>g</em> ∈ <em>G</em>, <em>g</em><em>x</em> ≠ <em>x</em>}</span>.
+This is an obvious formula, but it's very useful.</p>
+<p><code class="verbatim">Conjugation:</code> Let <span
+class="math inline"><em>X</em> ⊆ <em>G</em></span> and let <span
+class="math inline"><em>X</em></span> act on <span
+class="math inline"><em>G</em></span> by conjugation. Then <span
+class="math inline">ℱ<sub><em>X</em></sub>(<em>G</em>) = {<em>g</em> ∈ <em>G</em> ∣ <em>x</em><em>g</em><em>x</em><sup>−1</sup> = <em>g</em>, ∀<em>x</em> ∈ <em>X</em>} = <em>C</em><sub><em>G</em></sub>(<em>X</em>)</span>
+In particular <span
+class="math display">ℱ<sub><em>G</em></sub>(<em>G</em>) = <em>Z</em>(<em>G</em>).</span>
+In this latter case, the above formula then yields the so-called
+<strong>Class Equation</strong></p>
+<p>Let <span class="math inline"><em>H</em></span> act on the subgroups
+or order <span class="math inline"><em>k</em></span>, <span
+class="math inline"><em>Ω</em><sub><em>k</em></sub><sup><em>G</em></sup></span>,
+by conjugation. Then a fixed point is a subgroup <span
+class="math inline"><em>K</em></span> with <span
+class="math inline"><em>h</em><em>K</em><em>h</em><sup>−1</sup> = <em>K</em></span>
+for all <span class="math inline"><em>h</em> ∈ <em>H</em></span>. These
+are precisely the subgroups normal with respect to <span
+class="math inline"><em>H</em></span> <span
+class="math display">ℱ<sub><em>H</em></sub>(<em>Ω</em><sub><em>k</em></sub><sup><em>G</em></sup>) = {<em>K</em> ≤ <em>G</em> ∣ <em>h</em><em>K</em><em>h</em><sup>−1</sup>, ∀<em>h</em> ∈ <em>H</em>, |<em>K</em>| = <em>k</em>}</span></p>
+<p>In particular, If we act <span class="math inline"><em>G</em></span>
+on its subgroups by conjugation, we get the set of <strong>all normal
+subgroups</strong>.</p>
+<p>Let <span class="math inline"><em>H</em></span> act on all subsets of
+<span class="math inline"><em>G</em></span> by left multiplication. Then
+<span class="math inline"><em>h</em><em>X</em> = <em>X</em></span> for
+all <span class="math inline"><em>h</em> ∈ <em>H</em></span> if and only
+if <span class="math inline"><em>H</em><em>X</em> = <em>X</em></span>.
+In particular this implies <span
+class="math inline"><em>H</em><em>x</em> ⊆ <em>X</em></span> for all
+<span class="math inline"><em>x</em></span>. And since <span
+class="math inline">1 ∈ <em>H</em></span>, this implies <span
+class="math inline"><em>X</em> = ⋃<sub><em>x</em> ∈ <em>X</em></sub><em>H</em><em>x</em></span></p>
+<p>On the other hand, if <span
+class="math inline"><em>X</em> = ⋃<sub><em>x</em></sub><em>H</em><em>x</em></span>,
+then <span
+class="math inline"><em>h</em><em>H</em><em>x</em> = <em>H</em><em>x</em></span>,
+so <span class="math inline"><em>h</em><em>X</em> = <em>X</em></span>
+for all <span class="math inline"><em>h</em> ∈ <em>H</em></span>.</p>
+<p>Thus the fixed points here are precisely the <strong>unions of right
+cosets of <span class="math inline"><em>H</em></span></strong>: <span
+class="math display">ℱ<sub><em>H</em></sub>(<em>Ω</em><sub><em>k</em></sub>) = {⋃<sub><em>g</em> ∈ <em>S</em></sub><em>H</em><em>g</em> ∣ <em>S</em> ⊆ <em>G</em>, |⋃<sub><em>g</em> ∈ <em>S</em></sub><em>H</em><em>g</em>| = <em>k</em>}</span></p>
 <h2 id="orbit">Orbit</h2>
 <p>Let <span class="math inline"><em>G</em></span> act on a set <span
 class="math inline"><em>X</em></span>. The <strong>orbit</strong> of the
@@ -363,12 +471,20 @@ class="math inline">$ x \xrightarrow{g} g \cdot x  $</span></p>
 <p><code class="verbatim">Notation:</code> When <span
 class="math inline"><em>S</em> = <em>G</em></span>, we drop it from our
 notation</p>
-<h3 id="examples">examples</h3>
+<h3 id="examples-1">examples</h3>
 <p>The Cayley graph is <span
 class="math inline"><em>Γ</em>(<em>G</em>, <em>G</em>, <em>S</em>)</span></p>
 <p>cosets <span class="math inline"><em>g</em><em>H</em></span> and
 whose edges are of the form <span class="math inline">$ gH
 \xrightarrow{x} xgH  $</span></p>
+<h2 id="product-groups">Product groups</h2>
+<p>Let <span class="math inline"><em>H</em>, <em>K</em></span> be
+groups. The <strong>direct product</strong> <span
+class="math inline"><em>H</em> × <em>K</em></span> is a group whose
+elements are of the form <span
+class="math inline">{(<em>h</em>, <em>k</em>) ∣ <em>h</em> ∈ <em>H</em>, <em>k</em> ∈ <em>K</em>}</span>
+with product <span class="math inline">$ (h_{1}, k_{1})(h_{2}, k}_{2}) =
+(h_{1} h_{2}, k_{1} k_{2})  $</span></p>
 <h1 id="theorems">Theorems</h1>
 <h2 id="orbits-partition-x">Orbits partition <span
 class="math inline"><em>X</em></span></h2>
@@ -466,39 +582,12 @@ coset of the stabilizer.</p>
 the same as the number of fibers, which is the same as the cosets! <span
 class="math inline">|<em>G</em>/<em>G</em><sub><em>x</em><sub>0</sub></sub>|</span></p>
 <p>This is what the orbit-stabilizer theorem says!</p>
-<h2 id="fixed-points-of-p--group">Fixed points of <span
-class="math inline"><em>p</em></span>-group</h2>
-<p>Let <span class="math inline"><em>P</em></span> be a <span
-class="math inline"><em>p</em></span>-group acting on a finite set <span
-class="math inline"><em>X</em></span>. Then <span
-class="math inline">|<em>X</em>| ≡ |<em>X</em><sub><em>P</em></sub>|</span>
-mod <span class="math inline"><em>p</em></span>,</p>
-<p>where <span
-class="math inline"><em>X</em><sub><em>P</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>p</em><em>x</em> = <em>x</em>, ∀<em>p</em> ∈ <em>P</em>}</span></p>
-<h3 id="proof-2">Proof</h3>
-<p>Partition <span class="math inline"><em>X</em></span> into orbits. By
-orbit-stabilizer <span
-class="math inline">|<em>P</em>|/|<em>P</em><sub><em>x</em></sub>| = |<em>P</em><em>x</em>|</span>.
-The left hand side is some power of <span
-class="math inline"><em>p</em></span>, since <span
-class="math inline"><em>P</em></span> is a <span
-class="math inline"><em>p</em></span>-group. Thus either <span
-class="math inline"><em>P</em><em>x</em> = <em>x</em></span>, or <span
-class="math inline">|<em>P</em><em>x</em>| = <em>p</em><sup><em>a</em></sup></span>
-for some <span class="math inline"><em>a</em> ≥ 1</span>.</p>
-<p>Now all of the <span class="math inline"><em>x</em></span> with <span
-class="math inline"><em>P</em><em>x</em> = <em>x</em></span> together
-form <span class="math inline"><em>X</em><sub><em>P</em></sub></span>,
-and the rest of the orbits have cardinality zero mod <span
-class="math inline"><em>p</em></span>. Thus the size of <span
-class="math inline"><em>X</em></span> reduces to the size of the fixed
-points, mod <span class="math inline"><em>p</em>.</span></p>
 <h2 id="conjugation-preserves-orders">Conjugation preserves orders</h2>
 <h2 id="class-equation">Class equation</h2>
 <p>Let <span class="math inline"><em>G</em></span> be a finite group.
 Then <span
 class="math inline">|<em>G</em>| = |<em>Z</em>(<em>G</em>)|+∑<sub><em>j</em> ∣ [<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)] &gt; 1</sub>[<em>G</em> : <em>C</em><sub><em>G</em></sub>(<em>x</em><sub><em>j</em></sub>)]</span></p>
-<h3 id="proof-3">Proof</h3>
+<h3 id="proof-2">Proof</h3>
 <p><span
 class="math inline"><em>Z</em>(<em>G</em>) = {<em>g</em> ∣ <em>g</em><em>h</em> = <em>h</em><em>g</em>, ∀<em>h</em> ∈ <em>G</em>} = {<em>g</em> ∣ <em>h</em><sup>−1</sup><em>g</em><em>h</em> = <em>g</em>, ∀<em>h</em>}</span>.
 So <span class="math inline"><em>g</em> ∈ <em>Z</em>(<em>G</em>)</span>
@@ -713,7 +802,7 @@ class="math inline"><em>G</em>/<em>H</em> = {<em>g</em><em>H</em> ∣ <e
 is acted upon by <span class="math inline"><em>G</em></span>, and the
 stabilizer of <span class="math inline"><em>H</em></span> is exactly
 <span class="math inline"><em>H</em>.</span></p>
-<h3 id="proof-4">Proof</h3>
+<h3 id="proof-3">Proof</h3>
 <p>If <span class="math inline"><em>g</em><em>H</em> = <em>H</em></span>
 then <span class="math inline"><em>g</em><em>h</em> ∈ <em>H</em></span>
 for all <span class="math inline"><em>h</em></span>, multiplying on the
@@ -782,6 +871,204 @@ we view <span
 class="math inline"><em>α</em><sub><em>g</em><em>h</em></sub></span> as
 a 2-cocycle!</p>
 <h2 id="cayleys-theorem">Cayley's theorem</h2>
-<h1 id="examples-1">Examples</h1>
+<p>Every group <span class="math inline"><em>G</em></span> is isomorphic
+to a subgroup of a symmetric group <span
+class="math inline"><em>S</em><sub><em>n</em></sub></span>.</p>
+<h3 id="proof-4"><span class="todo TODO">TODO</span> Proof</h3>
+<p>Let <span class="math inline"><em>G</em></span> act on itself by left
+multiplication. Then consider the orbits of individual elements. There
+is a single orbit which contains everything, since if we take the
+basepoint to be <span class="math inline">1</span>, then <span
+class="math inline"><em>g</em> ⋅ 1 = <em>g</em></span> for all <span
+class="math inline"><em>g</em> ∈ <em>G</em></span>.</p>
+<p>The stabilizer is then trivial, so we have</p>
+<h2 id="lagranges-theorem">Lagrange's theorem</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a group and <span
+class="math inline"><em>H</em> ≤ <em>G</em></span> a subgroup. Then we
+have a bijection <span
+class="math inline"><em>G</em> ≅ <em>G</em>/<em>H</em> × <em>H</em></span>
+where <span class="math inline"><em>G</em>/<em>H</em></span> is the set
+of cosets</p>
+<h3 id="proof-5">Proof</h3>
+<p>This is just an easy application of orbit-stabilizer:</p>
+<p>Let <span class="math inline"><em>G</em></span> act on its set of
+subgroups by left-multiplication and pick the basepoint <span
+class="math inline"><em>H</em></span>. The orbit is the left cosets, and
+the stabilizer is <span class="math inline"><em>H</em></span>. Thus
+<span
+class="math display"><em>G</em> ≅ <em>G</em>/<em>H</em> × <em>H</em></span>
+as sets.</p>
+<h2 id="cauchys-theorem">Cauchy's theorem</h2>
+<p>Let <span class="math inline"><em>p</em> ∣ |<em>G</em>|</span> be
+prime. Then <span class="math inline"><em>G</em></span> has an element
+of order <span class="math inline"><em>p</em></span>.</p>
+<h3 id="proof-6"><span class="todo TODO">TODO</span> Proof</h3>
+<p><code class="verbatim">Idea:</code> We want to find a single element
+of order <span class="math inline"><em>p</em></span>. But this is the
+same as finding a copy of <span
+class="math inline">ℤ<sub><em>p</em></sub></span>. So let <span
+class="math inline"><em>Ω</em></span> be the set of all subsets of size
+<span class="math inline"><em>p</em></span>, and act on it by left
+multiplication of elements of <span
+class="math inline"><em>G</em></span>.</p>
+<p><span class="math inline">$ |\Omega| = \binom{|G|}{p}  $</span>.
+Since <span class="math inline"><em>p</em> ∣ |<em>G</em>|</span>, write
+<span
+class="math inline">|<em>G</em>| = <em>p</em><sup><em>k</em></sup><em>m</em></span>.
+Then <span class="math inline">$ \binom{p^{k} m}{p} =
+\dfrac{(p^{k}m)!}{p! (p^{k}m - p)!}  $</span></p>
+<p><strong>show <span
+class="math inline"><em>p</em><sup><em>k</em></sup> ∤ |<em>Ω</em>|</span></strong></p>
+<p><code class="verbatim">Orbit-stabilizer:</code> By orbit-stabilizer,
+we have <span
+class="math inline">|<em>Ω</em>| = (<em>G</em> ⋅ <em>X</em>) × |<em>G</em><sub><em>X</em></sub>|</span>.
+Partitioning <span class="math inline"><em>Ω</em></span> into orbits,
+since <span
+class="math inline"><em>p</em><sup><em>k</em></sup> ∤ |<em>Ω</em>|</span>,
+there is some subset <span class="math inline"><em>X</em></span> of size
+<span class="math inline"><em>p</em></span> such that <span
+class="math inline"><em>p</em><sup><em>k</em></sup> ∤ |<em>G</em> ⋅ <em>X</em>|</span>.
+So <span
+class="math inline"><em>p</em> ∣ |<em>G</em><sub><em>X</em></sub>|</span></p>
+<p><code class="verbatim">Action two:</code> Now let <span
+class="math inline"><em>X</em></span> act on the stabilizer <span
+class="math inline"><em>G</em><sub><em>X</em></sub></span> by
+multiplication. <span class="math inline"><em>X</em></span> isn't an
+actual group, so we can't do too much, but we can say that for any fixed
+<span class="math inline"><em>x</em> ∈ <em>X</em></span>, the map <span
+class="math inline">$ - \cdot x : g \rightarrow
+
+Now we take \( x \in X  $</span>. Since <span
+class="math inline"><em>g</em> ⋅ <em>X</em> = <em>X</em></span>, we get
+<span class="math inline"><em>g</em> ⋅ <em>x</em> ∈ <em>X</em></span>
+for all <span
+class="math inline"><em>g</em> ∈ <em>G</em><sub><em>X</em></sub></span>.
+So there's a map <span
+class="math inline">− ⋅ <em>x</em> : <em>G</em><sub><em>X</em></sub> → <em>G</em><sub><em>X</em></sub></span></p>
+<p><code class="verbatim">Injective:</code> Since <span
+class="math inline"><em>x</em> ∈ <em>X</em> ⊆ <em>G</em></span>, we
+haveg ċ x = gx \) is injective, since <span
+class="math inline"><em>g</em><em>x</em> = <em>h</em><em>x</em></span>
+implies <span
+class="math inline"><em>g</em><em>x</em><em>x</em><sup>−1</sup> = <em>g</em> = <em>h</em></span>.
+Thus we have an injection <span
+class="math inline"><em>G</em><sub><em>X</em></sub> → <em>X</em></span>.
+Thus <span
+class="math inline">|<em>G</em><sub><em>X</em></sub>| ≤ |<em>X</em>| = <em>p</em></span>.
+But <span
+class="math inline"><em>p</em> ∣ |<em>G</em><sub><em>X</em></sub>|</span>,
+so <span
+class="math inline">|<em>G</em><sub><em>X</em></sub>| = <em>p</em></span></p>
+<h2 id="product-formula">Product formula</h2>
+<p>Let <span
+class="math inline"><em>H</em>, <em>K</em> ≤ <em>G</em></span>. Then if
+<span
+class="math inline"><em>H</em><em>K</em> = {<em>h</em><em>k</em>, <em>h</em> ∈ <em>H</em>, <em>k</em> ∈ <em>K</em>}</span>,
+we have</p>
+<p><span
+class="math inline"><em>H</em><em>K</em> × <em>H</em> ∩ <em>K</em> ≅ <em>H</em> × <em>K</em></span>
+a bijection</p>
+<h3 id="proof-7">Proof</h3>
+<p>We take the group <span
+class="math inline"><em>H</em> × <em>K</em></span> and act it on <span
+class="math inline"><em>G</em></span> by <span
+class="math inline">(<em>h</em>, <em>k</em>) ⋅ <em>g</em> = <em>h</em><em>g</em><em>k</em><sup>−1</sup></span>.
+This is well-defined since <span
+class="math inline"><em>H</em>, <em>K</em> ≤ <em>G</em>.</span></p>
+<p>Then consider the orbit of the identity: it's precisely <span
+class="math inline"><em>H</em><em>K</em></span>. The stabilizer is <span
+class="math inline">(<em>h</em>, <em>k</em>)</span> such that <span
+class="math inline"><em>h</em><em>k</em><sup>−1</sup> = 1</span>, which
+is <span class="math inline">(<em>h</em>, <em>k</em>)</span> with <span
+class="math inline"><em>h</em> = <em>k</em></span>. This is precisely
+the intersection <span
+class="math inline"><em>H</em> ∩ <em>K</em></span>. So orbit-stabilizer
+gives <span
+class="math inline"><em>H</em> × <em>K</em> ≅ <em>H</em><em>K</em> × <em>H</em> ∩ <em>K</em></span></p>
+<h2 id="frattinis-argument">Frattini's argument</h2>
+<p>Let <span class="math inline"><em>G</em></span> be finite, <span
+class="math inline"><em>H</em> ⊴ <em>G</em></span>, and <span
+class="math inline"><em>P</em></span> be a Sylow subgroup of <span
+class="math inline"><em>H</em></span>. Then <span
+class="math display"><em>G</em> = <em>N</em><sub><em>G</em></sub>(<em>P</em>)<em>H</em></span></p>
+<h3 id="proof-8"><span class="todo TODO">TODO</span> Proof</h3>
+<p>Let <span class="math inline"><em>G</em></span> act on <span
+class="math inline"><em>P</em></span> by conjugation. Then the
+stabilizer <span
+class="math inline"><em>G</em><sub><em>P</em></sub> = <em>N</em><sub><em>G</em></sub>(<em>P</em>)</span>.
+The orbit is all of the other Sylow subgroups</p>
+<p><span
+class="math inline">[<em>G</em> : <em>N</em><sub><em>G</em></sub>(<em>P</em>)] = <em>n</em><sub><em>p</em></sub> = [<em>H</em> : <em>N</em><sub><em>H</em></sub>(<em>P</em>)]</span></p>
+<p><code class="verbatim">Orbit-stabilizer:</code> <span
+class="math inline">|<em>G</em>| = [<em>G</em> : <em>N</em><sub><em>G</em></sub>(<em>P</em>)]<em>N</em><sub><em>G</em></sub>(<em>P</em>)</span></p>
+<p><span
+class="math inline">[<em>H</em> : <em>N</em><sub><em>H</em></sub>(<em>P</em>)]<em>N</em><sub><em>H</em></sub>(<em>P</em>) = |<em>H</em>|</span></p>
+<p><span
+class="math inline">|<em>N</em><sub><em>G</em></sub>(<em>P</em>)||<em>H</em>| = |<em>N</em><sub><em>G</em></sub>(<em>P</em>)<em>H</em>|×|<em>N</em><sub><em>G</em></sub>(<em>P</em>) ∩ <em>H</em>|</span></p>
+<h2 id="normalizer-centralizer-theorem">Normalizer-Centralizer
+theorem</h2>
+<p>Let <span class="math inline"><em>H</em> ≤ <em>G</em></span>. Then
+the quotient group <span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)/<em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>
+embeds into <span class="math inline">Aut(<em>H</em>)</span>.</p>
+<h3 id="proof-9">Proof</h3>
+<p>Let <span
+class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
+act on <span class="math inline"><em>H</em></span> by conjugation. This
+gives us a map <span
+class="math inline"><em>ϕ</em> : <em>N</em><sub><em>G</em></sub>(<em>H</em>) → Aut(<em>H</em>)</span>.
+We just need to show that the kernel is <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>.
+But <span class="math inline"><em>g</em> ∈ ker <em>ϕ</em></span> if and
+only if <span
+class="math inline"><em>ϕ</em><sub><em>g</em></sub>(<em>h</em>) = <em>g</em><em>h</em><em>g</em><sup>−1</sup> = <em>h</em></span>
+for all <span class="math inline"><em>h</em> ∈ <em>H</em></span>. This
+is precisely the centralizer <span
+class="math inline"><em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>.</p>
+<h2 id="fixed-points-of-p--group">Fixed points of <span
+class="math inline"><em>p</em></span>-group</h2>
+<p>Let <span class="math inline"><em>P</em></span> be a <span
+class="math inline"><em>p</em></span>-group acting on a finite set <span
+class="math inline"><em>X</em></span>. Then</p>
+<p><span
+class="math inline">|<em>X</em>| ≡ |<em>X</em><sub><em>P</em></sub>|</span>
+mod <span class="math inline"><em>p</em></span>, where <span
+class="math inline"><em>X</em><sub><em>P</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>p</em><em>x</em> = <em>x</em>, ∀<em>p</em> ∈ <em>P</em>}</span></p>
+<h3 id="proof-10">Proof</h3>
+<p>Partition <span class="math inline"><em>X</em></span> into orbits. By
+orbit-stabilizer <span
+class="math inline">|<em>P</em>|/|<em>P</em><sub><em>x</em></sub>| = |<em>P</em><em>x</em>|</span>.
+The left hand side is some power of <span
+class="math inline"><em>p</em></span>, since <span
+class="math inline"><em>P</em></span> is a <span
+class="math inline"><em>p</em></span>-group. Thus either <span
+class="math inline"><em>P</em><em>x</em> = <em>x</em></span>, or <span
+class="math inline">|<em>P</em><em>x</em>| = <em>p</em><sup><em>a</em></sup></span>
+for some <span class="math inline"><em>a</em> ≥ 1</span>.</p>
+<p>Now all of the <span class="math inline"><em>x</em></span> with <span
+class="math inline"><em>P</em><em>x</em> = <em>x</em></span> together
+form <span class="math inline"><em>X</em><sub><em>P</em></sub></span>,
+and the rest of the orbits have cardinality zero mod <span
+class="math inline"><em>p</em></span>. Thus the size of <span
+class="math inline"><em>X</em></span> reduces to the size of the fixed
+points, mod <span class="math inline"><em>p</em>.</span></p>
+<h2 id="p--groups-have-non-trivial-center"><span
+class="math inline"><em>p</em></span>-groups have non-trivial
+center</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a <span
+class="math inline"><em>p</em></span>-group. Then <span
+class="math inline">|<em>Z</em>(<em>G</em>)| &gt; 1</span></p>
+<h3 id="proof-11">Proof</h3>
+<p>Let <span class="math inline"><em>G</em></span> act on itself by
+conjugation. Then <span
+class="math inline"><em>g</em> ∈ <em>Z</em>(<em>G</em>)</span> if and
+only if it's orbit is trivial. Thus <span
+class="math inline">|<em>G</em>| = <em>p</em><sup><em>k</em></sup> ≡ |<em>Z</em>(<em>G</em>)|
+(mod p)</span></p>
+<p>So <span
+class="math inline"><em>p</em> ∣ |<em>Z</em>(<em>G</em>)|</span>. In
+particular <span class="math inline"><em>Z</em>(<em>G</em>)</span> is
+non-trivial.</p>
+<h1 id="examples-2">Examples</h1>
 </body>
 </html>
