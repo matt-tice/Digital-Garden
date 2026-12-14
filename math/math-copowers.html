@@ -176,7 +176,42 @@
 <h1 id="summary">Summary</h1>
 <p><span
 class="math display">𝒞(<em>V</em> ⋅ <em>A</em>, <em>B</em>) ≅ 𝒱(<em>V</em>, 𝒞(<em>A</em>, <em>B</em>))</span></p>
+<p>The whole idea of the copower is that it gives an action of <span
+class="math inline">𝒱</span> on <span class="math inline">𝒟</span>.</p>
+<p>When you work with ordinary categories, you get set enrichment, and
+the action of a set is the disjoint union over that set <span
+class="math inline"><em>S</em> ⊗ <em>A</em> = ⨆<sub><em>S</em></sub><em>A</em></span>.</p>
+<p>The weird thing is that even if you have <span
+class="math inline">𝒟</span> being <span class="math inline">𝒱</span>
+enriched, the coproduct version still works.</p>
 <h1 id="definitions">Definitions</h1>
+<h2 id="copowered-categories">Copowered categories</h2>
+<p>Let <span class="math inline">𝒱</span> be a cosmos.</p>
+<p>Let <span class="math inline">𝒞</span> be enriched over <span
+class="math inline">𝒱</span>. Let <span
+class="math inline"><em>A</em> ∈ 𝒞</span> and <span
+class="math inline"><em>V</em> ∈ 𝒱</span>. The <strong>copower</strong>
+of <span class="math inline"><em>A</em></span> by <span
+class="math inline"><em>V</em></span>, denoted <span
+class="math inline"><em>V</em> ⊗ <em>A</em></span> is an object of <span
+class="math inline">𝒞</span> such that <span
+class="math display">𝒞(<em>V</em> ⊗ <em>A</em>, <em>B</em>) ≅ 𝒱(<em>V</em>, 𝒞(<em>A</em>, <em>B</em>))</span>
+for all <span class="math inline"><em>B</em> ∈ 𝒞</span>.</p>
+<p>Dually, the <strong>power</strong> of <span
+class="math inline"><em>B</em></span> by <span
+class="math inline"><em>V</em></span>, denoted <span
+class="math inline">[<em>V</em>, <em>B</em>]</span> or <span
+class="math inline"><em>B</em><sup><em>V</em></sup></span> is such that
+<span
+class="math display">𝒱(<em>V</em>, 𝒞(<em>A</em>, <em>B</em>)) ≅ 𝒞(<em>A</em>, [<em>V</em>, <em>B</em>])</span>
+for all <span class="math inline"><em>A</em> ∈ 𝒞</span>.</p>
+<p>If copowers exist for all objects and assemble into a functor <span
+class="math inline">𝒱 × 𝒞 → 𝒞</span> we say that <span
+class="math inline">𝒞</span> is <strong>copowered.</strong> Dually, if
+the powers assemble into a functor <span
+class="math inline">𝒱<sup><em>o</em><em>p</em></sup> × 𝒞 → 𝒞</span>, we
+say that <span class="math inline">𝒞</span> is
+<strong>powered.</strong></p>
 <h1 id="theorems">Theorems</h1>
 <h1 id="examples">Examples</h1>
 </body>

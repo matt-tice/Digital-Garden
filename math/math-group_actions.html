@@ -870,18 +870,56 @@ class="math inline"><em>α</em><sub><em>g</em><em>h</em></sub> ∈ ker <em
 we view <span
 class="math inline"><em>α</em><sub><em>g</em><em>h</em></sub></span> as
 a 2-cocycle!</p>
+<h2 id="kernel-is-a-normal-subgroup">Kernel is a normal subgroup</h2>
+<p>Let <span
+class="math inline"><em>ϕ</em> : <em>G</em> → <em>H</em></span> be a
+group homomorphism. Then <span
+class="math inline">ker <em>ϕ</em> ⊴ <em>G</em></span>.</p>
+<h3 id="proof-4">Proof</h3>
+<p>Let <span class="math inline"><em>h</em> ∈ ker <em>ϕ</em></span>.
+Then <span
+class="math inline"><em>ϕ</em>(<em>g</em><em>h</em><em>g</em><sup>−1</sup>) = <em>ϕ</em>(<em>g</em>)<em>ϕ</em>(<em>h</em>)<em>ϕ</em>(<em>g</em>)<sup>−1</sup> = <em>ϕ</em>(<em>g</em>)(1)<em>ϕ</em>(<em>g</em>)<sup>−1</sup> = 1</span>.
+So <span
+class="math inline"><em>g</em><em>h</em><em>g</em><sup>−1</sup> ∈ ker <em>ϕ</em></span></p>
+<p>Thus the kernel is normal.</p>
+<h2 id="first-isomorphism-theorem">First isomorphism theorem</h2>
+<p>Let <span
+class="math inline"><em>ϕ</em> : <em>G</em> → <em>H</em></span> be a
+group homomorphism. Then <span
+class="math display"><em>G</em>/ker <em>ϕ</em> ≅ <em>ϕ</em>(<em>G</em>)</span></p>
+<h3 id="proof-5">Proof</h3>
+<p>We consider the action of <span class="math inline"><em>G</em></span>
+on its subsets, localizing at the basepoint <span
+class="math inline">ker <em>ϕ</em></span>. The fiber of <span
+class="math inline"><em>g</em></span> is precisely <span
+class="math inline"><em>g</em>ker <em>ϕ</em></span>, which is in turn
+equal to <span
+class="math inline">{<em>g</em><em>k</em> ∣ <em>ϕ</em>(<em>k</em>) = 1} = {<em>g</em><em>k</em> ∣ <em>ϕ</em>(<em>g</em><em>k</em>) = <em>ϕ</em>(<em>g</em>)} = <em>ϕ</em><sup>−1</sup>(<em>g</em>)</span></p>
+<p>This says that we have a bijection <span
+class="math inline"><em>G</em>/ker <em>ϕ</em> ≅ <em>ϕ</em>(<em>G</em>)</span>,
+where the map sends <span
+class="math inline"><em>g</em>ker <em>ϕ</em> → <em>ϕ</em>(<em>g</em>)</span>.
+Because everything is packaged into the fibers, the map is well-defined.
+The only thing to check is that this is a homomorphism:</p>
+<p><span
+class="math inline"><em>Φ</em>(<em>g</em><em>h</em>ker <em>ϕ</em>) = <em>Φ</em>(<em>g</em><em>h</em>) = <em>ϕ</em>(<em>g</em>)<em>ϕ</em>(<em>h</em>) = <em>Φ</em>(<em>g</em>ker <em>ϕ</em>)<em>Φ</em>(<em>h</em>ker <em>ϕ</em>)</span>.</p>
 <h2 id="cayleys-theorem">Cayley's theorem</h2>
 <p>Every group <span class="math inline"><em>G</em></span> is isomorphic
 to a subgroup of a symmetric group <span
 class="math inline"><em>S</em><sub><em>n</em></sub></span>.</p>
-<h3 id="proof-4"><span class="todo TODO">TODO</span> Proof</h3>
+<h3 id="proof-6">Proof</h3>
 <p>Let <span class="math inline"><em>G</em></span> act on itself by left
-multiplication. Then consider the orbits of individual elements. There
-is a single orbit which contains everything, since if we take the
-basepoint to be <span class="math inline">1</span>, then <span
+multiplication. Since this is an action, we get <span
+class="math inline"><em>ϕ</em> : <em>G</em> → Aut(<em>G</em>) ≅ <em>S</em><sub>|<em>G</em>|</sub></span></p>
+<p>Then consider the orbits of individual elements. There is a single
+orbit which contains everything, since if we take the basepoint to be
+<span class="math inline">1</span>, then <span
 class="math inline"><em>g</em> ⋅ 1 = <em>g</em></span> for all <span
 class="math inline"><em>g</em> ∈ <em>G</em></span>.</p>
-<p>The stabilizer is then trivial, so we have</p>
+<p>The stabilizer is then trivial, so we have by the first isomorphism
+theorem, that <span class="math inline"><em>G</em></span> is isomorphic
+to a subset of <span
+class="math inline"><em>S</em><sub><em>n</em></sub></span></p>
 <h2 id="lagranges-theorem">Lagrange's theorem</h2>
 <p>Let <span class="math inline"><em>G</em></span> be a group and <span
 class="math inline"><em>H</em> ≤ <em>G</em></span> a subgroup. Then we
@@ -889,7 +927,7 @@ have a bijection <span
 class="math inline"><em>G</em> ≅ <em>G</em>/<em>H</em> × <em>H</em></span>
 where <span class="math inline"><em>G</em>/<em>H</em></span> is the set
 of cosets</p>
-<h3 id="proof-5">Proof</h3>
+<h3 id="proof-7">Proof</h3>
 <p>This is just an easy application of orbit-stabilizer:</p>
 <p>Let <span class="math inline"><em>G</em></span> act on its set of
 subgroups by left-multiplication and pick the basepoint <span
@@ -902,7 +940,7 @@ as sets.</p>
 <p>Let <span class="math inline"><em>p</em> ∣ |<em>G</em>|</span> be
 prime. Then <span class="math inline"><em>G</em></span> has an element
 of order <span class="math inline"><em>p</em></span>.</p>
-<h3 id="proof-6"><span class="todo TODO">TODO</span> Proof</h3>
+<h3 id="proof-8"><span class="todo TODO">TODO</span> Proof</h3>
 <p><code class="verbatim">Idea:</code> We want to find a single element
 of order <span class="math inline"><em>p</em></span>. But this is the
 same as finding a copy of <span
@@ -968,7 +1006,7 @@ we have</p>
 <p><span
 class="math inline"><em>H</em><em>K</em> × <em>H</em> ∩ <em>K</em> ≅ <em>H</em> × <em>K</em></span>
 a bijection</p>
-<h3 id="proof-7">Proof</h3>
+<h3 id="proof-9">Proof</h3>
 <p>We take the group <span
 class="math inline"><em>H</em> × <em>K</em></span> and act it on <span
 class="math inline"><em>G</em></span> by <span
@@ -991,7 +1029,7 @@ class="math inline"><em>H</em> ⊴ <em>G</em></span>, and <span
 class="math inline"><em>P</em></span> be a Sylow subgroup of <span
 class="math inline"><em>H</em></span>. Then <span
 class="math display"><em>G</em> = <em>N</em><sub><em>G</em></sub>(<em>P</em>)<em>H</em></span></p>
-<h3 id="proof-8"><span class="todo TODO">TODO</span> Proof</h3>
+<h3 id="proof-10"><span class="todo TODO">TODO</span> Proof</h3>
 <p>Let <span class="math inline"><em>G</em></span> act on <span
 class="math inline"><em>P</em></span> by conjugation. Then the
 stabilizer <span
@@ -1011,7 +1049,7 @@ theorem</h2>
 the quotient group <span
 class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)/<em>C</em><sub><em>G</em></sub>(<em>H</em>)</span>
 embeds into <span class="math inline">Aut(<em>H</em>)</span>.</p>
-<h3 id="proof-9">Proof</h3>
+<h3 id="proof-11">Proof</h3>
 <p>Let <span
 class="math inline"><em>N</em><sub><em>G</em></sub>(<em>H</em>)</span>
 act on <span class="math inline"><em>H</em></span> by conjugation. This
@@ -1034,7 +1072,7 @@ class="math inline"><em>X</em></span>. Then</p>
 class="math inline">|<em>X</em>| ≡ |<em>X</em><sub><em>P</em></sub>|</span>
 mod <span class="math inline"><em>p</em></span>, where <span
 class="math inline"><em>X</em><sub><em>P</em></sub> = {<em>x</em> ∈ <em>X</em> ∣ <em>p</em><em>x</em> = <em>x</em>, ∀<em>p</em> ∈ <em>P</em>}</span></p>
-<h3 id="proof-10">Proof</h3>
+<h3 id="proof-12">Proof</h3>
 <p>Partition <span class="math inline"><em>X</em></span> into orbits. By
 orbit-stabilizer <span
 class="math inline">|<em>P</em>|/|<em>P</em><sub><em>x</em></sub>| = |<em>P</em><em>x</em>|</span>.
@@ -1058,7 +1096,7 @@ center</h2>
 <p>Let <span class="math inline"><em>G</em></span> be a <span
 class="math inline"><em>p</em></span>-group. Then <span
 class="math inline">|<em>Z</em>(<em>G</em>)| &gt; 1</span></p>
-<h3 id="proof-11">Proof</h3>
+<h3 id="proof-13">Proof</h3>
 <p>Let <span class="math inline"><em>G</em></span> act on itself by
 conjugation. Then <span
 class="math inline"><em>g</em> ∈ <em>Z</em>(<em>G</em>)</span> if and

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>species</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">species</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<p>The idea is to categorify the theory of generating functions</p>
+<h1 id="definitions">Definitions</h1>
+<h2 id="combinatorial-species">Combinatorial species</h2>
+<p>Let <span class="math inline">FSet<sup>≅</sup></span> be the groupoid
+of finite sets and bijections. Then a <strong>combinatorial
+species</strong> is a functor <span
+class="math display"><em>F</em> : FSet<sup>≅</sup> → FSet</span></p>
+<h3 id="intuition">Intuition</h3>
+<p>The functor <span class="math inline"><em>F</em></span> encodes some
+kind of combinatorial structure: trees, graphs, Young Tableaux, etc.
+We'll call these <span
+class="math inline"><em>F</em></span>-structures</p>
+<p><code class="verbatim">Objects:</code> We view <span
+class="math inline"><em>F</em>(<em>A</em>)</span> as the set of all
+possible <span class="math inline"><em>F</em></span>-structures that can
+be put on the set <span class="math inline"><em>A</em></span></p>
+<p><code class="verbatim">Morphisms:</code> The action on morphisms
+makes it so that if you relabel elements in the <span
+class="math inline"><em>F</em></span>-structure, you get an isomorphic
+structure — note that <span
+class="math inline"><em>F</em>(<em>g</em>)<em>F</em>(<em>g</em><sup>−1</sup>) = <em>F</em>(1) = 1</span>,
+so really we're mapping back into <span
+class="math inline">FSet<sup>≅</sup></span></p>
+<p><code class="verbatim">Permutations:</code> Much like in the theory
+of <a href="https:/Digital-Garden/math/math-operads.html">operads</a>,
+we automatically get an action of <span
+class="math inline"><em>S</em><sub><em>n</em></sub></span> on each <span
+class="math inline"><em>F</em>(<em>A</em>)</span> where <span
+class="math inline">|<em>A</em>| = <em>n</em></span>, which is just
+given by each of the <span
+class="math inline"><em>F</em>(<em>g</em>)</span> with <span
+class="math inline"><em>g</em> : <em>A</em> → <em>A</em></span>.</p>
+<p><code class="verbatim">Unlabelled:</code> This makes it easy to talk
+about unlabelled structures — they're just the isomorphism classes <span
+class="math inline"><em>F</em>(<em>A</em>)/<em>S</em><sub><em>n</em></sub></span></p>
+<h2 id="ordinary-generating-function-of-a-species">Ordinary generating
+function of a species</h2>
+<p>Let <span class="math inline"><em>F</em></span> be a combinatorial
+species. The <strong>ordinary generating function</strong> associated to
+<span class="math inline"><em>F</em></span> is <span
+class="math display">$$
+F(x) = \sum_{n=0}^{\infty} |F(n)/S_{n}| x^{n}
+$$</span></p>
+<p>where <span class="math inline"><em>n</em></span> is a fixed set of
+size <span class="math inline"><em>n</em></span> for each <span
+class="math inline"><em>n</em></span>, and <span
+class="math inline"><em>F</em>(<em>n</em>)/<em>S</em><sub><em>n</em></sub></span>
+is the number of orbits of <span
+class="math inline"><em>F</em>(<em>n</em>)</span> under the action of
+<span class="math inline"><em>S</em><sub><em>n</em></sub></span> (see <a
+href="https:/Digital-Garden/math/math-group_actions.html">group
+actions</a>).</p>
+<h3 id="intuition-1">Intuition</h3>
+<p>This is just a formal power series over the integers; <span
+class="math inline"><em>x</em></span> is a formal variable</p>
+<h2 id="exponential-generating-function-of-a-species">Exponential
+generating function of a species</h2>
+<p>Let <span class="math inline"><em>F</em></span> be a combinatorial
+species. The <strong>exponential generating function</strong> associated
+to <span class="math inline"><em>F</em></span> is</p>
+<p><span class="math display">$$
+F(x) = \sum_{n=0}^{\infty} |F(n)| \dfrac{x^{n}}{n!}
+$$</span></p>
+<h2 id="cycle-index-series-of-a-species">Cycle index series of a
+species</h2>
+<p>Let <span class="math inline"><em>F</em></span> be a combinatorial
+species. The <strong>cycle index series</strong> associated to <span
+class="math inline"><em>F</em></span> is</p>
+<p><span class="math display">$$
+Z_{F}(p_{1} , p_{2} ,\ldots ) = \sum_{n=0}^{\infty} \dfrac{1}{n!}
+\sum_{\sigma \in S_{n}} |\mathrm{Fix}(F(\sigma))| p_{1}^{c_{1}(\sigma )}
+p_{2}^{c_{2}(\sigma )} \ldots
+$$</span></p>
+<p>where <span
+class="math inline"><em>p</em><sub><em>i</em></sub></span> are commuting
+formal variables, and for each permutation <span
+class="math inline"><em>σ</em></span>, we compute its unique
+decomposition into disjoint cycles, and <span
+class="math inline"><em>c</em><sub><em>k</em></sub>(<em>σ</em>)</span>
+is the number of cycles of length <span
+class="math inline"><em>k</em></span> in <span
+class="math inline"><em>σ</em></span> , and <span
+class="math inline"><em>F</em>(<em>σ</em>) : <em>F</em>(<em>n</em>) → <em>F</em>(<em>n</em>)</span>
+is the functor on the permutation, then we count the number of fixed
+points</p>
+<h3 id="intuition-2">Intuition</h3>
+<p>Consider the vector space generated by the elements of a set <span
+class="math inline"><em>A</em></span> over the field <span
+class="math inline"><em>k</em></span>. Denote it <span
+class="math inline"><em>k</em><em>A</em></span>.</p>
+<p><code class="verbatim">Frobenius:</code> This is the
+<strong>Frobenius characteristic</strong> of the sequence of <span
+class="math inline"><em>S</em><sub><em>n</em></sub></span>-modules <span
+class="math inline"><em>k</em><em>F</em>(<em>n</em>)</span></p>
+<p><code class="verbatim">Character:</code> If you consider an actual
+representation of the symmetric group <span
+class="math inline"><em>ρ</em> : <em>S</em><sub><em>n</em></sub> → <em>G</em><em>L</em>(<em>k</em><em>F</em>(<em>n</em>))</span>,
+then the <strong>character</strong> <span
+class="math inline">Tr(<em>ρ</em>(<em>σ</em>)) = |Fix(<em>F</em>(<em>n</em>))|</span></p>
+<p>We can see this by picking the elements <span
+class="math inline"><em>x</em><sub><em>i</em></sub> ∈ <em>F</em>(<em>n</em>)</span>
+to be our orthonormal basis, so that the trace ends up being <span
+class="math inline">∑⟨<em>x</em><sub><em>i</em></sub>|<em>σ</em>|<em>x</em><sub><em>i</em></sub>⟩</span>,
+which by orthonormality, will only pick out the terms <span
+class="math inline"><em>σ</em>|<em>x</em><sub><em>i</em></sub>⟩ = |<em>x</em><sub><em>i</em></sub>⟩</span>,
+which precisely counts the fixed points.</p>
+<p><code class="verbatim">Labelled:</code> If we take <span
+class="math inline"><em>p</em><sub>1</sub> = <em>x</em></span> and <span
+class="math inline"><em>p</em><sub><em>k</em> ≥ 2</sub> = 0</span>, then
+all of the cycles of length more than one get killed. So we only keep
+track of the identity permutation. <span
+class="math inline"><em>c</em><sub>1</sub>(<em>e</em>) = <em>n</em></span>,
+since the cycle decomposition is just <span
+class="math inline">(1)(2)…(<em>n</em>)</span>. The fixed points are
+everything, so the number of them is just <span
+class="math inline">|<em>F</em>(<em>n</em>)|</span>. Thus we get exactly
+the <strong>exponential generating function</strong> <span
+class="math display">$$
+F(x) = \sum_{n=0}^{\infty} |F(n)| \dfrac{x^{n}}{n!}
+$$</span></p>
+<p><code class="verbatim">Unlabelled:</code> If we take <span
+class="math inline"><em>p</em><sub><em>k</em></sub> = <em>x</em><sup><em>k</em></sup></span>
+for all <span class="math inline"><em>k</em></span>, then</p>
+<p>The coefficient, <span class="math inline">$ \dfrac{1}{n!}
+\sum_{\sigma \in  S_{n}} | \mathrm{Fix}(F(\sigma ))|  $</span>, by
+Burnside's lemma (see <a
+href="https:/Digital-Garden/math/math-group_actions.html">group
+actions</a>) is the same thing as the number of orbits! <span
+class="math inline">|<em>F</em>(<em>n</em>)/<em>S</em><sub><em>n</em></sub>|</span>.</p>
+<h2 id="sum-of-species">Sum of species</h2>
+<p>Let <span class="math inline"><em>F</em>, <em>G</em></span> be
+species and view <span class="math inline">FSet<sup>≅</sup></span> as
+symmetric monoidal under the coproduct (disjoint union). Then the sum of
+species <span
+class="math inline">(<em>F</em> + <em>G</em>)(<em>X</em>) = <em>F</em>(<em>X</em>) ⊔ <em>G</em>(<em>X</em>)</span>
+is just the monoidal product of the functors.</p>
+<h2 id="product-of-species">Product of species</h2>
+<p>Let <span class="math inline"><em>F</em>, <em>G</em></span> be
+species. We define their product to be the Day convolution <span
+class="math display">(<em>F</em> ⊛ <em>G</em>)[<em>A</em>] = ∫<sup>(<em>B</em><sub>1</sub>, <em>B</em><sub>2</sub>) ∈ 𝒞 × 𝒞</sup>Hom<sub>𝒞</sub>(<em>B</em><sub>1</sub>⊗<sub>𝒞</sub><em>B</em><sub>2</sub>, <em>A</em>)⊗<sub>𝒱</sub><em>F</em>(<em>B</em><sub>1</sub>)⊗<sub>𝒱</sub><em>G</em>(<em>B</em><sub>2</sub>)</span></p>
+<p>In the case that <span
+class="math inline">𝒞 = FSet<sup>≅</sup></span> with the monoidal
+product of the coproduct <span
+class="math inline">⊗<sub>𝒞</sub> = ⊔</span>[2026-12-14 Mon 02:42] , and
+<span class="math inline">𝒱</span> is the category of sets with monoidal
+product being the cartesian product <span
+class="math inline">⊗<sub>𝒱</sub> = ×</span>, then <span
+class="math display">$$
+(F \circedast G)[A] = \int \mathrm{Hom}(B_{1} \sqcup B_{2}, A) \times
+F(B_{1}) \times G(B_{2})
+$$</span></p>
+<h3 id="intuition-3">Intuition</h3>
+<p><code class="verbatim">Caution:</code> We can't write down <span
+class="math inline">Hom(<em>B</em><sub>1</sub> ⊔ <em>B</em><sub>2</sub>, <em>A</em>) ≅ Hom(<em>B</em><sub>1</sub>, <em>A</em>) × Hom(<em>B</em><sub>2</sub>, <em>A</em>)</span>
+Because this is true in the category of finite sets with all morphisms.
+It's false in the groupoid: it certainly must be, since on the right
+hand side, this could only pick out things when <span
+class="math inline"><em>B</em><sub>1</sub> ≅ <em>A</em></span> or <span
+class="math inline"><em>B</em><sub>2</sub> ≅ <em>A</em></span>, but on
+the left hand side, we get partitions of <span
+class="math inline"><em>A</em></span> into two blocks.</p>
+<h2 id="derivative-of-species">Derivative of species</h2>
+<p>Let <span class="math inline"><em>F</em></span> be a species. The
+<strong>derivative</strong> of <span
+class="math inline"><em>F</em></span> is the species <span
+class="math display"><em>F</em><sup>′</sup>(<em>X</em>) = <em>F</em>(<em>X</em> ⊔ {*})</span></p>
+<h3 id="intuition-4">Intuition</h3>
+<p><code class="verbatim">EGF:</code> The exponential generating
+function of <span class="math inline"><em>F</em><sup>′</sup></span> is
+<span
+class="math inline">∑|<em>F</em><sup>′</sup>(<em>n</em>)|<em>x</em><sup><em>n</em></sup>/<em>n</em>! = ∑|<em>F</em>(<em>n</em> + 1)|<em>x</em><sup><em>n</em></sup>/<em>n</em>!</span></p>
+<h2 id="composition-product-of-species">Composition product of
+species</h2>
+<p><span
+class="math display">(<em>M</em> ∘ <em>N</em>)(<em>A</em>) = ∫<sup><em>B</em> ∈ Gr(FSet)</sup><em>M</em>(<em>B</em>) ⊗ <em>N</em><sup>⊛<em>B</em></sup></span></p>
+<p>where for any functor <span
+class="math display"><em>F</em><sup>⊛<em>B</em></sup>[<em>A</em>] ≅ ∫<sup><em>A</em><sub>1</sub>, …, <em>A</em><sub>|<em>B</em>|</sub></sup>𝒞(∐<sub><em>b</em> ∈ <em>B</em></sub><em>A</em><sub><em>b</em></sub>, <em>A</em>) ⊗ ⨂<sub><em>b</em> ∈ <em>B</em></sub><em>F</em>(<em>A</em><sub><em>b</em></sub>)</span></p>
+<p>The idea of this is that <span class="math inline"><em>f</em></span>
+is any set map, and the fibers (preimages of each <span
+class="math inline"><em>b</em></span>) tell you what sits at the input
+of each operation</p>
+<h1 id="theorems">Theorems</h1>
+<h1 id="examples">Examples</h1>
+<h2 id="the-exponential-species">The exponential species</h2>
+<p>Let <span class="math inline"><em>E</em></span> be the species that
+sends <span class="math inline"><em>U</em> → {<em>U</em>}</span>, to the
+singleton of the set <span class="math inline"><em>U</em></span>.</p>
+<p><code class="verbatim">EGF:</code> Since <span
+class="math inline">|<em>E</em>[<em>n</em>]| = 1</span> for all <span
+class="math inline"><em>n</em></span>, the exponential generating
+function is just <span class="math display">$$
+\sum \dfrac{x^{n}}{n!} = e^{x}
+$$</span></p>
+<h2 id="the-species-of-pointed-sets">The species of pointed sets</h2>
+<p><span
+class="math inline"><em>I</em>(<em>U</em>) = <em>U</em></span></p>
+<p><code class="verbatim">Intuition:</code> We think of a species as
+giving us back the <strong>set of things we're allowed to choose
+from</strong>. So here we get <span
+class="math inline"><em>U</em></span>, meaning that we can pick a single
+marked point from <span class="math inline"><em>U</em></span>.</p>
+<p><code class="verbatim">EGF:</code> <span class="math display">$$
+\sum n \dfrac{x^{n}}{n!} = x e^{x}
+$$</span></p>
+<h2 id="unlabelled-rooted-trees">Unlabelled rooted trees</h2>
+<p>Let <span class="math inline"><em>T</em><sub>*</sub></span> be the
+combinatorial species for rooted trees (labelled). And let <span
+class="math inline"><em>T̃</em><sub>*</sub></span> be the unlabelled
+version</p>
+<p>A rooted tree on a set <span class="math inline"><em>X</em></span> is
+a choice of root vertex, which corresponds to the</p>
+</body>
+</html>
