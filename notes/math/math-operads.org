@@ -58,7 +58,7 @@ We get
 
 **** Group algebras
 
-** Copowers
+** [[id:2c327b92-931f-4748-8ae8-31ed7a1210cf][Copowers]]
 
 Let \( B  \) be an object in \( \mathcal{V}  \)
 
@@ -70,7 +70,7 @@ Let \( B  \) be an object in \( \mathcal{V}  \)
 
 In the case that \( B  \) is a set, we define \( 1_{B} = \bigsqcup_{b \in B} 1 \) to be the disjoint union of a bunch of copies of the monoidal unit. Then \( (1_{B} \odot F)(X) = (\bigsqcup_{B} 1) \otimes F(X) \cong \bigsqcup_{B} F(X) \) in the case that the tensor distributes over arbitrary coproducts. 
 
-This is why we often see people write \( (B \odot F)(X) = \bigsqcup_{B} F(X)  \) ; it's just abuse of notation, where we use \( B  \) instead of \( 1_{B}  \).
+This is why we often see people write \( (B \odot F)(X) = \bigsqcup_{B} F(X)  \) ; it's just abuse of notation, where they use \( B  \) instead of \( 1_{B}  \).
 
 
 
@@ -86,13 +86,14 @@ This is why we often see people write \( (B \odot F)(X) = \bigsqcup_{B} F(X)  \)
 ** Composition product
 
 \[
-(M \circ N)(A) = \int^{B \in \text{Gr(FSet)}} M(B) \otimes N^{\otimes_{Day} B} 
+(M \circ N)(A) = \int^{B \in \text{Gr(FSet)}} M(B) \otimes N^{\circledast B} 
 \]
 
 where for any functor
 \[
-F^{\otimes_{Day} B} [A]\cong \bigsqcup_{f: A \rightarrow B} \bigotimes_{b \in B} F[f^{-1} (b)]
+F^{\circledast B} [A]\cong \bigsqcup_{f: A \rightarrow B} \bigotimes_{b \in B} F[f^{-1} (b)]
 \]
+
 
 The idea of this is that \( f \) is any set map, and the fibers (preimages of each \( b \)) tell you what sits at the input of each operation
 

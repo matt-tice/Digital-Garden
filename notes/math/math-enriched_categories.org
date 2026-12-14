@@ -2,7 +2,7 @@
 :ID:       d1a87100-5cca-4346-a8b5-598cbde02363
 :END:
 #+title: enriched categories
-#+filetags: :math:cats:
+#+filetags: :math:cats:copowers:
 
 * References
 

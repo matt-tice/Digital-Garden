@@ -14,9 +14,33 @@
 \mathcal{C}(V \cdot A , B ) \cong  \mathcal{V}(V, \mathcal{C}(A,B))
 \]
 
+The whole idea of the copower is that it gives an action of \( \mathcal{V}  \) on \( \mathcal{D} \). 
+
+When you work with ordinary categories, you get set enrichment, and the action of a set is the disjoint union over that set \( S \otimes A = \bigsqcup_{S} A \).
+
+The weird thing is that even if you have \( \mathcal{D}  \) being \( \mathcal{V}  \) enriched, the coproduct version still works.
+
 
 * Definitions
 
+
+** Copowered categories
+
+Let \( \mathcal{V}  \) be a cosmos.
+
+Let \( \mathcal{C}  \) be enriched over \( \mathcal{V}  \). Let \( A \in \mathcal{C}  \) and \( V \in \mathcal{V}  \). The *copower* of \( A  \) by \( V  \), denoted \( V \otimes A  \) is an object of \( \mathcal{C}  \) such that 
+\[
+\mathcal{C}(V \otimes  A, B) \cong  \mathcal{V}(V, \mathcal{C}(A,B))
+\]
+for all \( B \in  \mathcal{C}  \).
+
+Dually, the *power* of \( B  \) by \( V  \), denoted \( [V, B]  \) or \( B^{V}  \) is such that
+\[
+\mathcal{V}(V, \mathcal{C}(A,B)) \cong  \mathcal{C}(A, [V, B])
+\]
+for all \( A \in  \mathcal{C}  \).
+
+If copowers exist for all objects and assemble into a functor \( \mathcal{V}\times \mathcal{C} \rightarrow \mathcal{C}  \) we say that \( \mathcal{C}  \) is *copowered.* Dually, if the powers assemble into a functor \( \mathcal{V}^{op} \times \mathcal{C} \rightarrow \mathcal{C}  \), we say that \( \mathcal{C}  \) is *powered.* 
 
 
 

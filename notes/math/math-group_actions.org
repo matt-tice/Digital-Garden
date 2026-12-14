@@ -390,15 +390,45 @@ where \( \alpha_{gh} \in  \ker \phi   \)
 This actually leads you to *group cohomology*, where we view \( \alpha_{gh}  \) as a 2-cocycle!
 
 
+** Kernel is a normal subgroup
+
+Let \( \phi: G \rightarrow H \) be a group homomorphism. Then \( \ker \phi \trianglelefteq G  \).
+
+*** Proof
+
+Let \( h \in \ker \phi   \). Then \( \phi (g h g^{-1} ) = \phi (g) \phi (h) \phi (g)^{-1} = \phi (g) (1) \phi (g)^{-1} = 1  \). 
+So \( g h g^{-1} \in \ker \phi   \)
+
+Thus the kernel is normal.
+
+** First isomorphism theorem
+
+Let \( \phi : G \rightarrow H  \) be a group homomorphism. Then
+\[
+G/ \ker \phi \cong \phi (G)
+\]
+
+*** Proof
+
+We consider the action of \( G  \) on its subsets, localizing at the basepoint \( \ker \phi   \). The fiber of \( g  \) is precisely \( g \ker \phi   \), which is in turn equal to
+\(  \left\{ g k \mid \phi (k) = 1 \right\} = \left\{ gk \mid \phi (gk) = \phi(g) \right\} = \phi^{-1} (g) \)
+
+This says that we have a bijection \( G/ \ker \phi  \cong  \phi (G)  \), where the map sends \( g \ker \phi \rightarrow \phi (g)  \). Because everything is packaged into the fibers, the map is well-defined. The only thing to check is that this is a homomorphism:
+
+\( \Phi (gh \ker \phi) = \Phi (g h) = \phi (g) \phi (h) = \Phi( g \ker \phi ) \Phi (h \ker \phi )  \).
+
+
 ** Cayley's theorem
 
 Every group \( G  \) is isomorphic to a subgroup of a symmetric group \( S_{n}  \). 
 
-*** TODO Proof
+*** Proof
 
-Let \( G  \) act on itself by left multiplication. Then consider the orbits of individual elements. There is a single orbit which contains everything, since if we take the basepoint to be \( 1  \), then \( g \cdot 1 = g  \) for all \( g \in  G  \). 
+Let \( G  \) act on itself by left multiplication. Since this is an action, we get \( \phi : G \rightarrow \mathrm{Aut}(G) \cong S_{|G|}  \)
 
-The stabilizer is then trivial, so we have 
+Then consider the orbits of individual elements. There is a single orbit which contains everything, since if we take the basepoint to be \( 1  \), then \( g \cdot 1 = g  \) for all \( g \in  G  \). 
+
+The stabilizer is then trivial, so we have by the first isomorphism theorem, that \( G  \) is isomorphic to a subset of \( S_{n}  \)
 
 ** Lagrange's theorem
 

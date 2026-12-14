@@ -89,7 +89,7 @@ The *left Kan extension of F along K* is
 
 (L_K F)[Y] = \int^X Mor(K(X), Y) \cdot F(X)
 
-where \cdot is the copwoer
+where \cdot is the copower
 
 
 ** Bénabou cosmoi
