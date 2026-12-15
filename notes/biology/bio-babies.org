@@ -71,3 +71,38 @@ Babies stick things in their mouths to figure out what they are and what propert
         1. Things touched by lots of people like restaurant highchairs (and so picking up large amounts of any pathogens they carry)
         2. Baby bottles, items used for formula (milk can breed dangerous bacteria in plastic at room temperature within a few hours)
         3. Toys that touch raw meat, pets, or someone who's sick
+
+
+** Filtering
+
+As I noted in [[id:8cae0719-8f8f-41f6-ac6d-f218b6cfe26b][dirt]], most germs are highly specialized to live in a certain environment. If you put something in your mouth from outside, it probably won't survive.
+
+=Binding:= To colonize the mouth, germs need to be able to bind to tooth enamel or glycoproteins. This is accomplished through *adhesins* (certain proteins on the germ). These aren't possessed by microbes in soil and other things outside. So the germs just get swept down into the digestive tract, where they're typically killed by stomach acid
+
+=Streptococcus mutans:= This is the main cavity causing bacteria. It's an *obligate human oral specialist* --- it doesn't live on dirt or plants; you actually get it from /other people/, from things like shared utensils
+
+** Immune system
+
+=Waldeyer's ring:= Specialized immune tissue at the back of the mouth and throat. It includes the tonsils and adenoids. When a baby sticks something in its mouth, microbes and antigens fall onto these tissues, teaching regulatory T-cells to build up a tolerance, rather than launch a huge inflammatory attack
+
+=Diversity:= Having a lot of different microbes in your microbiome actually helps your system not become overwhelmed by any one particular pathogen. This is called *colonization resistance* 
+
+** Saliva
+
+Infant saliva contains a huge number of defensive proteins
+
+=Lysozyme:= Destroys bacterial cell walls
+
+=Lactoferrin:= Starves bacteria of iron
+
+=Histatins:= Antifungal
+
+** What not to let babies mouth
+
+=Obvious ones:= Any kind of toxic substance (cleaning chemicals, etc.), choking hazards, batteries, litterboxes
+
+=Shared utensils:= Human saliva transmits things like streptococcus mutans (causing cavities), and herpesviruses (like HSV-1)
+
+=Public surfaces:= Shopping cart handles, bathroom floors, shoes. They accumulate human fecal bacteria, norovirus, and street contaminants
+
+=Metal:= Brass keys, vintage painted toys, and costume jewelry frequently contain lead or cadmium, which leaches out in acidic salia. This gets absorbed into developing brains much easier than adult ones

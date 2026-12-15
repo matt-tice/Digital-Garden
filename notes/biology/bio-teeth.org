@@ -1,0 +1,144 @@
+:PROPERTIES:
+:ID:       2751e821-4c63-4571-ad98-69fd3395434d
+:END:
+#+title: teeth
+#+filetags: :biology:dentistry:
+
+* References
+
+
+
+* Summary
+
+
+* Structure
+
+** Enamel
+
+The outer shell of the tooth. It's the *hardest substance* in the human body. But *brittle* 
+
+=Acellular:= The enamel can't regenerate once it's lost
+
+=Components:= 96% is hydroxyapatite crystal. 
+
+=Structure:= Enamel is made of millions of tightly packed rods called *enamel prisms*, with tiny water-filled pores between them.
+
+** Dentin
+
+The tooth underneath the enamel. It's softer and slightly elastic.
+
+=Role:= A *shock absorber*, that prevents the brittle enamel from shattering when you chew
+
+=Tubules:= The dentin has a bunch of fluid-filled channels in it, called the *dentinal tubules*. The travel from the outer enamel to the central nerve of the tooth
+
+=Components:= 70% mineral, 20% collagen, 10% water
+
+** Pulp
+
+This is the core of the tooth, containing blood vessels, connective tissue, and nerves
+
+=Low-compliance:= Because the dentin completely surrounds it, any inflammation in the pulp rapidly increases the pressure in the pulp, which *strangles the blood supply* 
+
+=Apical foramen:= 
+
+=Monro-Kellie doctrine:= An tissue trapped inside a fixed-volume container is called a *low-compliance compartment* and inflammation insid of one is very dangerous, because it creates a feedback loop. Surprisingly, dental pulp is actually *more vulnerable than the brain!* 
+
+The brain has temporary methods to limit the pressure-rise, but the pulp has basically zero buffer capacity. The pulp is filled with a thick viscous gel, preventing pressure from distribuing equally. Instead, you get localized inflammation and pressure. Because it's localized, you don't get widespread macroscopic signals of something going wrong --- no fever, or obvious outward swelling. But the localized necrosis will end up triggering inflammation in neighbouring areas, continuing the invisible destruction of the tooth.
+
+=Pulpitis:= Inflammation of the pulp. Severely painful, and can lead to necrosis due to the lost blood supply
+
+* Cavities
+
+Contrary to popular belief, cavities aren't caused by sugar eating the tooth.
+
+=Plaque:= Bacteria like streptococcus mutans form a plaque on the tooth surface
+
+=Lactic acid:= When you eat fermentable carbohydrates, bacteria metabolize them into organic acids (mainly *lactic acid*). This acid drops the local pH of the enamel *below the critical pH* of hydroxyapatite. 
+
+=Mineralization:= Below the critical pH, calcium and phosphate ions dissolve out of the enamel lattice. This is called *dimineralization.*  Saliva acts a a bicarbonate that neutralizes the lactic acid, and gets the calcium and phospate to be reuptaken into the enamel. This is *remineralization*
+
+=Tooth decay:= This happens when the time spent in dimineralization outpaces the remineralization. The decay of the tooth is the loss of the calcium and phosphate, destroying the lattice of the enamel.
+
+=Fluoride:= Fluoride ions replace the hydroxyl groups in the hydroxyapatite, forming *fluorapatite.* This substance actually has a *tighter crystal structure.* This in turn means that the critical pH *lowers!* So it becomes harder for the calcium and phosphate to be lost.
+
+** Process
+
+You'd think that a cavity would occur from the outside in, with the enamel closest to air degrading fastest. But actually it's the opposite
+
+When bacterial acid drops the surface pH of the enamel, hydrogen ions diffuse through the pores into the *subsurface enamel* 
+
+In the subsurface, the acid dissolves hydroxyapatite crystals, releasing the calcium and phosphate ions, which then diffuse back out towards the surface.
+
+=Saliva:= The outermost surfacer layer of the enamel is pretty much constantly covered in saliva, so it's actually quite difficult for it to decay. This leads to the /pre-cavity structure/ --- an outer shell of enamel overtop of a demineralized subsurface.
+
+=Appearance:= Macroscopically, it looks like a *chalky white spot* on your tooth, because the air/water-filled pores scatter light differently than dense crystal. At this stage, you don't have an actual cavity, and the demineralized section can still be remineralized
+
+*** Cavitation
+
+If the enamel continues to demineralize, eventually the lattice becomes too weak to bear the stress of chewing, and collapses, forming a cavity. Actually, the dentist can even form the cavity; this is why they check your teeth by poking them.
+
+=Cavitation:= The physical collapse of the enamel. Once this happens, the plaque bacteria are no longer sitting on the outside of the tooth --- they get to go into the deeper layer of the tooth where a toothbrush can't reach
+
+*** Dentin
+
+=Dentinoenamel junction:= (DEJ) Once the lesion crosses the DEJ into the dentin, it's in a completely different environment. The DEJ is a weak, protein-rich area. Decay spreads horizontally along the junction, which allows it to attack the rest of the tooth *from underneath!* 
+
+This is why a lot of cavities that look like a tiny hole on top are actually much deeper caverns underneath.
+
+=Less mineral:= Dentin is only 70% mineral, with smaller crystals. This causes the critical pH to be *much higher*, making it dissolve easily.
+
+=Collagen:= The 20% collagen matrix of dentin get attacked and eaten by both foreign bacteria and your tooth's own latent enzymes (*matrix metalloproteinases* ), once it's accessible. This *liquifies the tissue* 
+
+*** Pulp
+
+=Dentinal tubules:= Stretch down into the pulp. The fluid in the tubules changes when exposed to changes in temperature, pressure, or air movement. Because the dentin and enamel has been eaten away, the dentinal tubles become exposed to these movements, causing the fluid to shear, which in turn *tugs at the nerves* at the pulp border. This creates the pain of *tooth sensitivity*
+
+=Inflammation:= As bacteria and their toxins diffuse down the tubules, the pulp gets an inflammatory response in defense. But because the pulp is trapped inside the dentin walls, the pressure in the pulp increases, leading to a cut-off blood supply and tissue death.
+
+* Toothpaste
+
+Toothpaste on its own isn't enough --- you need to apply it in an abbrasive motion; this is why you do the process of brushing your teeth. 
+
+=Acquired pellicle:= Even if you brush your teeth, enamel will immediately get covered by salivary glycoproteins, forming the *acquired pellicle.* This is what the bacteria latch onto. Those bacteria then create the extracellular polymeric substance, that shields them from saliva and antimicrobials
+
+=Viscoelastic disruption:= The *shear stress* applied by a toothbrush breaks apart the *viscoelastic biofilm matrix*. 
+
+=Pressure:= You actually don't want the toothbrush to press too hard on the teeth; not necessarily because it'll hurt the teeth, but because toothbrushes are designed to flare slightly and slip into the area *between the gums and teeth*. If you press too hard, the bristles will get pushed flat and not be able to clean that area
+
+=Hydrated silica:= Toothpaste typically contains this, along with calcium carbonate, or dicalcium phosphate. These molecules are softer than enamel (so as not to damage it), but harder enough to polish away stained pellicle and disrupt the plaque. This hardness region is called the *Relative Dentin Abrasivity* 
+
+=Fluoride:= Most toothpaste contains fluoride in the form of sodium fluoride, sodium monofluorophosphate, or stannous fluoride. The fluoride attaches to demineralized hydroxyapatite crystals, attracting free calcium and phosphate ions from the saliva to nucleate a new surface called *fluorapatite.* 
+
+=Calcium fluoride:= Brushing also creates globules of \( CaF_{2}  \), coated with phosphate proteins. When you eat sugar later on, and the plaque pH drops, the acid ends up dissolving the phosphate, releasing the \( CaF_{2}  \), allowing the fluoride to counteract the occuring demineralization
+
+=Sodium lauryl sulfate:= Lowers surface tension. Helps the toothpaste emulsify food and carry active ions into tight spaces
+
+=Stannous and zinc:= Stannous fluoride or zinc citrate in the toothpaste use tin or zinc ions to inhibit bacterial glycolytic enzymes, directly slowing the bacteria's enzyme production! They also prevent the soft plaque from calcifying into *tartar* 
+
+** Tips
+
+Don't rinse your mouth out after brushing; it washes away the fluoride reservoir
+
+Don't brush your teeth immediately after eating something acidic --- when you eat or drink something acidic, the outer enamel is softened by demineralization. Brushing will end up removing the weakened mineral before the saliva has the chance to re-harden it
+
+* Tartar
+
+* Evolution
+
+=We never had cavities:= For most of human history, humans pretty much *never got cavities* --- they're actually a very modern thing, that's due to our diets. Pre-agricultural hunter-gatherers typically had cavity rates of under 1%, despite never brushing or using fluoride
+
+=Low acid:= For millions of years, humans (which have been around 300k years) and our precursors (like the entire homo genus, which has been around for about 2.5M years) ate diets with few simple sugars. Modern sugars like sucrose and high-fructose corn syrup are very quick at fermenting and producing acid. 
+
+=Fibrous:= Unrefined foods are naturally fibrous and require *prolonged chewing*. That naturally acted like a toothbrush, breaking down the biofilms and generating a ton of saliva
+
+** Agricultural revolution
+
+(10k years ago) We started adding in sticky, cooked starches once we were farming grains. 
+
+=Paleopathology:= Here's something amazing: you can actually tell when a population invented farming, because the caviy rates *jump to 10-15%* 
+
+** Industrial revolution
+
+=Refined sugar:= Mass production of cheap sucrose, refined white flour, and acidic sodas caused cavity rates to jump to *over 90%* in industrialized nations. 
+
+=Sucrose:= Possibly the worst of the sugars for teeth --- streptococcus mutans uses it not only to make lactic acid, but to create *glucans*, which is sticky insoluble glue that anchors plaque tightly to enamel (which is otherwise very smooth and hard to attach to)

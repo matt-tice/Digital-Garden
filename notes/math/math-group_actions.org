@@ -418,6 +418,33 @@ This says that we have a bijection \( G/ \ker \phi  \cong  \phi (G)  \), where t
 \( \Phi (gh \ker \phi) = \Phi (g h) = \phi (g) \phi (h) = \Phi( g \ker \phi ) \Phi (h \ker \phi )  \).
 
 
+** Second isomorphism theorem
+
+Let \( H, K \leq G  \) and \( H \leq N_{G}(K)  \). Then \( HK \leq G  \) , \( H \cap K \trianglelefteq H  \), and 
+\( HK / K \cong H / (H \cap K)  \)
+is a group isomorphism
+
+*** proof
+
+** Third isomorphism theorem
+
+Let \( K \leq H \leq G  \), with \( H, K \trianglelefteq G  \). Then \( H/K \trianglelefteq G/K \) and 
+
+\( (G/K) / (H/K) \cong  G/H  \)
+is a group isomorphism
+
+*** Proof
+
+** Fourth isomorphism theorem
+
+Let \( N \trianglelefteq G  \). Then the projection \( G \rightarrow G/N  \) gives a bijection between 
+\( \left\{ H \leq G \mid N \subseteq H \right\} \cong  \left\{ H \leq G/N \right\} \) 
+
+*** Proof
+
+
+
+
 ** Cayley's theorem
 
 Every group \( G  \) is isomorphic to a subgroup of a symmetric group \( S_{n}  \). 
