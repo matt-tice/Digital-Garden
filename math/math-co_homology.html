@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -170,7 +174,8 @@
 </header>
 <h1 id="references">References</h1>
 <h1 id="summary">Summary</h1>
-<p>ker d<sub>n</sub> / im d<sub>n+1</sub></p>
+<p><span
+class="math inline">ker (<em>d</em><sub><em>n</em></sub>)/im(<em>d</em><sub><em>n</em> + 1</sub>)</span></p>
 <h2 id="differential-operators">Differential Operators</h2>
 <p>If we view d as a kind of linear differential operator, or a system
 of equations, then</p>
@@ -315,25 +320,193 @@ manifold X (the collapsed rims of the pants)</p>
 <p>You think of the map f as a kind of non-local communication between
 the cycles (strings)</p>
 <h1 id="definitions">Definitions</h1>
-<h2 id="homology">Homology</h2>
+<h2 id="cycles-of-a-chain-complex">Cycles of a chain complex</h2>
 <p>Let <span class="math inline"><em>C</em><sub>•</sub></span> be a
 chain complex <span class="math display">$$
 \ldots \rightarrow C_{n}_{+}_{1} \xrightarrow{d_{n+1}} C_{n} \rightarrow
 \ldots
 $$</span></p>
-<p>The <strong>cycles</strong> are defined to be <span
-class="math display"><em>Z</em><sub><em>n</em></sub> = ker <em>d</em><sub><em>n</em></sub></span></p>
-<p>The boundaries are <span
-class="math display"><em>B</em><sub><em>n</em></sub> = im <em>d</em><sub><em>n</em><sub>+<sub>1</sub></sub></sub></span></p>
-<p>The homology is <span
+<p>The <strong>cycles</strong> of degree <span
+class="math inline"><em>n</em></span> are the elements of <span
+class="math inline"><em>Z</em><sub><em>n</em></sub> = ker <em>d</em><sub><em>n</em></sub></span>.</p>
+<h2 id="boundaries-of-a-chain-complex">Boundaries of a chain
+complex</h2>
+<p>Let <span class="math inline"><em>C</em><sub>•</sub></span> be a
+chain complex. The <strong>boundaries</strong> of degree <span
+class="math inline"><em>n</em></span> are the elements of <span
+class="math inline"><em>B</em><sub><em>n</em></sub> = Im <em>d</em><sub><em>n</em> + 1</sub></span></p>
+<h2 id="homology-of-a-chain-complex">Homology of a chain complex</h2>
+<p>Let <span class="math inline"><em>C</em><sub>•</sub></span> be a
+chain complex <span class="math display">$$
+\ldots \rightarrow C_{n}_{+}_{1} \xrightarrow{d_{n+1}} C_{n} \rightarrow
+\ldots
+$$</span></p>
+<p>The <strong>homology</strong> is <span
 class="math display"><em>H</em><sub><em>n</em></sub> = <em>Z</em><sub><em>n</em></sub>/<em>B</em><sub><em>n</em></sub> = ker <em>d</em><sub><em>n</em></sub>/im <em>d</em><sub><em>n</em><sub>+<sub>1</sub></sub></sub>.</span></p>
+<h2 id="simplex-category">Simplex category</h2>
+<p>The simplex category <span class="math inline"><em>Δ</em></span> is
+the category whose objects are totally ordered sets, and morphisms are
+order-preserving maps</p>
+<h3 id="intuition">Intuition</h3>
+<p>We normally associate <span class="math inline"><em>Δ</em></span>
+with its skeleton, so there's a unique totally ordered set of each
+cardinality.</p>
+<p>We can think of the objects of <span
+class="math inline"><em>Δ</em></span> as the <strong>ordinals</strong>.
+The totally ordered set <span
+class="math inline">[<em>n</em>] = {0 &lt; 1 &lt; … &lt; <em>n</em>}</span>
+corresponds to the ordinal <span
+class="math inline"><em>n</em> + 1</span></p>
+<p><code class="verbatim">Geometry:</code> Picture the set <span
+class="math inline">[<em>n</em>]</span> as <span
+class="math inline"><em>n</em> + 1</span> nodes or beads in a line. Any
+map <span class="math inline">[<em>n</em>] → [<em>m</em>]</span> will
+have two rows of beads, one for the source and one for the target set.
+We don't need to assume numbers to the beads explicitly; we'll just
+count them <strong>from left to right</strong></p>
+<p>Then a morphism is just a way of drawing lines from the sources to
+the targets, such that <strong>none of the lines cross</strong></p>
+<p>For those target beads that aren't hit by anything, we think of them
+as being hit by an <strong>empty node</strong>. In this way, the
+morphisms in the simplex category are the same data as <strong>operad
+operations tensored together</strong></p>
+<p>For example, the map <span
+class="math inline"><em>f</em> : [3] → [4]</span> with <span
+class="math inline"><em>f</em>(0) = 1</span>, <span
+class="math inline"><em>f</em>(1) = 3</span>, <span
+class="math inline"><em>f</em>(2) = 3</span>, <span
+class="math inline"><em>f</em>(3) = 4</span>. This looks like the map
+<span
+class="math inline"><em>η</em> ⊗ 1 ⊗ <em>η</em> ⊗ <em>μ</em> ⊗ 1</span></p>
+<p><code class="verbatim">Generators:</code> The morphisms are generated
+by the face and degeneracy maps</p>
+<p><code class="verbatim">Face:</code> <span
+class="math inline"><em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup> : [<em>n</em> − 1] → [<em>n</em>]</span>
+maps <span class="math inline">{0 &lt; … &lt; <em>n</em>}</span> to
+<span
+class="math inline">{0 &lt; … &lt; <em>i</em> − 1 &lt; <em>i</em> + 1 &lt; … &lt; <em>n</em>}</span>.
+So</p>
+<p></p>
+<p>This is the map that drops <span
+class="math inline"><em>i</em></span> from the set. It corresponds to
+<span
+class="math inline"><em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup> = 1<sup>⊗<em>i</em> − 1</sup> ⊗ <em>η</em> ⊗ 1<sup><em>n</em> − <em>i</em></sup></span></p>
+<p>Because of this, I might denote the face map by <span
+class="math inline"><em>η</em><sub><em>i</em></sub><sup><em>n</em></sup> : [<em>n</em> − 1] → [<em>n</em>]</span></p>
+<p><code class="verbatim">Degeneracy:</code> <span
+class="math inline"><em>σ</em><sub><em>i</em></sub><sup><em>n</em> − 1</sup> : [<em>n</em>] → [<em>n</em> − 1]</span>
+maps <span class="math inline">{0 &lt; … &lt; <em>n</em>}</span> to
+<span
+class="math inline">{0 &lt; … &lt; <em>i</em> = <em>i</em> &lt; … &lt; <em>n</em> − 1}</span>.
+So </p>
+<p>This is the map that shifts everything above <span
+class="math inline"><em>i</em></span> down by one. We can think of this
+as a kind of <strong>multiplication map</strong> that takes the node in
+position <span class="math inline"><em>i</em></span> and crashes it
+together with the node in position <span
+class="math inline"><em>i</em> + 1</span>, and then just counts the
+higher nodes sequentially.</p>
+<p>This is the map <span
+class="math inline"><em>σ</em><sub><em>i</em></sub><sup><em>n</em> − 1</sup> = 1<sup>⊗<em>i</em> − 1</sup> ⊗ <em>μ</em> ⊗ 1<sup><em>n</em> − <em>i</em> − 1</sup></span>
+Similarly, I might denote the degeneracy map by <span
+class="math inline"><em>μ</em><sub><em>i</em>, <em>i</em> + 1</sub><sup><em>n</em> − 1</sup> : [<em>n</em>] → [<em>n</em> − 1]</span></p>
+<p><code class="verbatim">Generation:</code> We can write any order
+preserving map in terms of face and degeneracy maps as follows:</p>
+<h2 id="augmented-simplex-category">Augmented simplex category</h2>
+<p>The augmented simplex category <span
+class="math inline"><em>Δ</em><sub>+</sub></span> is the category of
+totally ordered, <strong>possibly empty</strong> sets, with
+order-preserving maps.</p>
+<p>We think of the empty set as <span
+class="math inline">[−1]</span></p>
+<h3 id="intuition-1">Intuition</h3>
+<p>This framework allows us to consider the map <span
+class="math inline"><em>η</em> : [−1] → [0]</span> as an actual
+independent map, whereas in the ordinary simplex category, you can only
+use <span class="math inline"><em>η</em></span> internally inside of
+other operations.</p>
+<p>Having this independent <span class="math inline"><em>η</em></span>
+and <span class="math inline">[−1]</span> object, makes it so that <span
+class="math inline">[−1]</span> is the <strong>initial object</strong>
+of the category.</p>
+<p><code class="verbatim">Monoidal:</code> <span
+class="math inline"><em>Δ</em><sub>+</sub></span> is actually a monoidal
+category, unlike the ordinary simplex category, which is almost monoidal
+but doesn't have a unit for the obvious tensor product of sticking beads
+next to each other. The unit is <span class="math inline">[−1]</span>,
+which has no beads.</p>
+<p><code class="verbatim">Universal property:</code> <span
+class="math inline"><em>Δ</em><sub>+</sub></span> is the free monoidal
+category containing a monoid object (<span
+class="math inline">[0]</span> in this case). Thus monoidal functors
+<span class="math display"><em>Δ</em><sub>+</sub> → 𝒞</span> correspond
+to monoids in <span class="math inline">𝒞</span>.</p>
+<p><code class="verbatim">Operads:</code> Another way to think of the
+augmented simplex category, is that it's the same thing as the
+<strong>monoidal envelope</strong> of the associative operad</p>
+<h2 id="monoidal-envelope-of-an-operad">Monoidal envelope of an
+operad</h2>
+<p>Let <span class="math inline">𝒪</span> be a coloured operad. The
+<strong>monoidal envelope</strong> of <span class="math inline">𝒪</span>
+is the category <span class="math inline">Env(𝒪)</span> with</p>
+<p><code class="verbatim">Objects:</code> Finite ordered lists of
+colours</p>
+<p><code class="verbatim">Morphisms:</code> Tensor products of
+operations in <span class="math inline">𝒪</span></p>
+<h3 id="intuition-2">Intuition</h3>
+<p><code class="verbatim">Assoc:</code> In the case of the associative
+operad, there is a single colour, so the objects just correspond to
+ordered lists of <span class="math inline"><em>n</em></span> numbers
+(which are just totally ordered sets). And the maps are tensor products
+of products and units. This is precisely the augmented simplex category.
+<span
+class="math display">Env(Assoc) ≅ <em>Δ</em><sub>+</sub></span></p>
+<p><code class="verbatim">Quasicategories:</code> Can be thought of as
+maps <span
+class="math inline">Env(Assoc)<sup><em>o</em><em>p</em></sup> → Set</span>
+satisfying certain conditions</p>
+<p><code class="verbatim">Com:</code> If you do the exact same
+construction with the commutative operad, you get <span
+class="math inline">∞</span>-operads, instead of quasicategories! The
+envelope of the commutative operad still has totally ordered sets as
+objects, but now, you can swap all of the inputs, so the order becomes
+meaningless. This is why infinity operads are defined in terms of
+(pointed) finite sets with no order.</p>
+<p><code class="verbatim">Set maps:</code> It's absolutely fascinating
+that maps of sets are really just certain kinds of commutative monoids
+acting. If we have a map <span
+class="math inline"><em>f</em> : <em>A</em> → <em>B</em></span>, we look
+at the fibers <span
+class="math inline"><em>f</em><sup>−1</sup>(<em>b</em>)</span>. If the
+fiber contains <span class="math inline"><em>k</em></span> elements, we
+view the map as having multiplied those <span
+class="math inline"><em>k</em></span> elements together: <span
+class="math inline"><em>μ</em><sub><em>k</em></sub></span>. In
+particular, the unhit elements in <span
+class="math inline"><em>B</em></span> are mapped into by the unit <span
+class="math inline"><em>η</em>.</span></p>
+<p><code class="verbatim">Inert:</code> Inert morphisms are the
+surjections in <span
+class="math inline">Env(Com)<sup><em>o</em><em>p</em></sup></span> which
+are injections on the elements not sent to the marked point</p>
+<p><code class="verbatim">Active:</code> Active morphisms are those maps
+that send the basepoint to the basepoint.</p>
+<h2 id="cosimplicial-object">Cosimplicial object</h2>
+<p>A cosimplicial object in a category <span
+class="math inline">𝒞</span> is a functor <span
+class="math display"><em>F</em> : <em>Δ</em> → 𝒞</span></p>
+<h3 id="intuition-3">Intuition</h3>
+<p><code class="verbatim">Objects:</code> <span
+class="math inline"><em>F</em><sub><em>n</em></sub></span> is an object
+in <span class="math inline">𝒞</span> that represents shapes of
+dimension <span class="math inline"><em>n</em></span>.</p>
 <h2 id="change-of-coefficients">Change of coefficients</h2>
 <h1 id="theorems">Theorems</h1>
 <h2 id="universal-coefficient-theorem">Universal coefficient
 theorem</h2>
 <h2 id="de-rhams-theorem">de Rham's Theorem</h2>
 <p><span class="math display"><em>H</em><sub>de
-Rham</sub><sup><em>k</em></sup>(<em>M</em>) ≅ <em>H</em><sub>singular</sub><sup><em>k</em></sup>(<em>M</em>;ℝ)</span></p>
+Rham</sub><sup><em>k</em></sup>(<em>M</em>) ≅ <em>H</em><sub>singular</sub><sup><em>k</em></sup>(<em>M</em>; ℝ)</span></p>
 <h2 id="poincaré-duality">Poincaré duality</h2>
 <p>Let <span class="math inline"><em>M</em></span> be a smooth, compact,
 <span class="math inline"><em>n</em></span>-dimensional manifold.
@@ -345,7 +518,7 @@ singularities, PD breaks, and we need to replace it with
 <strong>intersection homology</strong></p>
 <h2 id="eilenberg-maclane-spaces">Eilenberg-MacLane spaces</h2>
 <p><span
-class="math display"><em>H</em><sub>group</sub><sup><em>k</em></sup>(<em>G</em>) ≅ <em>H</em><sub>singular</sub><sup><em>k</em></sup>(<em>K</em>(<em>G</em>,1))</span></p>
+class="math display"><em>H</em><sub>group</sub><sup><em>k</em></sup>(<em>G</em>) ≅ <em>H</em><sub>singular</sub><sup><em>k</em></sup>(<em>K</em>(<em>G</em>, 1))</span></p>
 <h1 id="examples">Examples</h1>
 <h2 id="simplicial">Simplicial</h2>
 <p><code class="verbatim">Probes:</code> Simplices. We perform a
