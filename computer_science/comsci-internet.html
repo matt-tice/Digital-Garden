@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -173,5 +177,78 @@
 <p>The <strong>World Wide Web</strong> is the collection of information
 connected by the <strong>internet</strong> (a collection of computers
 throughout the world)</p>
+<h1 id="isp">ISP</h1>
+<p>An Internet Service Provider</p>
+<p><code class="verbatim">Cables:</code> Your router connects to a
+specific ISP via come kind of cable (fiber-optic, coaxial, etc). The
+ISPs and data centers are then linked together with enormous fiber-optic
+cables underground and laid along the ocean floor.</p>
+<h1 id="ip-address">IP address</h1>
+<p>Every device connected to the internet gets an IP address</p>
+<p><code class="verbatim">DNS:</code> (Domain Name System) Translates a
+domain name like <em>abc.com</em> into the corresponding IP address</p>
+<p>Whenever you access something on the internet, the data is sent to
+you in packets which contain a label of the sender's and destination's
+IP.</p>
+<p><code class="verbatim">Searching:</code> When you look something up
+on Google, say, your device sends a request through the router, down the
+ISP, to a nearby Google data center. Google's servers then send the
+results page back down the same pipeline to you</p>
+<p><code class="verbatim">ISP:</code> Your ISP loans you a temporary
+dynamic IP address from a shared pool. If you unplug your router for a
+while, when you plug it back in and it reconnects, your ISP will give
+you a new address from the pool.</p>
+<p><code class="verbatim">CGNAT:</code></p>
+<p><code class="verbatim">Airplane mode:</code> Turning on airplane mode
+will disconnect your phone from the cell tower. Then when you reconnect,
+you'll get a new IP from the CGNAT pool</p>
+<p><code class="verbatim">Changing:</code></p>
+<h1 id="data-centers">Data centers</h1>
+<p><code class="verbatim">Anycast:</code> Instead of having a single
+datacenter in one location, Google has a bunch of data centers and the
+Anycast protocol directs your packets to the closest one that contains
+what you want.</p>
+<p><code class="verbatim">PoP:</code> (Point of Presence) These are
+smaller data centers that handle the slower parts of networking: like
+establishing a secure connection. They also cache results for the most
+common searches (like youtube or weather), so those things open
+faster</p>
+<p><code class="verbatim">Core data centers:</code> Anything
+hyperspecific or rare will need to get sent out to a further data
+center. It gets sent through Google's private fiber-optic network to a
+core regional data center, which holds the full search index.</p>
+<h1 id="natural-monopoly">Natural monopoly</h1>
+<p>Because you have to use an ISP to access the internet, this creates a
+natural monopoly — in order to create an alternative to the current
+ISPs, you'd need to have billions just to run the underground cables
+through cities to get them connected to servers</p>
+<p><code class="verbatim">Net neutrality:</code> These laws forbid ISPs
+from blocking, throttling, or charging extra for access to specific
+websites</p>
+<h2 id="canada">Canada</h2>
+<p><code class="verbatim">Whole-sale:</code> Cool thing about Canada
+(and parts of Europe) is that companies that own the physical
+underground cables are legally forced to rent access to smaller
+independent ISPs at wholesale rates — basically Canada legally forces
+ISPs to create competition for themselves. <strong>Except</strong> — not
+very cool, because it doesn't actually work.</p>
+<p><code class="verbatim">2019:</code> In 2019 the CRTC (Canadian
+Radio-television and Telecommunications Commission) slashed wholesale
+rates to generate more competition. The telecom giants immediately went
+to court to fight this</p>
+<p><code class="verbatim">2021:</code> The CRTC backpedals and
+reinstates the 2016 pricing, This forced independent ISPs to hike prices
+and cancel planned expansion</p>
+<p><code class="verbatim">Fiber optic:</code> Until 2029, newly built
+fibre networks are given exclusive use to the big companies that built
+them; they aren't rented out to competition</p>
+<p><code class="verbatim">Margin squeeze:</code> Independent ISPs have
+to pay a fixed monthly access fee, plus bandwidth capacity charges; this
+can run $70/month before adding traffic and staff costs, when the larger
+companies are able to charge $55/month (because they're collecting money
+from the independents who want to use their cables, so they can afford
+to charge less)</p>
+<p><code class="verbatim">Consolidation:</code> When the smaller ISPs
+run out of money, the larger ones just buy them up.</p>
 </body>
 </html>

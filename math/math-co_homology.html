@@ -380,7 +380,8 @@ class="math inline"><em>f</em>(3) = 4</span>. This looks like the map
 class="math inline"><em>η</em> ⊗ 1 ⊗ <em>η</em> ⊗ <em>μ</em> ⊗ 1</span></p>
 <p><code class="verbatim">Generators:</code> The morphisms are generated
 by the face and degeneracy maps</p>
-<p><code class="verbatim">Face:</code> <span
+<p><code class="verbatim">Face:</code> For <span
+class="math inline">0 ≤ <em>i</em> ≤ <em>n</em> − 1</span> <span
 class="math inline"><em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup> : [<em>n</em> − 1] → [<em>n</em>]</span>
 maps <span class="math inline">{0 &lt; … &lt; <em>n</em>}</span> to
 <span
@@ -393,6 +394,26 @@ class="math inline"><em>i</em></span> from the set. It corresponds to
 class="math inline"><em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup> = 1<sup>⊗<em>i</em> − 1</sup> ⊗ <em>η</em> ⊗ 1<sup><em>n</em> − <em>i</em></sup></span></p>
 <p>Because of this, I might denote the face map by <span
 class="math inline"><em>η</em><sub><em>i</em></sub><sup><em>n</em></sup> : [<em>n</em> − 1] → [<em>n</em>]</span></p>
+<p><span
+class="math inline"><em>η</em><sub><em>i</em></sub><em>η</em><sub><em>j</em></sub> = <em>η</em><sub><em>j</em> − 1</sub><em>η</em><sub><em>i</em></sub></span>
+when <span class="math inline"><em>i</em> ≤ <em>j</em> − 1</span></p>
+<p>On the left hand side this says that we remove <span
+class="math inline"><em>j</em></span> and then remove <span
+class="math inline"><em>i</em></span>. Since <span
+class="math inline"><em>i</em> ≤ <em>j</em> − 1</span>, if we remove
+<span class="math inline"><em>j</em></span>, it doesn't impact any of
+the lower things. So we end up with <span
+class="math inline">(0…<em>i</em> − 1)(<em>i</em> + 1…<em>j</em> − 1)(<em>j</em> + 1…<em>n</em>)</span>.</p>
+<p>On the right hand side we first remove <span
+class="math inline"><em>i</em></span>, then remove <span
+class="math inline"><em>j</em> − 1</span>. But since we removed
+something smaller than <span class="math inline"><em>j</em></span>, we
+have to be mindful of how it shifts everything above <span
+class="math inline"><em>i</em></span> down by one. So to hit the <span
+class="math inline"><em>j</em><em>t</em><em>h</em></span> element of the
+original string we really need to <span
+class="math inline">(<em>j</em> − 1)<em>t</em><em>h</em></span> of the
+shifted string.</p>
 <p><code class="verbatim">Degeneracy:</code> <span
 class="math inline"><em>σ</em><sub><em>i</em></sub><sup><em>n</em> − 1</sup> : [<em>n</em>] → [<em>n</em> − 1]</span>
 maps <span class="math inline">{0 &lt; … &lt; <em>n</em>}</span> to
@@ -470,8 +491,8 @@ construction with the commutative operad, you get <span
 class="math inline">∞</span>-operads, instead of quasicategories! The
 envelope of the commutative operad still has totally ordered sets as
 objects, but now, you can swap all of the inputs, so the order becomes
-meaningless. This is why infinity operads are defined in terms of
-(pointed) finite sets with no order.</p>
+meaningless. This is why infinity operads are defined in terms of finite
+sets, with no order.</p>
 <p><code class="verbatim">Set maps:</code> It's absolutely fascinating
 that maps of sets are really just certain kinds of commutative monoids
 acting. If we have a map <span
@@ -485,12 +506,6 @@ class="math inline"><em>μ</em><sub><em>k</em></sub></span>. In
 particular, the unhit elements in <span
 class="math inline"><em>B</em></span> are mapped into by the unit <span
 class="math inline"><em>η</em>.</span></p>
-<p><code class="verbatim">Inert:</code> Inert morphisms are the
-surjections in <span
-class="math inline">Env(Com)<sup><em>o</em><em>p</em></sup></span> which
-are injections on the elements not sent to the marked point</p>
-<p><code class="verbatim">Active:</code> Active morphisms are those maps
-that send the basepoint to the basepoint.</p>
 <h2 id="cosimplicial-object">Cosimplicial object</h2>
 <p>A cosimplicial object in a category <span
 class="math inline">𝒞</span> is a functor <span
@@ -500,6 +515,61 @@ class="math display"><em>F</em> : <em>Δ</em> → 𝒞</span></p>
 class="math inline"><em>F</em><sub><em>n</em></sub></span> is an object
 in <span class="math inline">𝒞</span> that represents shapes of
 dimension <span class="math inline"><em>n</em></span>.</p>
+<p><code class="verbatim">Morphisms:</code> The face maps become maps
+<span
+class="math inline"><em>F</em>(<em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup>) : <em>F</em><sub><em>n</em> − 1</sub> → <em>F</em><sub><em>n</em></sub></span></p>
+<p><code class="verbatim">Differential:</code> We then define a cochain
+map by</p>
+<p><span class="math display">$$
+d = \sum_{i=0}^{n-1} (-1)^{i} F(\delta^{n}_{i})
+$$</span></p>
+<p>Since <span class="math inline"><em>F</em></span> is a functor, we
+have <span
+class="math inline"><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>) = <em>F</em>(<em>δ</em><sub><em>j</em> − 1</sub>)<em>F</em>(<em>δ</em><sub><em>i</em></sub>)</span>
+for all <span class="math inline"><em>i</em> &lt; <em>j</em></span>.</p>
+<p>Now <span
+class="math inline"><em>d</em><sup>2</sup> = ∑<sub><em>i</em><em>j</em></sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>i</em></sub><sup><em>n</em></sup>)<em>F</em>(<em>δ</em><sub><em>j</em></sub><sup><em>n</em> + 1</sup>)</span>.
+We break this into three sums, depending on which of <span
+class="math inline"><em>i</em>, <em>j</em></span> is bigger:</p>
+<p><span
+class="math inline">∑<sub>0 ≤ <em>i</em> &lt; <em>j</em> ≤ <em>n</em></sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>) + ∑<sub>0 ≤ <em>j</em> ≤ <em>i</em> ≤ <em>n</em> − 1</sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>)</span></p>
+<p><span
+class="math inline">∑<sub>0 ≤ <em>i</em> &lt; <em>j</em> ≤ <em>n</em></sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>j</em> − 1</sub>)<em>F</em>(<em>δ</em><sub><em>i</em></sub>) + ∑<sub>0 ≤ <em>j</em> ≤ <em>i</em> ≤ <em>n</em> − 1</sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>)</span></p>
+<p>Now in the first term, we swap the roles of <span
+class="math inline"><em>i</em></span> and <span
+class="math inline"><em>j</em></span>. Since <span
+class="math inline">0 ≤ <em>i</em> &lt; <em>j</em> ≤ <em>n</em></span>,
+if we write <span
+class="math inline"><em>i</em><sup>′</sup> = <em>j</em> − 1</span> and
+<span class="math inline"><em>j</em><sup>′</sup> = <em>i</em></span>, we
+get <span
+class="math inline">0 ≤ <em>j</em><sup>′</sup> &lt; <em>i</em><sup>′</sup> + 1 ≤ <em>n</em></span>.
+We can write that a bit cleaner as <span
+class="math inline">0 ≤ <em>j</em><sup>′</sup> ≤ <em>i</em><sup>′</sup> ≤ <em>n</em> − 1</span>.
+So we get</p>
+<p><span
+class="math inline">∑<sub>0 ≤ <em>j</em> ≤ <em>i</em> ≤ <em>n</em> − 1</sub>(−1)<sup><em>i</em> + <em>j</em> + 1</sup><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>) + ∑<sub>0 ≤ <em>j</em> ≤ <em>i</em> ≤ <em>n</em> − 1</sub>(−1)<sup><em>i</em> + <em>j</em></sup><em>F</em>(<em>δ</em><sub><em>i</em></sub>)<em>F</em>(<em>δ</em><sub><em>j</em></sub>)</span></p>
+<p>And this is just <strong>zero.</strong></p>
+<p>Thus we have <span
+class="math inline"><em>d</em><sup>2</sup> = 0</span>.</p>
+<p><code class="verbatim">Chain complex:</code> We view <span
+class="math inline"><em>F</em><sub>•</sub> = (<em>F</em><sub><em>n</em></sub>)</span>
+as a cochain complex in <span class="math inline">𝒞</span> with the map
+<span class="math inline"><em>d</em>.</span> Often we take <span
+class="math inline">𝒞</span> to be a modules and each <span
+class="math inline"><em>F</em><sub><em>n</em></sub></span> is some free
+module over a set.</p>
+<p>So every cosimplicial object has the data of a cochain complex built
+into it!</p>
+<p>Similarly, if you take <strong>simplicial objects</strong> (presheafs
+<span
+class="math inline"><em>F</em> : <em>Δ</em><sup><em>o</em><em>p</em></sup> → 𝒞</span>),
+you get a <strong>chain complex.</strong></p>
+<p><code class="verbatim">Dualizing:</code> If you start with a
+cosimplicial object, we can then take <span
+class="math inline">Hom(−, <em>A</em>)</span> (which is a presheaf) for
+any fixed object <span class="math inline"><em>A</em></span>, to reverse
+everything and get a <strong>homology theory</strong></p>
 <h2 id="change-of-coefficients">Change of coefficients</h2>
 <h1 id="theorems">Theorems</h1>
 <h2 id="universal-coefficient-theorem">Universal coefficient
@@ -520,6 +590,53 @@ singularities, PD breaks, and we need to replace it with
 <p><span
 class="math display"><em>H</em><sub>group</sub><sup><em>k</em></sup>(<em>G</em>) ≅ <em>H</em><sub>singular</sub><sup><em>k</em></sup>(<em>K</em>(<em>G</em>, 1))</span></p>
 <h1 id="examples">Examples</h1>
+<h2 id="clique-flag-homology">Clique (flag) homology</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a finite
+undirected graph. We <strong>order its vertices</strong></p>
+<p>Its clique complex <span
+class="math inline"><em>X</em>(<em>G</em>)</span> is generated by the
+complete subgraphs: Take <span
+class="math inline"><em>F</em><sub><em>n</em></sub></span> to be the set
+of all complete subgraphs of <span class="math inline"><em>G</em></span>
+with <span class="math inline"><em>n</em> + 1</span> vertices.</p>
+<p>Then the clique complex is achieved by taking the free abelian
+groups, modules, etc. on the <span
+class="math inline"><em>F</em><sub><em>n</em></sub></span>.</p>
+<p><code class="verbatim">Face maps:</code> <span
+class="math inline"><em>d</em><sub><em>k</em></sub> : <em>C</em><sub><em>k</em></sub> → <em>C</em><sub><em>k</em> − 1</sub></span>
+deletes the <span
+class="math inline"><em>k</em><em>t</em><em>h</em></span> vertex.</p>
+<h2 id="path-homology">Path homology</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a directd
+graph.</p>
+<p><code class="verbatim">Objects:</code> Let <span
+class="math inline"><em>C</em><sub><em>n</em></sub></span> be generated
+by all sequences of <span class="math inline"><em>n</em></span> vertices
+(not necessarily connected by edges)</p>
+<p><code class="verbatim">Face maps:</code> <span
+class="math inline"><em>d</em><sub><em>k</em></sub> : <em>C</em><sub><em>k</em></sub> → <em>C</em><sub><em>k</em> − 1</sub></span>
+deletes the <span
+class="math inline"><em>k</em><em>t</em><em>h</em></span> vertex.</p>
+<p><code class="verbatim">Modification:</code> We then restrict to a
+certain subcomplex — we let <span
+class="math inline"><em>A</em><sub><em>n</em></sub></span> be generated
+by the set of <span class="math inline"><em>n</em></span>-sequences of
+connected vertices. We then let <span
+class="math inline"><em>Ω</em><sub><em>n</em></sub> = {<em>c</em> ∈ <em>A</em><sub><em>n</em></sub> ∣ <em>d</em><em>c</em> ∈ <em>A</em><sub><em>n</em> − 1</sub>}</span>.
+This is a subcomplex that picks out the actual paths</p>
+<p><code class="verbatim">Note:</code> We didn't just start with <span
+class="math inline"><em>A</em><sub><em>n</em></sub></span> because it's
+easier to check that <span
+class="math inline"><em>C</em><sub><em>n</em></sub></span> gives an
+actual functor (since it's basically the same structure as <span
+class="math inline"><em>Δ</em><sup><em>n</em></sup></span>).</p>
+<h2 id="box-homology">Box homology</h2>
+<p><code class="verbatim">Objects:</code> <span
+class="math inline"><em>F</em><sub><em>n</em></sub></span> is generated
+by the complete bipartite graphs</p>
+<p><code class="verbatim">Face maps:</code></p>
+<h2 id="incidence-graph-homology">Incidence graph homology</h2>
+<p>Let <span class="math inline"><em>G</em></span> be a graph</p>
 <h2 id="simplicial">Simplicial</h2>
 <p><code class="verbatim">Probes:</code> Simplices. We perform a
 triangulation of our space</p>
