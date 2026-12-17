@@ -2,7 +2,7 @@
 :ID:       b9625aab-3898-4414-88fe-1385c4d9e352
 :END:
 #+title: internet
-#+filetags: Computer Science
+#+filetags: :comsci:
 
 * References
 
@@ -11,4 +11,56 @@
 * Summary
 
 The *World Wide Web* is the collection of information connected by the *internet* (a collection of computers throughout the world)
+
+* ISP
+
+An Internet Service Provider
+
+=Cables:= Your router connects to a specific ISP via come kind of cable (fiber-optic, coaxial, etc). The ISPs and data centers are then linked together with enormous fiber-optic cables underground and laid along the ocean floor. 
+
+* IP address
+
+Every device connected to the internet gets an IP address
+
+=DNS:= (Domain Name System) Translates a domain name like /abc.com/ into the corresponding IP address
+
+Whenever you access something on the internet, the data is sent to you in packets which contain a label of the sender's and destination's IP.
+
+=Searching:= When you look something up on Google, say, your device sends a request through the router, down the ISP, to a nearby Google data center. Google's servers then send the results page back down the same pipeline to you 
+
+=ISP:= Your ISP loans you a temporary dynamic IP address from a shared pool. If you unplug your router for a while, when you plug it back in and it reconnects, your ISP will give you a new address from the pool.
+
+=CGNAT:= 
+
+=Airplane mode:= Turning on airplane mode will disconnect your phone from the cell tower. Then when you reconnect, you'll get a new IP from the CGNAT pool
+
+=Changing:= 
+
+* Data centers
+
+=Anycast:= Instead of having a single datacenter in one location, Google has a bunch of data centers and the Anycast protocol directs your packets to the closest one that contains what you want. 
+
+=PoP:= (Point of Presence) These are smaller data centers that handle the slower parts of networking: like establishing a secure connection. They also cache results for the most common searches (like youtube or weather), so those things open faster
+
+=Core data centers:= Anything hyperspecific or rare will need to get sent out to a further data center. It gets sent through Google's private fiber-optic network to a core regional data center, which holds the full search index.
+
+* Natural monopoly
+
+Because you have to use an ISP to access the internet, this creates a natural monopoly --- in order to create an alternative to the current ISPs, you'd need to have billions just to run the underground cables through cities to get them connected to servers
+
+=Net neutrality:= These laws forbid ISPs from blocking, throttling, or charging extra for access to specific websites
+
+** Canada
+
+=Whole-sale:= Cool thing about Canada (and parts of Europe) is that companies that own the physical underground cables are legally forced to rent access to smaller independent ISPs at wholesale rates --- basically Canada legally forces ISPs to create competition for themselves. *Except* --- not very cool, because it doesn't actually work.
+
+=2019:= In 2019 the CRTC (Canadian Radio-television and Telecommunications Commission) slashed wholesale rates to generate more competition. The telecom giants immediately went to court to fight this 
+
+=2021:= The CRTC backpedals and reinstates the 2016 pricing, This forced independent ISPs to hike prices and cancel planned expansion
+
+=Fiber optic:= Until 2029, newly built fibre networks are given exclusive use to the big companies that built them; they aren't rented out to competition
+
+=Margin squeeze:= Independent ISPs have to pay a fixed monthly access fee, plus bandwidth capacity charges; this can run $70/month before adding traffic and staff costs, when the larger companies are able to charge $55/month (because they're collecting money from the independents who want to use their cables, so they can afford to charge less)
+
+=Consolidation:= When the smaller ISPs run out of money, the larger ones just buy them up.
 
