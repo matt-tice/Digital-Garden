@@ -10,15 +10,126 @@
 
 * Summary
 
-* Gaze aversion
+* Schemas
+
+Around nine or 10 months, babies start using *schemas*, which are repeated behaviours used to investigate the world. For example, they might drop an object repeatedly (like a spoon or toy from the top of a high chair) in order to study gravity and cause-and-effect
+
+=Fluid:= Babies don't isolate one schema and then switch to a new one; typically they alternate between them quickly or combine them in the same activity.
+
+=Dominant:= That being said, babies will typically have one or two *dominant schemas* that take up most of their attention at a particular phase of life.
+
+** Types of Schemas
+
+=Trajectory:= Dropping a spoon off of a highchair repeatedly.
+
+=Containment:= Putting blocks inside a bin and taking them back out. Or putting a spoon into a bowl and back out
+
+=Connecting:= Stacking blocks into a tower, putting lego blocks together
+
+=Disconnecting:= Pulling apart lego blocks, knocking down towers
+
+=Enveloping:= Pulling a blanket over his head, or hiding a toy under a cloth; allows them to test object permanence
+
+=Rotation:= Spinning wheels, or turning a doorknob
+
+=Transporting:= Carrying a toy or book from the living room to the hallway. It helps them learn about spatial relationships
+
+=Trajectory and Rotation:= Rolling a car or ball across the floor
+
+=Transporting and Containment:= Filling a basin with spoons and carrying it across the room
+
+=Connecting and Disconnecting:= Stacking cups and knocking them down
+
+
+* Latency
+
+Baby's process information slower than adults. So you'll notice that when you do something, it might take them a few seconds to react to it. 
+
+* Emotional regulation
+
+=Crying:= Contrary to popular belief, babies give you a lot of cues before they start crying; they don't just cry out of nowhere. Crying is actually they're last resort.
+
+** Yellow-light
+
+*** Gaze aversion
 
 When a baby turns away from you, it's a way to *calm their brain down* 
 
-Faces are incredibly *data-intensive*, especially when you include things like talking. 
+Faces are incredibly *data-intensive*, especially when you include things like talking. By facing away from someone, it lowers the amount of processing the baby has to do.
 
-* Heavy sigh
+*** Blank stare
+
+Smiling and laughing require more energy; specifically *motor energy*. A blank face is the natural baseline face, and so it will show up, for example when a baby is deep in thought and using all of their energy to try to decode what's going on
+
+But it can also be a way of relaxing and regulating their nervous system --- keeping their face neutral *lowers their heart rate*
+
+*** Stillness
+
+A baby can actually just start *zoning out*, to reduce the stimulus on its overwhelmed nervous system. They'll stop babbling back to you, and even stop playing
+
+*** Self-soothing
+
+This is things like sucking on their fingers, rubbing eyes or ears, or grabbing at their own clothes or hair
+
+*** Heavy sigh
 
 When babies get excited, their breathing turns shallow. A deep sigh is often a way for them to reset their body. 
+
+** Orange-light
+
+*** Jerky movement
+
+A stressed baby will start to move in a more sharp, stiff, or twitchy way --- they'll wave their arms, kick rapidly, or clench their fists
+
+*** Pulling away
+
+They'll push away from whoever is holding them, stiffen their back, or reach towards their mom or other comforting person
+
+*** Frustration
+
+Becoming annoyed by things that they normally like
+
+It can also involve burying their face in their mom or other caregiver
+
+*** Glitching
+
+A baby's overloaded nervous system will sometimes start doing things like causing them to sneeze, hiccup, or yawn (even if they just slept)
+
+** Red-light
+
+*** Crying
+
+
+* Secure-Attachment
+
+There are a lot of things babies will start to do as they get more comfortable with you
+
+** Refueling
+
+Babies like to explore, but they don't feel comfortable going off on their own for too long. So what they'll do is start to crawl around the room, but then periodically crawl back to you, to check in. 
+
+This will usually involve them placing a hand on your knee or leaning against you for a second, and then turning around and heading off again. This is called *emotional refueling* 
+
+** Declarative showing
+
+Around *10 to 12 months* babies still don't know how to share finite items. But they do like to *share experiences* --- they'll hold up a toy or random object in front of you while making eye contact; but if you try to take the object, they'll pull it away.
+
+They don't want you to take the object away from them, they just want to share the moment of looking at it with you! [so adorable!]
+
+** Social referencing
+
+Whenever something unexpected happens, babies will look to someone they trust to determine how to react. 
+
+** Reunion
+
+When you leave a room and come back, a securely attached baby might not come crawling over to you, but their posture might visibly change: they might relax, let out a breath, or smile at you before continuing to do whatever they're doing.
+
+** Protest
+
+Fascinatingly, babies are often *compliant with those they don't trust* --- they'll be very stiff and won't try to upset the person they're interacting with
+
+Once they bond with you, they become willing to start to push back on you, because they know nothing bad will happen because of it. So you'll start to see them pushing your hands away, or yelling at you if you try to help them when they don't need it
+
 
 * Sudden emotional changes
 

@@ -1,0 +1,70 @@
+:PROPERTIES:
+:ID:       0f7c7899-f810-40dc-8286-30e89f129e52
+:END:
+#+title: emotions
+#+filetags: :biology:neuroscience:
+
+* References
+
+
+
+* Summary
+
+
+* Amygdala
+
+=Location:= Deep within the temporal lobe. 
+
+=Intensity tagging:= Every sensory input (a piece of music, a facial expression) passes through the amygdala. The amygdala then tags how emotionally significant, novel, rewarding, or threatening that input is
+
+=Hypothalamus:= When the amygdala flags something as important, it will send a signal to the hypothalamus, which causes the *subtle physical reaction* associated with an emotion --- changes in heart rate, blood pressure, pupil dilation, etc. But because of the specifics of this pathway, these physical changes will happen *before you are consciously aware of feeling the emotion* 
+
+* Anterior insula
+
+=Location:= Deep inside the lateral sulcus (the fold separating the frontal and temporal lobes)
+
+=Interoception:= This is the brain's sense of its internal body state, and it's controlled by the anterior insula
+
+=Posterior insula:= Receives raw signals from the vagus nerve and spinothalamic tract --- things like heartbeats, visceral temperature, gut tension, breathing rhythm.
+
+=Anterior insula:= Combines info from the posterior insula, prefrontal cortex, amygdala, and memory. This is the part of the brain that makes you *feel the emotion* 
+
+=Salience network:= Made up of the anterior insula and the dorsal anterior cingulate cortex. This moves your brain out of the [[id:ff008d9b-5b69-4214-bdbb-3cace4500dae][default mode network]] and executive control network, into *vivid, present-moment experience* 
+
+=Spindle neurons:= Located in the frontoinsular cortex. 
+
+* Dorsal anterior cingulate cortex
+
+* Corticolimbic disconnection
+
+Often associated with *chronic depersonalization* or *emotional overmodulation* 
+
+=Normally:= The amygdala and anterior insula generate a visceral emotional signal, and the PFC regulates it. The PFC is able to dampen things like heart-rate shifts, skin conductance, and gut sensations
+
+=Emotional overmodulation:= The right ventrolateral and medial prefrontal cortices become hyperactive, clamping down too much on the limbic system. Because the PFC can dampen bodily sensations, you cognitively know that you're feeling an emotion, but you have a muted somatic feeling associated with it.
+
+=Shielding:= Frontolimbic over-inhibition can develop as a way of protecting yourself from emotional overload
+
+** Chronic depersonalization
+
+** Emotional overmodulation
+
+
+* Persistent Depressive Disorder
+
+Also called *dysthymia* --- a continuous, long-term form of depression
+
+
+* Anhedonia
+
+=Pleasure:= In neuroscience there are two parts to pleasure --- wanting and enjoying. Wanting involves the ventral tegmental area and nucleus accumbens, while enjoying involves the consummatory opioid and endocannabinoid signaling
+
+=Blunting:= Chronic anhedonia causes blunted baseline domapine and reward-circuit responsiveness
+
+=Salience network:= In persistent anhedonia, this network underfires, while analytic networks are overactive. The salience network flags experiences as vivid, meaningful, and emotionally relevant
+
+* Cognitive filtering
+
+=Anterior insula:= This translates internal body signals (interoception) into subjective emotional feelings. If the PFC dominates for an extended period of time, the sensitivity of the anterior insula will drop
+
+=Chronic stress:= Can alter *cortisol rhythms* and endogenous opioid and endocannabinoid tone, producing a *constant low-arousal state* that can't modulate into deep positive or negative emotions
