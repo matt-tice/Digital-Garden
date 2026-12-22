@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -228,7 +232,7 @@ relations like AND and OR</p>
 Walter McCulloch and Walter Pitts</p>
 <ul>
 <li>models the brain using binary inputs/outputs in neurons</li>
-<li>inputs could be  ± 1 (or 0 if the neuron wasn't firing)</li>
+<li>inputs could be ±1 (or 0 if the neuron wasn't firing)</li>
 <li>each neuron had a threshold function, and if the sum of the input
 values was over the threshold, it would fire</li>
 </ul>
@@ -279,7 +283,7 @@ eventually converge to them</li>
 </ul></li>
 </ul>
 <p>The point of this model was that you could use it to train the
-network to produce <em>any output</em> not just  ± 1</p>
+network to produce <em>any output</em> not just ±1</p>
 <h3 id="section-4">1969</h3>
 <p><em>Perceptrons</em>, Minsky and Papert</p>
 <ul>

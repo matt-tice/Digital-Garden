@@ -261,6 +261,37 @@ class="math inline">𝒞</span> be <span
 class="math inline">𝒱</span>-enriched and small.</p>
 <h2 id="enriched-coends">Enriched coends</h2>
 <h1 id="theorems">Theorems</h1>
+<h2 id="free-cocompletion">Free cocompletion</h2>
+<p>For any cocomplete <span class="math inline">𝒟</span> tensored over
+<span class="math inline">𝒱</span>, and any functor <span
+class="math inline"><em>F</em> : 𝒞 → 𝒟</span> there is a unique up to
+isomorphism weighted-colimit-preserving functor <span
+class="math inline"><em>F̂</em> : Pshf(𝒞) → 𝒟</span> such that <span
+class="math display"><em>F̂</em>(𝒞(−, <em>X</em>)) = <em>F</em>(<em>X</em>)</span></p>
+<h3 id="proof">Proof</h3>
+<p>Let <span
+class="math inline"><em>G</em> : 𝒞<sup><em>o</em><em>p</em></sup> → 𝒱</span>
+be a presheaf. Then we have <span
+class="math inline"><em>G</em> ≅ ∫<sup><em>C</em></sup><em>G</em>(<em>C</em>) ⊗ 𝒞(−, <em>C</em>)</span>
+where <span class="math inline">⊗</span> is the copower on <span
+class="math inline">Pshf(𝒞)</span>, which is just computed pointwise:
+<span
+class="math inline">(<em>V</em> ⊗ 𝒞(−, <em>C</em>))[<em>A</em>] = <em>V</em> ⊗ 𝒞(<em>A</em>, <em>C</em>)</span>.</p>
+<p>Now since <span class="math inline"><em>F̂</em></span> is supposed to
+be colimit-preserving, we must have <span
+class="math inline"><em>F̂</em>[<em>G</em>] ≅ <em>F̂</em>(∫<sup><em>C</em></sup><em>G</em>(<em>C</em>) ⊗ 𝒞(−, <em>C</em>)) ≅ ∫<sup><em>C</em></sup><em>F̂</em>(<em>G</em>(<em>C</em>) ⊗ 𝒞(−, <em>C</em>))</span></p>
+<p>Being weighted-colimit-preserving means that you also have to
+preserve the copowers, so we get <span
+class="math inline"> ≅ ∫<sup><em>C</em></sup><em>G</em>(<em>C</em>) ⊗ <em>F̂</em>(𝒞(−, <em>C</em>))</span></p>
+<p>Finally, by assumption, we have <span
+class="math inline"><em>F̂</em>(𝒞(−, <em>C</em>)) = <em>F</em>(<em>C</em>)</span>.
+Thus</p>
+<p><span
+class="math display"><em>F̂</em>[<em>G</em>] ≅ ∫<sup><em>C</em></sup><em>G</em>(<em>C</em>) ⊗ <em>F</em>(<em>C</em>)</span>
+where <span class="math inline">⊗</span> is the copower</p>
+<p>So if there is such an extension, it must satisfy the above formula.
+And since <span class="math inline">𝒟</span> is cocomplete and
+copowered, the above formula works.</p>
 <h2 id="enriched-natural-transformations">Enriched natural
 transformations</h2>
 <p>Let <span class="math inline">𝒱</span> be a <strong>closed</strong>
@@ -307,7 +338,7 @@ class="math inline">∫<sub><em>X</em></sub>Hom (Hom (<em>A</em>, <em>X</e
 <h2 id="yoneda-lemma">Yoneda lemma</h2>
 <p><span
 class="math inline">Nat (Hom (<em>A</em>, −)<em>F</em>) ≅ <em>F</em>(<em>A</em>)</span></p>
-<h3 id="proof">Proof</h3>
+<h3 id="proof-1">Proof</h3>
 <p><span
 class="math inline">Nat (Hom (<em>A</em>, −)<em>F</em>) ≅ ∫<sub><em>C</em></sub>Hom (Hom (<em>A</em>, <em>C</em>), <em>F</em>(<em>C</em>)) ≅ <em>F</em>(<em>A</em>)</span></p>
 <p>In the case that <span class="math inline"><em>F</em></span> is
@@ -328,7 +359,7 @@ class="math inline">Hom (<em>X</em>, ∫<sub><em>A</em></sub><em>F</em>(<em>
 <h2 id="section"></h2>
 <p><span
 class="math inline">Nat(∫<sup><em>c</em> ∈ 𝒞</sup><em>P</em><em>c</em> × 𝒞(−, <em>c</em>), <em>Q</em>) ≅ ∫<sub><em>x</em> ∈ 𝒞</sub><strong>S</strong><strong>e</strong><strong>t</strong>(∫<sup><em>c</em> ∈ 𝒞</sup><em>P</em><em>c</em> × 𝒞(<em>x</em>, <em>c</em>), <em>Q</em><em>x</em>)</span></p>
-<h3 id="proof-1">Proof</h3>
+<h3 id="proof-2">Proof</h3>
 <p>Expressing natural transformations as an end we have <span
 class="math inline">Nat(∫<sup><em>C</em></sup><em>F</em>(<em>C</em>) ⊗ 𝒞(−, <em>C</em>)) ≅ ∫<sub><em>X</em></sub>𝒱(∫<sup><em>C</em></sup><em>F</em>(<em>C</em>) ⊗ 𝒞(<em>X</em>, <em>C</em>), <em>G</em>(<em>X</em>))</span></p>
 <p><span
@@ -403,7 +434,7 @@ class="smallcaps">ends</span></span></h2>
 class="math display">Nat(<em>F</em>, <em>G</em>) = ∫<sub><em>C</em></sub>Hom(<em>F</em>(<em>C</em>), <em>G</em>(<em>C</em>))</span></p>
 <p><code class="verbatim">Algebra:</code></p>
 <p><code class="verbatim">Geometry:</code></p>
-<h3 id="proof-2">Proof</h3>
+<h3 id="proof-3">Proof</h3>
 <p>A wedge in this case is</p>
 <h2 id="group-invariants">Group Invariants <span class="tag"
 data-tag-name="ends"><span class="smallcaps">ends</span></span></h2>

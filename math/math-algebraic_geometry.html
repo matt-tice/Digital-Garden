@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -174,6 +178,13 @@
 of gluing things together</p>
 <h2 id="classical">Classical</h2>
 <p>Studies polynomials</p>
+<h1 id="definitions">Definitions</h1>
+<h2 id="prime-spectrum-functor">Prime spectrum functor</h2>
+<p>Let <span class="math inline"><em>R</em></span> be a commutative
+ring. The spectrum <span class="math inline">Spec<em>R</em></span> is
+the set of prime ideals of <span class="math inline"><em>R</em></span>.
+For any map of rings <span
+class="math inline"><em>ϕ</em> : <em>R</em> → <em>S</em></span>,</p>
 <h1 id="local-structure">Local Structure</h1>
 <h1 id="sieves">Sieves</h1>
 <p>A sieve on an object B is a subfunctor of Mor(-,B) =
@@ -320,7 +331,7 @@ transformation</p>
 <h1 id="sheaves">Sheaves</h1>
 <p>These are ways of taking something local and turning it into
 something global</p>
-<h2 id="definitions">Definitions</h2>
+<h2 id="definitions-1">Definitions</h2>
 <p>A <strong>separated presheaf</strong> is a contravariant functor F,
 such that given any covering sieve s<sup>B</sup>, the map</p>
 <p>Hom(h<sup>B</sup>, F) → Hom(s<sup>B</sup>, F)</p>
