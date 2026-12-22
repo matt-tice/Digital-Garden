@@ -173,6 +173,8 @@ Rei
 
 Both Haruhi and Nagatoxs
 
+
+
 * Modernization
 
 ** Conformity
@@ -217,6 +219,19 @@ Shigeru Miyamoto and Satoshi Tajiri intentionally designed version-exclusive pok
 The *support conversations* 
 
 
+** Sakoku (1603 -- 1853)
+
+This Tokugawa shogunate enforced a policy of *national isolation* for over two centuries. They cut the country off from almost all foreign contact
+
+=1853:= Commodore Matthew Perry forced his way into Edo Bay with his coal-power warships, and demanded that Japan open up trade with other countries. This was a huge shock to the Japanese people, who realized that the outside world had industrialized and developed powerful military technology.
+
+=Meiji restoration:= Japan had to rapidly industrialize in order to avoid colonization
+
+*** Attack on Titan
+
+King Karl Fritz erases his people's memories and isolates them inside of the walls in order to attone for the attrocities that the Eldians had committed over the centuries.
+
+
 ** Industrialization / Westernization
 
 In both the Meiji Restoration and the Post-WW2 American occupation, Japan went through a rapid westernization process; its cultural and spiritual heritage was pushed to the background
@@ -225,6 +240,34 @@ In both the Meiji Restoration and the Post-WW2 American occupation, Japan went t
 
 The Shinra company represents the Westernization draining the /Lifestream/ (a stand in for, in particular, Shinto animism)
 
+
+*** Attack on Titan
+
+When the Scouts finally reach the ocean, they learn that their medieval society is actually surrounded by a 20th century industrial world
+
+The titan powers are rapidly becoming obsolete in the face of modernization, and the outside world fears them 
+
+This calls back to Perry's arrival in 1853
+
+*** Full Metal Alchemist
+
+In the 2003 anime, when Edward passes through the Gate of Truth, he learns that the energy powering their alchemy actually comes from the deaths of people in the real world, which is on the brink of WWII. 
+
+* History
+
+** Forgotten history
+
+In Attack on Titan, the Eldians don't know why they're inside of the walls, because their mind was wiped by their King. In One Piece the World Government hides the truth about the so-called Void Century.
+
+=Propaganda:= In post-war Japan, the children needed to grapple with the fact that they didn't really know pre-1931 japan, due to both immense wartime propaganda by Japan, and western narrative overhaul by occupying Allied forces.
+
+=Censorship:= The allied occupation instituted a lot of censorship
+
+=Textbooks:= In modern textbooks, imperial Japan's expansion and attrocities are often omitted or minimized.
+
+=Kempeitai:= The secret police of the Imperial Japanese Army. They inspired Attack on Titan's Military Police. 
+
+=Kojiki:= Even foundational shinto texts like this were commissioned by the imperial court, in order to unify competing clan histories into a single state-approved history.
 
 * Religion
 
@@ -283,6 +326,21 @@ The domain expansions
 =Sukuna:= Found in the /Nihon Shoki/ (720 AD). His name means /honoured shrine/ 
 
 ** Shinto 
+
+*** Bloodlines
+
+In series like Attack on Titan, Jujutsu Kaisen, and Naruto, there are powers associated to different bloodlines / clans. There's also this trope of there being an original source of power (Ymir or Hagoromo), from which the power that descendants have got split into different branches.
+
+=Kojiki:= A Shinto text. In it, power stems from primordial deities like Izanagi and Izanami. 
+
+=Fracture:= When Izanagi performs misogi, he splits into his three children: Amaterasu, Tsukuyomi, and Susanoo, whose descendants end up establishing earthly clans.
+
+=Kishu ruuritan:= A phrase coined by folklorist Shinobu Orikuchi, to describe the Japanese narrative trope of a protagonist of secret divine or royal blood being cast out, enduring trials among commoners and eventually awakening their birthright.
+
+**** Uji (clans)
+
+Historically Japanese society was organized around uji; each clan claimed descent from a patron deity, the *ujigami*, which granted the family its status, specialized craft, or martial authority
+
 
 *** Izanagi and Izanami
 

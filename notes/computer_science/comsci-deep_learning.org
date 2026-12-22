@@ -2,7 +2,7 @@
 :ID:       c27b78e0-4e99-46ef-9e0b-2417202ef5e1
 :END:
 #+title: deep learning
-#+filetags: Computer Science
+#+filetags: :comsci:AI:backpropagation:
 
 * References
 

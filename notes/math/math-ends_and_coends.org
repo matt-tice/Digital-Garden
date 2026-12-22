@@ -111,6 +111,37 @@ Let \( \mathcal{V}  \) be a cosmos and \( \mathcal{C}  \) be \(   \mathcal{V}\)-
 * Theorems
 
 
+** Free cocompletion
+
+For any cocomplete \( \mathcal{D}  \) tensored over \( \mathcal{V}  \), and any functor \( F: \mathcal{C} \rightarrow \mathcal{D}  \) there is a unique up to isomorphism weighted-colimit-preserving functor \( \hat{F}: \mathrm{Pshf} (\mathcal{C}) \rightarrow \mathcal{D}  \) such that 
+\[
+\hat{F} (\mathcal{C}(-, X)) = F(X)
+\]
+
+
+*** Proof
+
+Let \( G : \mathcal{C}^{op} \rightarrow \mathcal{V}  \) be a presheaf. Then we have 
+\( G \cong  \int^{C} G(C) \otimes  \mathcal{C}(-,C )   \)
+where \( \otimes   \) is the copower on \( \mathrm{Pshf} (\mathcal{C})  \), which is just computed pointwise: \( (V \otimes \mathcal{C}(-, C))[A] = V \otimes \mathcal{C}(A,C)  \).
+
+Now since \( \hat{F}  \) is supposed to be colimit-preserving, we must have 
+\( \hat{F}[G] \cong \hat{F}(\int^{C} G(C) \otimes  \mathcal{C}(-,C) ) \cong \int^{C} \hat{F} ( G(C) \otimes \mathcal{C}(-,C) )  \)
+
+Being weighted-colimit-preserving means that you also have to preserve the copowers, so we get 
+\( \cong \int^{C} G(C) \otimes \hat{F}(\mathcal{C}(-, C))  \)
+
+Finally, by assumption, we have \( \hat{F}(\mathcal{C}(-, C)) = F(C)  \). Thus
+
+\[
+\hat{F}[G] \cong \int^{C} G(C) \otimes F(C)
+\]
+where \( \otimes   \) is the copower
+
+So if there is such an extension, it must satisfy the above formula. And since \( \mathcal{D}  \) is cocomplete and copowered, the above formula works.
+
+
+
 ** Enriched natural transformations
 
 Let \( \mathcal{V}  \) be a *closed* symmetric monoidal category with all small limits and \( \mathcal{D}  \) be \( \mathcal{V}  \)-enriched and \( \mathcal{C}  \) be \(   \mathcal{V}\)-enriched and small.

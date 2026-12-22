@@ -1,0 +1,63 @@
+:PROPERTIES:
+:ID:       1cf942a7-2beb-4406-bb23-8234b23efd8b
+:END:
+#+title: foreign investment
+#+filetags: :economics:
+
+* References
+
+
+
+* Summary
+
+* Tax rates
+
+This matters after infrastructure is built in a country; once it's generating profit.
+
+
+
+* Regulation
+
+Canada has historically had a big problem with bottlenecks in the approval process. Major projects go through federal, provincial, and municipal environmental reviews that take 10+ years. The *Build Canada Strong Act* was specifically designed to circumvent this.
+
+* Market size and scale
+
+The US has around 340M consumers inside of a single integrated market. Canada has 41M consumers across a vast geography. Canada also has *interprovincial trade barriers.* 
+
+=Integrated:= 
+
+* Tariffs
+
+Historically, part of the benefit of investing in Canada, was using it as a backdoor to access US markets, through NAFTA/CUSMA. But now that the US has pulled away from these treaties, global firms have become nervous about building in Canada, if it locks them out of the US
+
+* Oligopolies
+
+Canada has *foreign-ownership restrictions* in sectors like telecom, banking, airlines, and broadcasting. 
+
+=Taxes:= Canada has high personal income rates compared to the US. This creates difficulties for companies trying to recruit top global executives and tech talent to move to Canada
+
+* Airports
+
+Carney wants to convert Canada's four largest airports from non-profits to *40 to 50 year private operating concessions* --- it aims at Pearson, Vancouver, Montreal-Trudeau, and Calgary.
+
+It's based on *Australia's leased-airport system* 
+
+It separates ownership from operations: Ottawa keeps the ownership of the land and physical infrastructure, while the private investors pay upfront to run the airports for decades.
+
+=Currently:= Canada's major airports are run by independent non-profit airport authorities, that lease the land from the federal government. All the profits are reinvested into the airport.
+
+=Leasing:= Private companies bid for long-term contracts to manage day-to-day operations, retail, and terminal upgrades. They collect revenue from airline landing fees, passenger improvement fees, and parking/retail
+
+=Pension funds:= The idea of the overhaul is to *bring domestic capital home* --- that is, Canadian pension funds already invest heavily in major airports abroad, but aren't able to invest in Canadian airports. The Canada Strong Fund would retain a minority stake, alongside equity opportunities for local Indigenous communities.
+
+=Money:= The generated cash would go to subsidizing smaller regional airports, lowering ticket prices and expanding routes.
+
+** Airlines
+
+Airlines are already private --- Air Canada was privatized in 1998, and most other airlines have always been private companies.
+
+These companies own or lease the planes, employ the pilots, and flight attendants, and set ticket prices.
+
+=Airports:= These run the runways, terminals, baggage handling, parking garages, and retail shops. They also charge airlines landing fees and passengers *Airports Improvement Fees* to pay for it all.
+
+

@@ -2,7 +2,7 @@
 :ID:       b5fe5c82-5aa2-4987-88cb-19fe83ee770c
 :END:
 #+title: machine learning
-#+filetags: Computer Science
+#+filetags: :comsci:AI:
 
 * References
 

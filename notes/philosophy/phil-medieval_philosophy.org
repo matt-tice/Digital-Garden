@@ -1,0 +1,133 @@
+:PROPERTIES:
+:ID:       194a0259-6268-4356-a64d-3167ce504bd5
+:END:
+#+title: medieval philosophy
+#+filetags: :philosophy:
+
+* References
+
+
+
+* Summary
+
+=Premise:= *fides quaerens intellectum* (faith seeking understanding). Medieval thinkers from the Christian, Jewish, and Islamic traditions attempted to use the logic of Plato and Aristotle to defend, clarify, and systematize theology.
+
+=Problem of universals:= Is a quality like being /red/, something that exists independently of those objects which possess it, or is it simply a mental label that we attach to objects?
+
+Realism says that universals actually exist out in the world. Conceptualism says they only exist in the mind. Nominalism is that they are simply labels
+
+=Faith versus reason:= What do we do when a logical deduction from Aristotle contradicts revealed scripture?
+
+The harmonic approach says that true reason and true faith cannot contradict each other. Double Truth
+
+Limits of Reason 
+
+=Divine foreknowledge and free will:= How can we have free will if God is omniscient and already knows what's going to happen?
+
+Eternalism says that God exists outside time; he sees everything all at once, but doesn't force anything
+
+* Late Antiquity
+
+
+** Plotinus (204 -- 270)
+
+He was the *founder of Neoplatonism* (which is essentially another word for the Platonism of Late Antiquity) He took the concept of the Good, and developed it into the concept of the One --- an infinite, transcendent, unified source of all reality. This concept was highly attractice to religious thinkers.
+
+*** Aristotle
+
+=Essence:= Aristotle viewed bodies (things) as being comprised of two parts: a material one, and a formal one (meaning, one that gives the body a form or shape). These two features are inseparable as they make up the body, and cannot exist independently. 
+
+=Eidos:= Artistotle's concept of form. This is the actual shape of an object
+
+Plotinus took a slightly different view: he still divided bodies into two parts --- matter (hule) and formative principle (logos) --- but for him, bodies aren't made up of matter and given form; matter is *never given a form*; it is simply the stable substrate in which forms manifest
+
+For Plotinus, forms determine the identity and characteristics of a body, but the matter doesn't change. Matter *has no qualitative or quantitative characteristics*; Plotinus considers it *non-being*, as it contains no qualities.
+
+=Logos:= A combination of formal (form-determining) characteristics that determine what a thing is. The logos is essentially the determiner of all of the qualities of an object. Of course, things in the world can change their qualities (you can rip a piece of paper in two), but those changes don't alter the underlying logos, and therefore don't alter what the object is inherently.
+
+=Perception:= The characteristics that we perceive an object possessing are not actual things that exist in the universe; they are images or likenesses of actual existing things: the Forms.
+
+=Plato:= 
+
+
+=Hypostases:= The layers of the intelligible realm --- the One, Intellect, and Soul. The One is the first cause of everything else. It is beyond thought, being, and description. Intellect is the sphere of real being, and is basically the same this as the Forms, which are also the thoughts of some universal intellect. Soul is directly responsible for the sensible realm.
+
+=Sensible realm:= This is an imperfect image of the intelligible realm. It also has levels: the top has ensouled living beings, including the *sensible cosmos*. The lower level has objects and matter-itself. These are *not intelligible* things, but they are created by the Soul. 
+
+=Humans:= Humans are part of the sensible realm, in that they have a body and a non-rational soul (which is where desire and sense-perception comes from). But they also have a *higher soul* (intellect), which connects them with the intelligible realm.
+
+** Porphyry (234 -- 305)
+
+Plotinus' student. He was something like Plato to Socrates: he edited and published the *Enneads*, the only collection of the work of Plotinus.
+
+=Isagoge:= An introduction to logic that Porphyry wrote, which became the standard textbook in Byzantium, the Arabic world, and the Latin west.
+
+=Sententiae:= Sets out Porphyry's metaphysics.
+
+=Sense versus intellect:= Like Plotinus, for Porphyry, there is a distinction between the sensible realm and the intelligible realm. 
+
+
+* Early Medieval Era (400 -- 1000)
+
+=Neoplatonism:= The dominant school of thought. Christian thinkers wanted to synthesize Plato's idea of Forms with Christian theology, in order to understand God
+
+=Ascent:= Plato had the idea that the goal of philosophy is to perfect the soul by turning it away from physical distrations, to the intellectual contemplation of the Good. This mirrored the way that theologians understood religion.
+
+=Greek:= After the fall of the Western Roman Empire, few scholars were able to read Greek. On the other hand, Plato existed in Latin translation (most notably parts of the *Timaeus*, which is about how a divine Craftsman orders the universe), along with the writings of Plotinus, Porphyry and Boethius
+
+** Augustine of Hippo (354 -- 430)
+
+The most influential philosopher of the era. For him, Plato's Forms existed *inside the mind of God*; they were ideas of the divine 
+
+=Paganism:= During Augustine's lifetime, paganism was widespread, which made him very uncomfortable, particularly as even those in his congregation also took part in pagan cultural, religious, and social traditions.
+
+=Evil:= For Augustine, evil is not an actual thing that exists in and of itself; rather, it is a *privatio boni* (a /privation/ (absence) of good ). Therefore, God didn't create evil, evil is simply the absence of God's presence.
+
+=Confessiones:= A first-person work that is ostensibly an autobiography, but is really a philosophical piece. It explores how an individual's life is made sense of through God.
+
+=De ordine:= Sets out Augustine's goal as being to know God and the soul
+
+=Contra Academicos:= Augustine wants to use Platonic philosophy to understand God, but is unwilling to use it to the extent that it conflicts with the authority of biblical revelation
+
+=De doctrina christiana:= Studies the philosophy of things (res) and signs (signa).
+
+=De trinitate:= Views the human mind as an image of the Divine Trinity. 
+
+=De civitate dei:= Happiness can be found only in the City of God, rather than in the philosophical tradition or the Roman culture. 
+
+=Philosophy:= Augustine, like the ancients, viewed the role of philosophy as pursuing happiness or salvation through thought (specifically, trying to discover the true nature of things and live accordingly). True wisdom is identical with God, for Augustine. He views Christianity as the true philosophy, and philosophers in the ancient tradition are viewed as being plagued by superbia (hubris).
+
+=Knowledge:= Augustine agrees with the Neoplatonists that knowledge of our true self entails knowledge of our divine origin
+
+*** De civitate dei
+
+=Superbia:= It is through their superbia that philosophers come to believe that happiness can be achieved through their virtue. Even those who have done a good job understanding the world for what it is (the Platonists), reject the meditation of Christ and follow pagan traditions.
+
+
+
+
+** Boethius  (480 - 524)
+
+* Islamic and Jewish Golden Age (800 -- 1200)
+
+=Aristotle:= Unlike in Europe, the Islamic world had access to a plethora of Greek texts. They preserved, translated and expanded upon Aristotle in particular.
+
+** Ibn Sina
+
+** Ibn Rushd
+
+** Al- Ghazali
+
+** Maimonides
+
+* High Scholasticism (1100 -- 1400)
+
+=Aristotle:= The works of Aristotle became translated from Arabic and Greek into Latin. At the same time universities emerged in Europe
+
+=Disputatio:= 
+
+** Thomas Aquinas
+
+** John Duns Scotus
+
+** William of Ockham

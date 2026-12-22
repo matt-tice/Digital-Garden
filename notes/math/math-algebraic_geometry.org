@@ -18,6 +18,14 @@ Studies polynomials
 
 
 
+* Definitions
+
+** Prime spectrum functor
+
+Let \( R  \) be a commutative ring. The spectrum \( \mathrm{Spec} R  \) is the set of prime ideals of \( R  \). For any map of rings \( \phi : R \rightarrow S  \), 
+
+
+
 * Local Structure
 
 * Sieves

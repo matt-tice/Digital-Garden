@@ -1,0 +1,105 @@
+:PROPERTIES:
+:ID:       b5acb429-997a-4911-b00e-3948f1fd4815
+:END:
+#+title: spectrum of a ring
+#+filetags: :math:alg_geo:
+
+* References
+
+
+
+* Summary
+
+
+* Definitions
+
+** Yoneda lemma
+
+Let \( F  \) be covariant. Then \( \int^{A} \mathrm{Hom}(A, X) \otimes F(A) \cong F(X)  \) and \( \int_{A} [\mathcal{C}(X,A), F(A)]_{\mathcal{V}} \cong F(X)  \)
+If \( F  \) is contravariant, then \( \int_{A} [\mathrm{Hom}(A,X), F(A)]_{\mathcal{V}} \cong F(X)  \) and \( \int^{A} \mathrm{Hom}(X,A) \otimes F(A) \cong F(X)  \)
+
+** Restricted Yoneda embedding
+
+Let \( F: \mathcal{C} \rightarrow \mathcal{D}  \) be a functor. The restricted Yoneda embedding (also called the *nerve*) \( \mathcal{N}_{F} : \mathcal{D} \rightarrow \mathrm{Psh}(\mathcal{C})  \) is the composition 
+ \( \mathcal{D} \rightarrow \mathrm{Psh}(\mathcal{D}) \rightarrow \mathrm{Psh}( \mathcal{C})  \)
+where the first map is the Yoneda embedding \( D \rightarrow \mathrm{Hom}(-, D)  \) and the second is precomposition by \( F  \), so we have 
+\( D \rightarrow \mathrm{Hom}(F(-), D)  \).
+
+=Dense:= A functor is called *dense* if the restricted Yoneda embedding is fully faithful
+
+*** Intuition
+
+=Realization:= When \( \mathcal{D}  \) is cocomplete and \( \mathcal{C}  \) is small, there is a left adjoint to the nerve, called the *realization* 
+
+=Homotopy:= In the case that we have the standard simplex \( \Delta^{op} \rightarrow \mathrm{Top}  \), the realization is the *geometric realization*. Similarly, if you replace \( \mathrm{Top}  \) by an arbitrary category \( \mathcal{C}  \), the nerve becomes the actual nerve of the category, and the realization is the *homotopy category.* 
+
+=Algebraic geometry:= If we take the functor from affine schemes to locally ringed spaces given by inclusion, the nerve is the *functor of points* and the realization is *gluing to get locally ringed spaces* 
+
+=Density:= The Yoneda embedding is always fully faithful. But the restricted version (the nerve) is in general not; to be fully faithful (dense) means that the nerve has the same data as the category \( \mathcal{D}  \) itself.
+
+** Prime Spectrum of a Ring
+
+Let \( R  \) be a commutative ring. The spectrum \( \mathrm{Spec} R  \) is the set of prime ideals of \( R  \). For any map of rings \( \phi : R \rightarrow S  \), \( \mathrm{Spec} (\phi) : \mathrm{Spec} S \rightarrow \mathrm{Spec} R  \) by
+\( \mathrm{Spec}(\phi )[P] = \phi^{-1} (P)  \)
+for all \( P \in \mathrm{Spec S}  \).
+
+*** Intuition
+
+The spectrum is a presheaf \( \mathrm{Spec} : \mathrm{CRing}^{op} \rightarrow \mathrm{Set}  \). When we look at *representable presheafs* \( \mathrm{Hom}(-,R)  \), these are individual spaces. 
+
+=Yoneda:= By the [[id:dc299af7-5db3-44a3-a66f-e4be459a5cde][yoneda lemma]], we have that \( \mathrm{Hom}_{CRing} (R,-)  \)
+
+\( \mathrm{Hom}_{AffSch}(-, \mathrm{Spec} R)  \)
+
+=Spectrum:= The actual functor \( \mathrm{Spec}  \) is *not representable;* it's 
+a *classifying presheaf* --- it behaves like a moduli space.
+
+** Zariski topology
+
+** Affine scheme
+
+
+
+** Schemes
+
+A scheme (in the functor of points language) is a functor \( \mathrm{AffSch}^{op} \rightarrow \mathrm{Set}  \)
+
+*** 
+We want to glue affine schemes together using sheaves. If we apply the yoneda lemma, we have 
+\[
+F \cong  \int^{A} \mathrm{Hom}(-, A) \otimes F(A)
+\]
+where \( A  \) are affine schemes.
+
+This says that a general scheme \( F  \) is built from gluing together affine schemes \( \mathrm{Hom}(-,A)  \)
+
+\[
+F \cong \int^{U \in  \mathrm{AffSch}/F} \mathrm{CRing}( \mathcal{O}(U), -)
+\]
+
+** Quasi-coherent sheaves
+
+Let \( X  \) be a stack. The category of quasi-coherent sheaves of \( X  \) is an end of categories
+\[
+\int_{\mathrm{Spec} (R) \rightarrow X} \mathrm{RMod}
+\]
+
+
+** Hochschild homology
+
+Let \( M  \) be a bimodule and \( A  \) be an abelian group. Then the zeroth order homology is
+\[
+HH_{0}(A,M) = \int^{g \in BA} M(g,g)
+\]
+
+** Global sections
+
+Let \( F  \) be a quasi-coherent sheaf on \( X  \). Then
+\[
+\Gamma(X, F) \cong  \int_{U \in  \mathrm{AffSch}/X} F(U)
+\]
+
+
+* Theorems
+
+* Examples

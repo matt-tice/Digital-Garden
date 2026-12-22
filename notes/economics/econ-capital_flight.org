@@ -1,0 +1,34 @@
+:PROPERTIES:
+:ID:       23ec1738-1517-4eb9-951b-cd48754ecaac
+:END:
+#+title: capital flight
+#+filetags: :economics:
+
+* References
+
+
+
+* Summary
+
+
+* Physical flight
+
+This is people and factories physically leaving a country
+
+This is relatively low risk in the US, especially at the national level. Companies are *deeply embedded* in the US --- it's the world's largest consumer market, with the deepest capital pool; it's the primary hub for technology, finance, and research.
+
+Millionaires don't tend to move out of the US; they don't even move out of state after state tax-hikes.
+
+=Worldwide tax:= Unlike almost every other country, the US taxes citizens on their *worldwide income*, no matter where they live. If a citizen moves to Switzerland, the IRS will still tax them. The only way out is to renounce your citizenship. And this forces you to pay an immediate *exit tax* --- treat all your global assets as if they were sold the day before they left, and taxing the unrealized capital gains.
+
+=Wealth tax:= When countries like France (prior to 2017) and Norway (2022) imposed wealth taxes on total net worth, high-profile entrepreneurs and billions of dollars in financial capital left. This led most OECD countries to *repeal their wealth taxes* 
+
+* Paper flight
+
+This is shifting profits to tax havens or cutting domestic investment in a country.
+
+=Profit sharing:= Multinational corporations have routinely transferred their intellectual property (patents and software rights) to low-tax countries like Ireland or the Cayman Islands, then charged their US branches *royalty fees*, so the profits appeared overseas on paper.
+
+So you really need to *tighten the tax code*
+
+=Domesic investment:= Even if a company stays in the US, higher corporate tax rates will build their newest infrastructure in other countries in response, or by passing some of the tax cost onto workers via *slower wage growth* 

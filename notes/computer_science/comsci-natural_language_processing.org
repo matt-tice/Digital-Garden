@@ -2,7 +2,7 @@
 :ID:       61530562-4640-4e9f-9169-71a0f6583714
 :END:
 #+title: natural language processing
-#+filetags: Computer Science:Machine Learning:
+#+filetags: :comsci:Machine_Learning:
 
 * References
 
