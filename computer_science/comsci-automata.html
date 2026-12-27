@@ -60,6 +60,10 @@
     img {
       max-width: 100%;
     }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
     h1, h2, h3, h4, h5, h6 {
       margin-top: 1.4em;
     }
@@ -103,8 +107,8 @@
      overflow: visible;
     }
     hr {
-      background-color: #1a1a1a;
       border: none;
+      border-top: 1px solid #1a1a1a;
       height: 1px;
       margin: 1em 0;
     }
@@ -176,49 +180,122 @@
 href="https:/Digital-Garden/linguistics/ling-formal_language.html">formal
 language</a> of an automaton is the set of words which are mapped to
 final states</p>
-<h2 id="finite-automata">Finite Automata</h2>
-<h3 id="definition">Definition</h3>
-<p>A finite automaton is a tuple (A, Q, q<sub>0</sub>, F, φ )</p>
+<h2 id="finite-state-automata">Finite State Automata</h2>
+<p>A <strong>finite automaton</strong> is a tuple <span
+class="math inline">(<em>A</em>, <em>Q</em>, <em>q</em><sub>0</sub>, <em>F</em>, <em>ϕ</em>)</span>,
+where</p>
 <ul>
-<li>A is an alphabet</li>
-<li>Q is a finite set of states</li>
-<li>q<sub>0</sub> is the initial state</li>
-<li>F ⊆ Q are the final states</li>
-<li>φ: Q × A → Q is the transition function</li>
+<li><span class="math inline"><em>A</em></span> is an alphabet</li>
+<li><span class="math inline"><em>Q</em></span> is a finite set of
+states</li>
+<li><span class="math inline"><em>q</em><sub>0</sub></span> is the
+initial state</li>
+<li><span class="math inline"><em>F</em> ⊆ <em>Q</em></span> are the
+final states</li>
+<li><span
+class="math inline"><em>ϕ</em> : <em>Q</em> × <em>A</em> → <em>Q</em></span>
+is the transition function</li>
 </ul>
+<h3 id="intuition">Intuition</h3>
+<p>On every input, the transition function gives a single output, based
+on what the current state is.</p>
+<p><code class="verbatim">No memory:</code> Because there is no external
+memory, the current state is the same data as all of the previous states
+and inputs</p>
+<h3 id="myhill-nerode-theorem">Myhill-Nerode theorem</h3>
+<p><span class="math inline"><em>L</em></span> is a regular language if
+and only if the following equivalent relation has a finite number of
+equivalence classes <span
+class="math inline"><em>x</em>∼<sub><em>L</em></sub><em>y</em> ⇔ ∀<em>z</em> ∈ <em>Σ</em><sup>*</sup>, (<em>x</em><em>z</em> ∈ <em>L</em> ⇔ <em>y</em><em>z</em> ∈ <em>L</em>)</span></p>
+<ol>
+<li><p>Proof</p></li>
+<li><p>Syntactic monoid</p>
+<p>Let <span class="math inline">∼<sub><em>L</em></sub></span> be the
+above equivalence relation. This is a congruence relation: <span
+class="math inline"><em>x</em>∼<sub><em>L</em></sub><em>y</em></span>
+implies <span
+class="math inline"><em>x</em><em>z</em>∼<sub><em>L</em></sub><em>y</em><em>z</em></span>.
+Thus the quotient <span
+class="math inline"><em>Σ</em><sup>*</sup>/∼<sub><em>L</em></sub></span>
+forms a finite monoid</p>
+<p>This is called the <strong>syntactic monoid</strong></p>
+<p><span class="math inline"><em>L</em></span> is regular if and only if
+it is the preimage of a monoid homomorphism <span
+class="math inline"><em>ϕ</em> : <em>Σ</em><sup>*</sup> → <em>M</em></span>,
+where <span class="math inline"><em>M</em></span> is a finite
+monoid</p></li>
+</ol>
+<h3 id="kleenes-theorem">Kleene's theorem</h3>
+<p>Regular languages are equivalent to those languages defined by
+<strong>regular expressions</strong></p>
+<p>Empty set, single characters <span
+class="math inline"><em>a</em> ∈ <em>Σ</em></span> and closed under
+three operations:</p>
+<ul>
+<li>Union</li>
+<li>Concatenation</li>
+<li>Kleene star</li>
+</ul>
+<h3 id="büchi-elgot-trakhtenbrot-theorem">Büchi-Elgot-Trakhtenbrot
+Theorem</h3>
+<p><span class="math inline"><em>L</em></span> is regular if and only if
+it can be defined by a sentence in <strong>monadic second-order
+logic</strong>: first order logic along with quantification over sets of
+positions</p>
+<h3 id="section"></h3>
 <p>We can think of the transition function as the data of a directed
 graph, labeled by the letters in the alphabet A</p>
 <p>Implicitly, we're saying that you can recursively apply the
 transition function, to take us from some word in A to a sequence of
 states From a language perspective, we only care about what the ultimate
-state is, corresponding to a word w ∈ A<sup>*</sup>. So we can just
-define the transition function to be a map φ: A<sup>*</sup> → Q that has
-to satisfy certain composition conditions</p>
+state is, corresponding to a word <span
+class="math inline"><em>w</em> ∈ <em>A</em><sup>*</sup></span>. So we
+can just define the transition function to be a map <span
+class="math inline"><em>ϕ</em> : <em>A</em><sup>*</sup> → <em>Q</em></span>
+that has to satisfy certain composition conditions</p>
 <ul>
-<li>φ(a<sub>0</sub> a<sub>1</sub> … a<sub>n</sub>) means first apply the
-transition function φ(q<sub>0</sub>, a<sub>0</sub>)</li>
+<li><span
+class="math inline"><em>ϕ</em>(<em>a</em><sub>0</sub><em>a</em><sub>1</sub>...<em>a</em><sub><em>n</em></sub>)</span>
+means first apply the transition function <span
+class="math inline"><em>ϕ</em>(<em>q</em><sub>0</sub>, <em>a</em><sub>0</sub>)</span></li>
 <li>etc.</li>
-<li>We need that if φ(w<sub>1</sub>) = φ(w<sub>2</sub>) then
-φ(w<sub>1</sub> x) = φ(w<sub>2</sub> x)</li>
+<li>We need that if <span
+class="math inline"><em>ϕ</em>(<em>w</em><sub>1</sub>) = <em>ϕ</em>(<em>w</em><sub>2</sub>)</span>
+then <span
+class="math inline"><em>ϕ</em>(<em>w</em><sub>1</sub><em>x</em>) = <em>ϕ</em>(<em>w</em><sub>2</sub><em>x</em>)</span></li>
 <li>I believe that's the only condition</li>
 </ul>
-<p>Then the language corresponding to the automaton is the set L =
-φ<sup>-1</sup>(F)</p>
+<p>Then the language corresponding to the automaton is the set <span
+class="math inline"><em>L</em> = <em>ϕ</em><sup>−1</sup>(<em>F</em>)</span></p>
 <p>That seems far nicer</p>
+<h3 id="language">Language</h3>
+<p>Finite state automata recognize the <strong>regular
+languages</strong></p>
+<p>A regular language is a set of strings that can be recognized
+with</p>
 <h3 id="my-definition">My Definition</h3>
-<p>A (deterministic) finite automaton is a tuple (A, Q, F, φ) where</p>
+<p>A (deterministic) finite automaton is a tuple <span
+class="math inline">(<em>A</em>, <em>Q</em>, <em>F</em>, <em>ϕ</em>)</span>
+where</p>
 <ul>
-<li>A is an alphabet</li>
-<li>Q is a set of states</li>
-<li>F ⊆ Q is a set of final states</li>
-<li>φ: A<sup>*</sup> → Q such that
+<li><span class="math inline"><em>A</em></span> is an alphabet</li>
+<li><span class="math inline"><em>Q</em></span> is a set of states</li>
+<li><span class="math inline"><em>F</em> ⊆ <em>Q</em></span> is a set of
+final states</li>
+<li><span
+class="math inline"><em>ϕ</em> : <em>A</em><sup>*</sup> → <em>Q</em></span>
+such that
 <ul>
-<li>if φ(x) = φ(y) then φ(xz) = φ(yz)</li>
+<li>if <span
+class="math inline"><em>ϕ</em>(<em>x</em>) = <em>ϕ</em>(<em>y</em>)</span>
+then <span
+class="math inline"><em>ϕ</em>(<em>x</em><em>z</em>) = <em>ϕ</em>(<em>y</em><em>z</em>)</span></li>
 </ul></li>
 </ul>
-<p>Now the initial state is just the data of φ(1)</p>
+<p>Now the initial state is just the data of <span
+class="math inline"><em>ϕ</em>(1)</span></p>
 <ul>
-<li>phi on the empty word</li>
+<li><span class="math inline"><em>ϕ</em></span> on the empty word</li>
 </ul>
 <h3 id="examples">Examples</h3>
 <p>Lexical analyzers</p>
@@ -248,9 +325,61 @@ them</li>
 </ul>
 <p>L = { w | φ(w) ∩ F ≠ ∅}</p>
 </div>
-<h1 id="push-down-automata">Push-Down Automata</h1>
+<h2 id="push-down-automata">Push-Down Automata</h2>
+<p>A pushdown automaton is a finite state automaton, along with a
+<strong>stack</strong> — a memory of arbitrary size that allows you read
+and write only to the top</p>
 <p>Used in parsing (the second phase of compilers and interpreters)</p>
-<p>It's basically a finite automaton plus finite memory</p>
+<h3 id="language-1">Language</h3>
+<p>This recognizes <strong>context-free</strong> languages.</p>
+<h2 id="linear-bounded-automata">Linear Bounded Automata</h2>
+<h3 id="language-2">Language</h3>
+<p>It recognizes <strong>context-sensitive languages</strong></p>
+<p><span
+class="math inline">{<em>x</em><sup><em>n</em></sup><em>y</em><sup><em>n</em></sup><em>z</em><sup><em>n</em></sup> ∣ <em>n</em> ≥ 1}</span></p>
+<h2 id="halting-turing-machine">Halting Turing Machine</h2>
+<p>A Turing machine which halts on every input</p>
+<h3 id="language-3">Language</h3>
+<p>This recognizes <strong>decidable (recursive)</strong> languages.</p>
+<h2 id="turing-machine">Turing Machine</h2>
+<p>A Turing Machine is equivalent to a pushdown automaton with
+<strong>two stacks</strong>. Alternatively, it's equivalent to a
+pushdown automaton with a single stack where you can read and write to
+any position in the stack (this is called a <strong>random-access
+stack</strong> )</p>
+<p>The idea is that if you have two stacks, you can read from any point
+on the stack by popping and moving items to the second stack until you
+reach the desired item and then either read or write to it, before
+popping from the second stack and placing it back onto the first
+stack</p>
+<h3 id="language-4">Language</h3>
+<p>Turing machines recognizes the <strong>recursively enumerable
+languages</strong></p>
+<p>These are the languages where membership can be written as a
+first-order arithmetic formula with a <strong>single unbounded
+existential quantifier</strong> over a decidable (computable) relation
+<span class="math inline"><em>R</em></span> <span
+class="math display"><em>x</em> ∈ <em>L</em> ⇔ ∃<em>y</em><em>R</em>(<em>x</em>, <em>y</em>)</span></p>
+<h1 id="pumping-lemmas">Pumping lemmas</h1>
+<h2 id="lemma-for-regular-languages">Lemma for regular languages</h2>
+<p>If <span class="math inline"><em>L</em></span> is a regular language,
+there is a <strong>pumping length</strong> <span
+class="math inline"><em>ℓ</em> ≥ 1</span> such that every string <span
+class="math inline"><em>w</em> ∈ <em>L</em></span> with <span
+class="math inline">|<em>w</em>| ≥ <em>ℓ</em></span> can be written as
+<span
+class="math inline"><em>w</em> = <em>x</em><em>y</em><em>z</em></span>
+with <span class="math inline">|<em>y</em>| ≥ 1</span>, <span
+class="math inline">|<em>x</em><em>y</em>| ≤ <em>ℓ</em></span> and <span
+class="math inline"><em>x</em><em>y</em><sup><em>n</em></sup><em>z</em> ∈ <em>L</em></span>
+for all <span class="math inline"><em>n</em> ≥ 0</span></p>
+<h3 id="proof-1">Proof</h3>
+<p>Let <span class="math inline"><em>A</em><sub><em>L</em></sub></span>
+be the finite state automaton that recognizes <span
+class="math inline"><em>L</em></span>. Since it has finitely many
+states</p>
+<h2 id="lemma-for-context-free-languages">Lemma for context-free
+languages</h2>
 <h1 id="language-of-an-automaton">Language of an Automaton</h1>
 <p>Automata are equivalent to <a
 href="https:/Digital-Garden/linguistics/ling-formal_language.html">formal
@@ -278,19 +407,19 @@ L(\mathbb{M}) = \{ w \mid \mathbb{M} \text { accepts } w \}.
 <h2 id="types-of-languages">Types of Languages</h2>
 <table>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Language</td>
 <td>Automaton</td>
 </tr>
-<tr class="even">
+<tr>
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Regular</td>
 <td>Finite</td>
 </tr>
-<tr class="even">
+<tr>
 <td></td>
 <td></td>
 </tr>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>cars</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">cars</h1>
+</header>
+<h1 id="references">References</h1>
+<h1 id="summary">Summary</h1>
+<h1 id="hydraulics">Hydraulics</h1>
+<p>This is the use of pressurized liquid to <strong>transmit
+force</strong> and perform mechanical work. It relies on the fact that
+liquids are essentially <strong>incompressible</strong> — so if you push
+on a fluid in a sealed system, that force will be almost entirely
+transferred along the fluid</p>
+<p><code class="verbatim">Pascal's principle:</code> Pressure applied to
+an enclosed fluid is transmitted equally and undiminished in every
+direction. This is extremely important — it says that the pressure is
+constant everywhere in a fluid. Since <span
+class="math inline"><em>P</em> = <em>F</em>/<em>A</em></span>, you can
+modify the surface area that a fluid attach to, to alter the amount of
+force it applies at a region. <span
+class="math inline"><em>F</em> = <em>P</em><em>A</em></span>, so when
+you push on larger pistons, you get a larger force being applied!</p>
+<p>So if you start by pushing down a small piston, which causes fluid to
+move and push against a large piston, you end up pushing on the large
+piston with much more force than you put on the smaller one.</p>
+<p>The trade-off is that in order to move the large piston, you need to
+have more fluid moving against it (that's why more force ends up being
+exerted on it; because there's a constant force all along it, but
+there's a huge amount of surface area). So that means that the
+<strong>small piston needs to be pushed deeper</strong> in order to move
+the large piston a smaller distance.</p>
+<h2 id="components-of-a-hydraulic-system">Components of a hydraulic
+system</h2>
+<p><code class="verbatim">Reservoir:</code> A tank that holds the
+hydraulic fluid. It also allows trapped air bubbles to escape and heat
+to dissipate</p>
+<p><code class="verbatim">Pump:</code> (Master cylinder) Converts
+mechanical energy into fluid motion.</p>
+<p><code class="verbatim">Valves:</code> Control the direction, pressure
+and flow rate of the fluid</p>
+<p><code class="verbatim">Actuators:</code> (cylinders or motors)
+Convert the fluid pressure back into mechanical motion. For example, a
+hydraulic cylinder uses the fluid to pushe a rod in a straight line. On
+the other hand, a hydraulic motor uses fluid flow to spin a shaft</p>
+<p><code class="verbatim">Lines:</code> (hoses and pipes) Routes the
+pressurized fluid. It's very strong, so the immense pressure doesn't
+cause it to burst.</p>
+<h1 id="powertrain">Powertrain</h1>
+<h1 id="electric-vehicles">Electric vehicles</h1>
+<p>These feed battery power directly into an electric motor which uses
+magnetic fields to spin a rotor</p>
+<h1 id="engine">Engine</h1>
+<p><code class="verbatim">Cylinders:</code> In a combustion car, power
+comes from burning fuel inside these metal tubes</p>
+<h2 id="four-stroke-engine">Four-stroke engine</h2>
+<p>Most modern engines use a <strong>four-stroke cycle</strong>, which
+repeats thousands of times a minute:</p>
+<h3 id="cycle">Cycle</h3>
+<p><code class="verbatim">Intake:</code> The intake valves are open. A
+piston moves down inside of the cylinder, lowering the pressure and
+pulling in a mix of air and vaporized fuel through the intake
+valves.</p>
+<p><code class="verbatim">Compression:</code> The valves close and the
+piston rises, increasing the pressure, compressive the air/fuel</p>
+<p><code class="verbatim">Power:</code> Right before the piston gets to
+its highest point, a <strong>spark plug</strong> fires, igniting the
+compressed fuel. The result is expanding gas that forces the piston back
+down</p>
+<p><code class="verbatim">Exhaust:</code> The exhaust valves open and
+the piston rises again, as the burned gases are let out into the
+<strong>exhaust manifold</strong></p>
+<p><code class="verbatim">Crankshaft:</code> As the piston moves up and
+down, it's attached by a <strong>connecting rod</strong> to a
+<strong>pin on the crankshaft</strong>, which allows the crankshaft to
+turn as the piston goes up and down.</p>
+<p><code class="verbatim">Camshaft:</code> This is driven at
+<strong>half the crankshaft's speed</strong>, so each valve opens once
+every two turns of the engine (in the first turn, the intake valve
+opens, and in the second the exhaust valve opens)</p>
+<ol>
+<li><p>Compressed air</p>
+<p>Compressed air <strong>burns faster</strong>, because the molecules
+are close together</p>
+<p>Compressing a gas heats it up. In a car's engine, this ensures that
+any microscopic liquid fuel evaporates, limiting fuel waste.</p>
+<p><code class="verbatim">Engine knock:</code> If you compress the gas
+too much, it will actually ignite it before the spark plug even gets a
+chance to fire — this is called <strong>auto-ignition</strong> . This
+can crack the pistons and destroy the engine</p>
+<p><code class="verbatim">High octane:</code> This means that the fuel
+is <strong>more resistant</strong> to auto-ignition. High octane fuel is
+used in high-performance engines so that the fuel can be pressurized
+more, converting it to more power safely.</p>
+<p><code class="verbatim">Diesel:</code> Diesel actually <strong>wants
+to auto-ignite</strong>. A diesel engine will take in <strong>only
+air</strong> (no fuel) and compress it, until it reaches around 500C.
+Then it lets in fuel, which ignites in the superheated air without the
+need for a spark plug</p>
+<p>Diesel is <strong>much harder to vaporize and ignite</strong> than
+gasoline.</p>
+<p>If you put diesel into a gasoline engine, it won't ignite, causing an
+immediate stall. It won't even vaporize. It will remain as a liquid and
+get pushed up against the spark plugs, ruining them.</p>
+<p><code class="verbatim">Hydrolock:</code> The unburnt diesel can
+accumulate on top of the pistons. Since the fluid is incompressible,
+when the piston rams into it, it can crack the engine or bend the
+connecting rod</p>
+<p>Still, you can often fix a gasoline engine that has diesel in it —
+you clean out the engine (draining the fuel tank and flushing the
+lines), replace or clean the sparkplugs, and you're good, as long as you
+caught it soon enough and the engine didn't crack.</p>
+<p>If you put <strong>gasoline into a diesel engine</strong> that's much
+worse — the high pressure (and therefore temperature) of the air will
+ignite it.</p>
+<p>But it's actually worse, because diesel engines <strong>don't have
+lubrication</strong>. The diesel is thick and oily, so it lubricates the
+engine as it passes through. But gasoline is a <strong>solvent</strong>
+— it strips away oil. So if you run gas through a diesel engine, the
+metal parts will scrape against each other</p></li>
+<li><p>Flash point</p>
+<p>The temperature needed to vaporize and catch a spark. Gas has a very
+low flash point but actually a higher auto-ignition temperature than
+diesel.</p></li>
+<li><p>Volatility</p>
+<p>Controls how fast a fuel vaporizes.</p>
+<p>Diesel is low volatility, and so it will take longer to vaporize in
+the engine. Not much longer, but it makes the reaction more controlled —
+the outer droplets ignite while the rest of the fuel is still being
+sprayed</p>
+<p>Gasoline is <strong>extremely volatile</strong>, but it also has a
+higher auto-ignition temperature; this creates a tiny <strong>ignition
+delay</strong>, before it catches fire. What ends up happening is that
+all of the injected gasoline vaporizes before it catches fire</p>
+<p><code class="verbatim">Deflagration:</code> For diesel in a diesel
+engine, the flame front moves as <strong>subsonic speeds</strong>,
+creating a smooth rise in cylinder pressure.</p>
+<p><code class="verbatim">Detonation:</code> This is what happens to the
+gasoline; everything ignites simultaneously, creating a
+<strong>supersonic shockwave</strong> that smashes the cylinder</p></li>
+</ol>
+<h3 id="camshaft">Camshaft</h3>
+<p>This is what controls the engine's valves. A worn camshaft ticks,
+loses power and can <strong>turn on the check engine light</strong></p>
+<h3 id="cylinders">Cylinders</h3>
+<p>All four cylinders share the same crankshaft. They cylinders all take
+turns</p>
+<p><code class="verbatim">Flywheel:</code> This is a heavy disc that's
+bolted to the crankshaft</p>
+<h2 id="otto-cycle">Otto cycle</h2>
+<p>The ideal efficiency of the engine is <span
+class="math inline"><em>η</em> = 1 − <em>r</em><sup>1 − <em>γ</em></sup></span></p>
+<p><span class="math inline"><em>γ</em></span> is the heat capacity
+ratio of the gas <span class="math inline"><em>γ</em> ≈ 1.4</span> for
+air</p>
+<h1 id="clutch">Clutch</h1>
+<p>Sits between the engine and transmission, allowing them to be either
+connected or disconnected</p>
+<p>The engine in the car always need to be running. But your car has to
+stop at red lights, so you need a way of deciding whether or not the
+mechanical energy of the engine can get transferred to the wheels.</p>
+<p><code class="verbatim">Master cylinder:</code> Turns the push of the
+pedal into fluid pressure. This is the first step in clutch hydraulics.
+Pushing down the pedal drives the master cylinder's piston, pushing
+fluid through a hose to the slave cylinder.</p>
+<p><code class="verbatim">Slave cylinder:</code> Sits on the
+transmission, connected to a clutch hose. This is the last step in
+clutch hydraulics. When the fluid is pushed from the master cylinder to
+the slave cylinder, it causes the slave cylinder's piston to be
+<strong>pushed out</strong>.</p>
+<h2 id="steps">Steps</h2>
+<p>When you present down the pedal, it pushes a rod into the master
+cylinder, which puts <strong>pressure on the hydraulic line</strong></p>
+<p>Pressure is transferred through the fluid to the slave cylinder,
+which sits on the transmission.</p>
+<h1 id="gears">Gears</h1>
+<p>A pair of gears lets an engine trade fast, weak rotations, for slow,
+powerful ones.</p>
+<p><code class="verbatim">Rotational speed:</code> <span
+class="math inline"><em>ω</em></span></p>
+<p><code class="verbatim">Torque:</code> <span
+class="math inline"><em>τ</em></span></p>
+<p><code class="verbatim">Ratios:</code> Let <span
+class="math inline"><em>N</em><sub><em>i</em></sub></span> be the number
+of teeth of gear <span class="math inline"><em>i</em></span> . Then
+<span
+class="math inline"><em>N</em><sub>1</sub>/<em>N</em><sub>2</sub> = <em>ω</em><sub>2</sub>/<em>ω</em><sub>1</sub> = <em>τ</em><sub>1</sub>/<em>τ</em><sub>2</sub></span></p>
+<p><code class="verbatim">Gear reduction:</code> This is when a small
+gear drives a large one. The small gear must spin multiple times in
+order to turn the large gear a full cycle.</p>
+<p><code class="verbatim">Overdrive:</code> When a large gear drives a
+small one. A single rotation of the large gear turns the small one
+multiple times. This is used to make wheels spin faster without driving
+the engine harder</p>
+<h1 id="transmission">Transmission</h1>
+<p>The role of the transmission is to be the link between the engine and
+the wheels. Engines have a limit to how fast they can move, and the
+limit is very small. On the other hand, wheels need a lot of force to
+start to move from an idle position. The transmission alters the
+mechanical ratio between the engine and the wheels</p>
+<p><code class="verbatim">Input shaft:</code></p>
+<p><code class="verbatim">Output shaft:</code></p>
+<h2 id="manual">Manual</h2>
+<p>There are two shafts, upon which the gears sit</p>
+<p><code class="verbatim">Output shaft:</code></p>
+<p><code class="verbatim">Neutral:</code> All of the driven gears spin
+freely; nothing turns the output shaft</p>
+<h3 id="steps-1">Steps</h3>
+<p><code class="verbatim">Clutch:</code> When you press the clutch, it
+disconnects the engine. This allows the input shaft and all of the gears
+to freely change their speed, while the wheels keep the output shaft
+turning</p>
+<p><code class="verbatim">Shifter:</code> You move this to pick one of
+three rails: (1) first and second (2) third and fourth (3) fifth and
+reverse. You then can move the shifter forward or back</p>
+<p><code class="verbatim">Synchro:</code></p>
+<p><code class="verbatim">Dog teeth:</code></p>
+<p><code class="verbatim">:</code></p>
+<h2 id="automatic">Automatic</h2>
+<p>This shifts gears automatically. Instead of a clutch pedal, you have
+a <strong>torque converter</strong> full of fluid.</p>
+<h3 id="steps-2">Steps</h3>
+<p><code class="verbatim">Drive:</code> You put the car into drive</p>
+<p><code class="verbatim">Torque converter:</code></p>
+<h1 id="drivetrain">Drivetrain</h1>
+<p>This is designed to translate the up and down motion of the pistons
+into wheel rotation</p>
+<p><code class="verbatim">RPMs:</code></p>
+<p><code class="verbatim">Transmission:</code> The transmission uses
+interlocking gears to change the mechanical ratio between the engine and
+the wheels</p>
+<p><code class="verbatim">CVT:</code> Uses belts and pulleys, rather
+than gears in its transmission</p>
+<p><code class="verbatim">Bevel gears:</code></p>
+<p><code class="verbatim">Differential:</code> When a car turns a
+corner, the outside wheels need to travel further than the inside. The
+differential is a set of bevel gears that splits power between the left
+and right wheels, while allowing them to spin at different speeds.</p>
+<h1 id="chassis">Chassis</h1>
+<h2 id="steering">Steering</h2>
+<p><code class="verbatim">Rack:</code> A flat, toothed metal bar. When
+this slides to the left or right, it pushes and pulls tie rods connected
+to the front wheels.</p>
+<p><code class="verbatim">Pinion:</code> A small circular gear that
+turns where you turn the steering wheel</p>
+<p><code class="verbatim">Rack and pinion:</code> When you turn the
+steering wheel,</p>
+<h3 id="power-steering">Power steering</h3>
+<p>A belt-driven hydraulic pump pressurizes the fluid</p>
+<p>When you turn the steering wheel, a rotary valve opens, allowing the
+high-pressure fluid into one side of a piston</p>
+<h2 id="suspension">Suspension</h2>
+<p><code class="verbatim">Springs:</code> Absorb the energy of bumps so
+the car doesn't jolt when you drive down a bumpy road</p>
+<p><code class="verbatim">Shock absorber:</code> This is necessary so
+that the spring doesn't continue to bounce for a long time after hitting
+a bump. It's a <strong>hydraulic piston</strong> filled with thick oil,
+resisting rapid movement</p>
+<p><code class="verbatim">Hydraulics:</code> When wheels hit a bump, the
+mechanical energy forces a piston into a thick oil. Because it's harder
+for the piston to move through the thick oil, the mechanical energy gets
+converted into heat</p>
+<p><code class="verbatim">Coil springs:</code></p>
+<p><code class="verbatim">Leaf springs:</code></p>
+<h2 id="brakes">Brakes</h2>
+<p><code class="verbatim">Small piston:</code> When you push the brake
+pedal, a small piston in the master cylinder goes down, pushing the
+pressurized brake fluid along the lines.</p>
+<p><code class="verbatim">Large piston:</code> The break fluid travels
+to all four wheels, where it pushes larger pistons, which causes the
+brake pads to get pushed against the rotors attached to each wheel with
+<strong>hundreds of pounds of force</strong></p>
+<p>The friction between the brake pads and the rotors converts the
+kinetic energy into heat, slowing the car</p>
+<h1 id="wheels">Wheels</h1>
+<p><code class="verbatim">Rotors:</code></p>
+<h1 id="battery">Battery</h1>
+<p>A 12V battery powers a starter motor to get the engine to start
+spinning. Once the engine is running the engine spins an alternator to
+generate electricity</p>
+<p><code class="verbatim">Alternator:</code> rubber belt</p>
+<h1 id="cooling">Cooling</h1>
+<p>Less than 30% of the fuel is converted into motion of the car; the
+rest is lost as heat. Consequently, you need a cooling system.</p>
+<p><code class="verbatim">Coolant:</code> Liquid coolant flows through
+the engine block, eventually reaching the radiator</p>
+<p><code class="verbatim">Radiator:</code> Here airflow sheds the
+heat</p>
+<p><code class="verbatim">Oil pump:</code> Lubricates moving parts so
+the friction (and thus heat loss) is minimal</p>
+</body>
+</html>
