@@ -1,0 +1,151 @@
+:PROPERTIES:
+:ID:       cf88dcec-0776-45a8-866b-c89591d50670
+:END:
+#+title: clothes
+#+filetags: :art:design:fashion:
+
+* References
+
+
+
+* Summary
+
+
+* Shirts
+
+All garments start with a 2d template called a *sloper* (or block), which lays out the garment
+
+** Menswear
+
+Drafted with wider shoulders, deeper armholes, and straighter side seams
+
+The fabric hangs freely from the shoulders down 
+
+=Ease:= Instead of pinching fabric with darts, menswear leaves extra room around the chest and waist, called *wearing ease*. The fabric relies on gravity to fall straight down
+
+=Canvas:= Tailored jackets and coats use internal horsehair canvas, shoulder pads, and stiff collar stays to build a silhouette independent of the body --- it will hang on a hanger with the same shape
+
+** Womenswear
+
+Narrower shoulders, higher armholes, and a sharper taper towards the chest, waist, and hips.
+
+The pattern attempts to hug the body's contours
+
+=Darts:= Wedge-shaped folds sewn into the frabric that forces it to *dome outward* over a curved surface. This is relevant over the bust, shoulder blades, and hips. On the other hand, excess fabric gets pulled into the waist.
+
+If we have darting without bias cuts (ie we cut along the grain), the weave gets locked and rigid, even though the darting pulls it into a tapered form. So it holds a crisp shape as you move. This appears in fitted button-down shirts, tailored suit jackets (both men's and women's use back waist darts to create a "V" taper)
+
+=Princess seams:= Long vertical seams down the torso, which achieve the same tapering effect
+
+=Bias cuts:= Cutting the fabric at a 45-degree angle to the weave (which is called *on the bias*) gives cloth extra elasticity which clings and ripples over curves. It relies on the body to give shape to the clothing
+
+Even without darting, the elasticity will allow gravity to pull the fabric downwards, causing it to narrow in the middle and hug your curves
+
+This appears in 1930s-style slip dresses, flowing midi skirts
+
+=Power suits:= 1980s power suits would have darting around the waist, but in the upper body they'd have shoulder pads. So you get the bold upper-body presence of menswear, with the defined waist.
+
+=Thinner cloth:= If you use a straight, dartless menswear pattern with wide shoulders and deep armholes, but make it out of lightweight rayon, silk, or thin jersey, gravity will collapse the wearing ease into *soft vertical folds* around the torso. 
+
+This shows up in oversized drapey tees, and unstructured linen blazers
+
+* Pants
+
+=J-curve:= Pants are two tubes joined by a single "J" shaped seam running from the front waist, under the pelvis, and up the back waist.
+
+** Menswear
+
+Designed to be hanging columns that drop straight from the hip
+
+=J-curve:= Longer deeper front extension to accomodate the male genitalia. The back curve is shallower and flatter, creating a straighter seat
+
+=Pleats:= They are folded, not stitched shut. The folding happens at the waistband. Instead of pulling the fabric tight against the body, it stores extra fabric at the top, which opens up when you sit or move. This allows the leg to fall in a straight column.
+
+** Womenswear
+
+Designed to hug curves
+
+=J-curve:= Shorter, shallower front curve, with a deeper back curve that wraps snuggly under the butt
+
+=Darting:= Stitched-down triangles at the back (and possibly font) waist. They remove excess fabric at the top edge of the waist, causing the waistband to lie *flat against the lower back*, while still leaving room for the hips
+
+* Shoes
+
+Shoes have 3D molds called *lasts*, which are made of solid wood or plastic. Instead of using flat fabric patterns, like for shirts or pants, shoes are built by stretching leather or textiles overtop the last.
+
+=Heel pitch:= The height difference between the heel and toe. 
+
+=Upper sole:= The visible top of the shoe
+
+=Outer sole:= The part under the shoe that meets the ground.
+
+=Vamp:= The front part of the upper sole, which runs from the toes to ew it meets the quarters, laces, or ankle opening
+
+=Closed lacing:= Hides the eyelets under the vamp; gives a sleeker look
+
+=Open lacing:= 
+
+
+** Menswear
+
+=Lasts:= Wider forefoot, broader heel cup and higher instep volume. The toe box usually curves smoothly, giving the foot a wide footprint
+
+=Heel pitch:= Typically low and flat. This creates an *evenly distributed weight*, keeps your posture vertical
+
+=Toe spring:= Shoes with thick soles, like heavy boots require a strong toe spring to allow the foot to roll forward when walking
+
+=Goodyear welt:= A strip of leather called the *welt* runs around the outside perimeter of the shoe, stitching the upper to the sole. This creates a *ledge around the foot* 
+
+=Blake stitch:= Common in Italian dress shoes and tailored loafers. The sole is stitched directly into the insole from the inside. Because there's no exterior welt, the sole edge is trimmed flush, creating a narrower silhouette. There is also no extra midsole, so the shoe is lighter and more flexible
+
+=Vulcanized:= Sneakers and lightweight flats glue or heat-bond the sole directly to the upper, using rubber foxing tape. This gives the flush soles of the Blake stitch. Because it's fused through heat and pressure, it cannot be resoled (unlike a Black stitch). Thus the shoe *cannot be repaired* once the foxing separates
+
+The rubber foxing creates a degree of water resistance
+
+There is no midsole or welt, so the shoe is more flexible
+
+=Foxing:= 
+
+** Womenswear
+
+=Lasts:= Narrower across the ball of the foot, tighter heel grip and a sleeker taper through the waist (arch) of the shoe. Even in flats, women's lasts are often more pointed or almond-shaped at the toe, which visually elongates the foot
+
+=Heel pitch:= Steeper pitch which tilts the foot forward, arching the spine, and *lengthening the leg line* 
+
+=Toe spring:= 
+
+* Grainline
+
+* Armholes
+
+If you lift your arms straight out to the side and the torso lifts up, it has a *low roomy armhole.* If the arm moves freely and the torso stays put, it has a *high fitted armhole* 
+
+* Seams
+
+** Coverstitch
+
+Creates *stiffness* and *drape* 
+
+*** Two-row
+
+Called a *two needle coverstitch* 
+
+Leaves the fabric soft and pliable, letting it drape naturally (for example at the hems and cuffs)
+
+=Front:= Two parallel lines of straight stitching
+
+=Back:= A zigzag looper thread that looks like a bunch of triangles
+
+=Purpose:= Secures edges but lets the fabric stretch lengthwise. Appears on hems, cuffs, and around the hood opening.
+
+*** Three-row
+
+Three needle coverstitch
+
+Add rigidity at the seam line, creating a "riblike" structure at the shoulders and armholes, which help keep a *boxy shape* 
+
+=Front:= Three parallel straight lines
+
+=Back:= Dense overlapping web of triangular looper threads
+
+=Purpose:= Acts like a two needle coverstitch, but the center needle locks down the seam allowance underneath. This gives it *extra durability* 

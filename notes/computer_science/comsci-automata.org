@@ -14,49 +14,88 @@ They're like computers with extemely limited memory
 
 The [[id:8551bead-a854-4930-8373-d958857c151e][formal language]] of an automaton is the set of words which are mapped to final states
 
-** Finite Automata
+** Finite State Automata
+
+A *finite automaton* is a tuple $(A, Q, q_0, F, \phi )$, where
++ $A$ is an alphabet
++ $Q$ is a finite set of states
++ $q_0$ is the initial state
++ $F  \subseteq  Q$ are the final states
++ $\phi: Q \times A \to Q$ is the transition function
+
+*** Intuition
+
+On every input, the transition function gives a single output, based on what the current state is.
+
+=No memory:= Because there is no external memory, the current state is the same data as all of the previous states and inputs
+
+*** Myhill-Nerode theorem
+
+\( L  \) is a regular language if and only if the following equivalent relation has a finite number of equivalence classes
+\( x \sim_{L} y \iff \forall z \in \Sigma^{*}, (xz \in  L \iff yz \in L)  \)
+
+**** Proof
+
+**** Syntactic monoid
+
+Let \( \sim_{L}  \) be the above equivalence relation. This is a congruence relation: \( x \sim_{L} y  \) implies \( xz \sim_{L} yz  \). Thus the quotient \( \Sigma^{*} / \sim_{L}  \) forms a finite monoid
+
+This is called the *syntactic monoid* 
+
+\( L  \) is regular if and only if it is the preimage of a monoid homomorphism \( \phi : \Sigma^{*} \rightarrow M  \), where \( M  \) is a finite monoid
+
+*** Kleene's theorem
+
+Regular languages are equivalent to those languages defined by *regular expressions*
+
+Empty set, single characters \( a \in  \Sigma   \) and closed under three operations:
+        - Union
+        - Concatenation
+        - Kleene star
 
 
+*** Büchi-Elgot-Trakhtenbrot Theorem
 
-*** Definition
+\( L  \) is regular if and only if it can be defined by a sentence in *monadic second-order logic*: first order logic along with quantification over sets of positions
 
-A finite automaton is a tuple (A, Q, q_0, F, \phi )
-+ A is an alphabet
-+ Q is a finite set of states
-+ q_0 is the initial state
-+ F \sube Q are the final states
-+ \phi: Q \times A \to Q is the transition function
+*** 
 
 We can think of the transition function as the data of a directed graph, labeled by the letters in the alphabet A
 
 Implicitly, we're saying that you can recursively apply the transition function, to take us from some word in A to a sequence of states
-From a language perspective, we only care about what the ultimate state is, corresponding to a word w \in A^*.
+From a language perspective, we only care about what the ultimate state is, corresponding to a word $w \in A^*$.
 So we can just define the transition function to be a map
-\phi: A^* \to Q
+$\phi: A^* \to Q$
 that has to satisfy certain composition conditions
 
-+ \phi(a_0 a_1 ... a_n) means first apply the transition function \phi(q_0, a_0)
++ $\phi(a_0 a_1 ... a_n)$ means first apply the transition function $\phi(q_0, a_0)$
 + etc.
-+ We need that if \phi(w_1) = \phi(w_2) then \phi(w_1 x) = \phi(w_2 x)
++ We need that if $\phi(w_1) = \phi(w_2)$ then $\phi(w_1 x) = \phi(w_2 x)$
 + I believe that's the only condition
 
 Then the language corresponding to the automaton is the set
-L = \phi^{-1}(F)
+$L = \phi^{-1}(F)$
 
 That seems far nicer
 
 
+*** Language
+
+Finite state automata recognize the *regular languages* 
+
+A regular language is a set of strings that can be recognized with 
+
 *** My Definition
 
-A (deterministic) finite automaton is a tuple (A, Q, F, \phi) where
-+ A is an alphabet
-+ Q is a set of states
-+ F \sube Q is a set of final states
-+ \phi: A^* \to Q such that
-       + if \phi(x) = \phi(y) then \phi(xz) = \phi(yz)
+A (deterministic) finite automaton is a tuple $(A, Q, F, \phi)$ where
++ $A$ is an alphabet
++ $Q$ is a set of states
++ $F \subseteq  Q$ is a set of final states
++ $\phi: A^* \to Q$ such that
+       + if $\phi(x) = \phi(y)$ then $\phi(xz) = \phi(yz)$
 
-Now the initial state is just the data of \phi(1)
-- phi on the empty word
+Now the initial state is just the data of $\phi(1)$
+- $\phi$ on the empty word
 
 *** Examples
 Lexical analyzers
@@ -91,16 +130,58 @@ L = { w | \phi(w) \cap F \ne \empty}
 :END:
 
 
-* Push-Down Automata
+** Push-Down Automata
+
+A pushdown automaton is a finite state automaton, along with a *stack* --- a memory of arbitrary size that allows you read and write only to the top
 
 Used in parsing (the second phase of compilers and interpreters)
 
-It's basically a finite automaton plus finite memory
+*** Language
 
+This recognizes *context-free* languages.
 
+** Linear Bounded Automata
 
+*** Language
 
+It recognizes *context-sensitive languages* 
 
+\( \left\{ x^{n} y^{n} z^{n} \mid n \geq 1 \right\}  \)
+
+** Halting Turing Machine
+
+A Turing machine which halts on every input
+
+*** Language
+
+This recognizes *decidable (recursive)* languages.
+
+** Turing Machine
+
+A Turing Machine is equivalent to a pushdown automaton with *two stacks*. Alternatively, it's equivalent to a pushdown automaton with a single stack where you can read and write to any position in the stack (this is called a *random-access stack* )
+
+The idea is that if you have two stacks, you can read from any point on the stack by popping and moving items to the second stack until you reach the desired item and then either read or write to it, before popping from the second stack and placing it back onto the first stack
+
+*** Language
+
+Turing machines recognizes the *recursively enumerable languages* 
+
+These are the languages where membership can be written as a first-order arithmetic formula with a *single unbounded existential quantifier* over a decidable (computable) relation \( R  \)
+\[
+x \in L \iff \exists y R(x,y)
+\]
+
+* Pumping lemmas
+
+** Lemma for regular languages
+
+If \( L  \) is a regular language, there is a *pumping length* \( \ell \geq 1  \) such that every string \( w \in L  \) with \( |w| \geq \ell  \) can be written as \( w = xyz  \) with \( |y| \geq 1  \), \( |xy| \leq \ell  \) and \( xy^{n}z \in L  \) for all \( n \geq 0  \)
+
+*** Proof
+
+Let \( A_{L}  \) be the finite state automaton that recognizes \( L  \). Since it has finitely many states
+
+** Lemma for context-free languages
 
 * Language of an Automaton
 

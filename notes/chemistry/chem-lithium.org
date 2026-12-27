@@ -1,0 +1,43 @@
+:PROPERTIES:
+:ID:       84f50d70-fc02-4af7-8b2f-28f0bc1c52c7
+:END:
+#+title: lithium
+#+filetags: :chemistry:element:
+
+* References
+
+
+
+* Summary
+
+The lightest solid metal.
+
+=Atomic number:= 3
+
+=Weight:= 6.94
+
+=Oxidation:= +1
+
+=Density:= $0.534 g/cm^3$ at 20C. This is small enough for lithium to float on water and mineral oil. As a consequence, lithium is usually stored in petroleum jelly
+
+=Alkali:= Gives up it's lone electron easily, so it *never occurs alone in nature*. In air it tarnishes fast (forming hydroxide, nitride, and carbonate layers). In water it reacts to release hydrogen and lithium hydroxide
+
+Reacts with nitrogen
+
+* Batteries
+
+\( Li^{+}  \) ions are sent between electrodes during charge/discharge cycles.
+
+
+
+* Location
+
+=Lithium Triangle:= Chile, Argentina, and Bolivia
+
+=Pegmatites:= 
+
+=Clays:= 
+
+
+
+

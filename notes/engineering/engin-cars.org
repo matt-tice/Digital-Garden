@@ -1,0 +1,271 @@
+:PROPERTIES:
+:ID:       4d358393-ebff-4eed-9f96-40097187632c
+:END:
+#+title: cars
+#+filetags: :automobiles:engineering:
+
+* References
+
+
+
+* Summary
+
+* Hydraulics
+
+This is the use of pressurized liquid to *transmit force* and perform mechanical work. It relies on the fact that liquids are essentially *incompressible* --- so if you push on a fluid in a sealed system, that force will be almost entirely transferred along the fluid
+
+=Pascal's principle:= Pressure applied to an enclosed fluid is transmitted equally and undiminished in every direction. This is extremely important --- it says that the pressure is constant everywhere in a fluid. Since \( P= F/A  \), you can modify the surface area that a fluid attach to, to alter the amount of force it applies at a region. \( F = PA  \), so when you push on larger pistons, you get a larger force being applied!
+
+So if you start by pushing down a small piston, which causes fluid to move and push against a large piston, you end up pushing on the large piston with much more force than you put on the smaller one. 
+
+The trade-off is that in order to move the large piston, you need to have more fluid moving against it (that's why more force ends up being exerted on it; because there's a constant force all along it, but there's a huge amount of surface area). So that means that the *small piston needs to be pushed deeper* in order to move the large piston a smaller distance.
+
+** Components of a hydraulic system
+
+=Reservoir:= A tank that holds the hydraulic fluid. It also allows trapped air bubbles to escape and heat to dissipate
+
+=Pump:= (Master cylinder) Converts mechanical energy into fluid motion. 
+
+=Valves:= Control the direction, pressure and flow rate of the fluid
+
+=Actuators:= (cylinders or motors) Convert the fluid pressure back into mechanical motion. For example, a hydraulic cylinder uses the fluid to pushe a rod in a straight line. On the other hand, a hydraulic motor uses fluid flow to spin a shaft
+
+=Lines:= (hoses and pipes) Routes the pressurized fluid. It's very strong, so the immense pressure doesn't cause it to burst.
+
+
+
+* Powertrain
+
+* Electric vehicles
+
+These feed battery power directly into an electric motor which uses magnetic fields to spin a rotor
+
+* Engine
+
+=Cylinders:= In a combustion car, power comes from burning fuel inside these metal tubes
+
+** Four-stroke engine
+
+Most modern engines use a *four-stroke cycle*, which repeats thousands of times a minute:
+
+*** Cycle
+
+=Intake:= The intake valves are open. A piston moves down inside of the cylinder, lowering the pressure and pulling in a mix of air and vaporized fuel through the intake valves.
+
+=Compression:= The valves close and the piston rises, increasing the pressure, compressive the air/fuel
+
+=Power:= Right before the piston gets to its highest point, a *spark plug* fires, igniting the compressed fuel. The result is expanding gas that forces the piston back down
+
+=Exhaust:= The exhaust valves open and the piston rises again, as the burned gases are let out into the *exhaust manifold* 
+
+=Crankshaft:= As the piston moves up and down, it's attached by a *connecting rod* to a *pin on the crankshaft*, which allows the crankshaft to turn as the piston goes up and down.
+
+=Camshaft:= This is driven at *half the crankshaft's speed*, so each valve opens once every two turns of the engine (in the first turn, the intake valve opens, and in the second the exhaust valve opens)
+
+**** Compressed air
+
+Compressed air *burns faster*, because the molecules are close together 
+
+Compressing a gas heats it up. In a car's engine, this ensures that any microscopic liquid fuel evaporates, limiting fuel waste.
+
+=Engine knock:= If you compress the gas too much, it will actually ignite it before the spark plug even gets a chance to fire --- this is called *auto-ignition* . This can crack the pistons and destroy the engine
+
+=High octane:= This means that the fuel is *more resistant* to auto-ignition. High octane fuel is used in high-performance engines so that the fuel can be pressurized more, converting it to more power safely.
+
+=Diesel:= Diesel actually *wants to auto-ignite*. A diesel engine will take in *only air* (no fuel) and compress it, until it reaches around 500C. Then it lets in fuel, which ignites in the superheated air without the need for a spark plug
+
+Diesel is *much harder to vaporize and ignite* than gasoline. 
+
+If you put diesel into a gasoline engine, it won't ignite, causing an immediate stall. It won't even vaporize. It will remain as a liquid and get pushed up against the spark plugs, ruining them. 
+
+=Hydrolock:= The unburnt diesel can accumulate on top of the pistons. Since the fluid is incompressible, when the piston rams into it, it can crack the engine or bend the connecting rod
+
+Still, you can often fix a gasoline engine that has diesel in it --- you clean out the engine (draining the fuel tank and flushing the lines), replace or clean the sparkplugs, and you're good, as long as you caught it soon enough and the engine didn't crack.
+
+If you put *gasoline into a diesel engine* that's much worse --- the high pressure (and therefore temperature) of the air will ignite it. 
+
+But it's actually worse, because diesel engines *don't have lubrication*. The diesel is thick and oily, so it lubricates the engine as it passes through. But gasoline is a *solvent* --- it strips away oil. So if you run gas through a diesel engine, the metal parts will scrape against each other
+
+**** Flash point
+
+The temperature needed to vaporize and catch a spark. Gas has a very low flash point but actually a higher auto-ignition temperature than diesel.
+
+**** Volatility
+
+Controls how fast a fuel vaporizes. 
+
+Diesel is low volatility, and so it will take longer to vaporize in the engine. Not much longer, but it makes the reaction more controlled --- the outer droplets ignite while the rest of the fuel is still being sprayed
+
+Gasoline is *extremely volatile*, but it also has a higher auto-ignition temperature; this creates a tiny *ignition delay*, before it catches fire. What ends up happening is that all of the injected gasoline vaporizes before it catches fire
+
+=Deflagration:= For diesel in a diesel engine, the flame front moves as *subsonic speeds*, creating a smooth rise in cylinder pressure.
+
+=Detonation:= This is what happens to the gasoline; everything ignites simultaneously, creating a *supersonic shockwave* that smashes the cylinder
+
+
+
+*** Camshaft
+
+This is what controls the engine's valves. A worn camshaft ticks, loses power and can *turn on the check engine light* 
+
+*** Cylinders
+
+All four cylinders share the same crankshaft. They cylinders all take turns
+
+=Flywheel:= This is a heavy disc that's bolted to the crankshaft
+
+** Otto cycle
+
+The ideal efficiency of the engine is 
+\( \eta = 1 - r^{1 - \gamma }  \)
+
+\( \gamma   \) is the heat capacity ratio of the gas
+\( \gamma \approx 1.4  \) for air
+
+
+* Clutch
+
+Sits between the engine and transmission, allowing them to be either connected or disconnected
+
+The engine in the car always need to be running. But your car has to stop at red lights, so you need a way of deciding whether or not the mechanical energy of the engine can get transferred to the wheels. 
+
+=Master cylinder:= Turns the push of the pedal into fluid pressure. This is the first step in clutch hydraulics. Pushing down the pedal drives the master cylinder's piston, pushing fluid through a hose to the slave cylinder.
+
+=Slave cylinder:= Sits on the transmission, connected to a clutch hose. This is the last step in clutch hydraulics. When the fluid is pushed from the master cylinder to the slave cylinder, it causes the slave cylinder's piston to be *pushed out*.
+
+** Steps
+
+When you present down the pedal, it pushes a rod into the master cylinder, which puts *pressure on the hydraulic line* 
+
+Pressure is transferred through the fluid to the slave cylinder, which sits on the transmission.
+
+* Gears
+
+A pair of gears lets an engine trade fast, weak rotations, for slow, powerful ones.
+
+=Rotational speed:= \( \omega   \)
+
+=Torque:= \( \tau   \)
+
+=Ratios:= Let \( N_{i}  \) be the number of teeth of gear \( i  \) . Then \(N_{1}/N_{2} =  \omega_{2} / \omega_{1} = \tau_{1} / \tau_{2}  \)
+
+=Gear reduction:= This is when a small gear drives a large one. The small gear must spin multiple times in order to turn the large gear a full cycle.
+
+=Overdrive:= When a large gear drives a small one. A single rotation of the large gear turns the small one multiple times. This is used to make wheels spin faster without driving the engine harder
+
+* Transmission
+
+The role of the transmission is to be the link between the engine and the wheels. Engines have a limit to how fast they can move, and the limit is very small. On the other hand, wheels need a lot of force to start to move from an idle position. The transmission alters the mechanical ratio between the engine and the wheels
+
+=Input shaft:= 
+
+=Output shaft:= 
+
+** Manual
+
+There are two shafts, upon which the gears sit
+
+=Output shaft:= 
+
+=Neutral:= All of the driven gears spin freely; nothing turns the output shaft
+
+*** Steps
+
+=Clutch:= When you press the clutch, it disconnects the engine. This allows the input shaft and all of the gears to freely change their speed, while the wheels keep the output shaft turning
+
+=Shifter:= You move this to pick one of three rails: (1) first and second (2) third and fourth (3) fifth and reverse. You then can move the shifter forward or back 
+
+=Synchro:= 
+
+=Dog teeth:= 
+
+=:= 
+
+
+** Automatic
+
+This shifts gears automatically. Instead of a clutch pedal, you have a *torque converter* full of fluid. 
+
+*** Steps
+
+=Drive:= You put the car into drive
+
+=Torque converter:= 
+
+
+* Drivetrain
+
+This is designed to translate the up and down motion of the pistons into wheel rotation
+
+=RPMs:= 
+
+
+
+=Transmission:= The transmission uses interlocking gears to change the mechanical ratio between the engine and the wheels
+
+
+
+=CVT:= Uses belts and pulleys, rather than gears in its transmission
+
+=Bevel gears:= 
+
+=Differential:= When a car turns a corner, the outside wheels need to travel further than the inside. The differential is a set of bevel gears that splits power between the left and right wheels, while allowing them to spin at different speeds.
+
+* Chassis
+
+** Steering
+
+=Rack:= A flat, toothed metal bar. When this slides to the left or right, it pushes and pulls tie rods connected to the front wheels.
+
+=Pinion:= A small circular gear that turns where you turn the steering wheel
+
+=Rack and pinion:= When you turn the steering wheel, 
+
+*** Power steering
+
+A belt-driven hydraulic pump pressurizes the fluid
+
+When you turn the steering wheel, a rotary valve opens, allowing the high-pressure fluid into one side of a piston
+
+** Suspension
+
+=Springs:= Absorb the energy of bumps so the car doesn't jolt when you drive down a bumpy road
+
+=Shock absorber:= This is necessary so that the spring doesn't continue to bounce for a long time after hitting a bump. It's a *hydraulic piston* filled with thick oil, resisting rapid movement
+
+=Hydraulics:= When wheels hit a bump, the mechanical energy forces a piston into a thick oil. Because it's harder for the piston to move through the thick oil, the mechanical energy gets converted into heat
+
+=Coil springs:= 
+
+=Leaf springs:= 
+
+
+
+** Brakes
+
+=Small piston:= When you push the brake pedal, a small piston in the master cylinder goes down, pushing the pressurized brake fluid along the lines. 
+
+=Large piston:= The break fluid travels to all four wheels, where it pushes larger pistons, which causes the brake pads to get pushed against the rotors attached to each wheel with *hundreds of pounds of force* 
+
+The friction between the brake pads and the rotors converts the kinetic energy into heat, slowing the car
+
+* Wheels
+
+=Rotors:= 
+
+* Battery
+
+A 12V battery powers a starter motor to get the engine to start spinning. Once the engine is running the engine spins an alternator to generate electricity
+
+=Alternator:= 
+rubber belt
+
+* Cooling
+
+Less than 30% of the fuel is converted into motion of the car; the rest is lost as heat. Consequently, you need a cooling system.
+
+=Coolant:= Liquid coolant flows through the engine block, eventually reaching the radiator
+
+=Radiator:= Here airflow sheds the heat
+
+=Oil pump:= Lubricates moving parts so the friction (and thus heat loss) is minimal
