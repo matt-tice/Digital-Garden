@@ -2,18 +2,204 @@
 :ID:       50611cc0-1a89-4cb5-a6d9-6e52165c8645
 :END:
 #+title: supply and demand
-#+filetags: Economics
+#+filetags: :Economics:
 
 * References 
 
 * Summary 
 
+Supply and demand is one of the most important price determiners in a *competitive market.*
 
+Buyers want low prices, and sellers want high prices.
+
+* Assumptions
+
+Standard supply and demand analysis assumes *perfect competition*: many small buyers and sellers, identical products, and full information.
+
+In the real world, this breaks down for many reasons:
+
+=Elasticity:= Some goods like specific life-saving medication have *inelastic demand* --- they're absolutely necessary and there's no alternative. The demand curves of these 
+
+=Veblen goods:= Luxury status symbols
+
+=Giffen goods:= Rare staple foods for extreme low-income budgets
+
+=Monopolies:= Restrict output to set prices *above equilibrium*, rather than acting as passive price takers. 
+
+=SMD:= (Sonnenschein-Mantel-Debreu theorem) While an individual's demand curve may be predictable, in aggregate, consumers have very complex curves.
+
+* Demand
+
+Demand-side effects drive down growth and lower inflation
+
+** Law of Demand
+
+All else being equal the relationship between the price of a good and the quantity that people want to buy is
+\[
+Q \sim \dfrac{1}{P}
+\]
+
+So the higher the price, the less people want to buy, and vice versa.
+
+=Substitution:= As price increases, buyers move to cheaper alternatives, driving the quantity of the good purchased down
+
+=Income:= Higher prices reduce *purchasing power*, so the same amount of cash purchases fewer units
+
+=Marginal utility:= If each additional unit you buy generates less satisfaction than the previous, you will reach a point of only buying more if the price drops
 
 * Supply
 
 Supply-side effects can drive down growth and increase inflation
 
-* Demand
+** Law of Supply
 
-Demand-side effects drive down growth and lower inflation
+All else being equal the relationship between the price of a good and the quantity that people are willing to produce and sell is
+\[
+Q \sim P
+\]
+
+So the more people can sell a good for, the more they're willing to make.
+
+=Marginal:= Producing extra units often carriers higher marginal costs. So higher prices are needed to justify expanding output
+
+* Functions
+
+=Demand price function:= \( p_{d}(q)  \) is the price as a function of the quantity demanded
+
+=Supply price function:= \( p_{s}(q)  \) is the price as a function of the quantity supplied
+
+
+** Equilibrium
+
+Plot the price functions \( p_{s}, p_{d}  \). 
+
+*Market equilibrium* is the point of intersection of the curves: \( p_{s}(q_{e}) = p_{d}(q_{e})  \)
+
+=Surplus:= When \( q > q_{e}  \) , we have a *surplus*. This creates *downward price pressure*, as sellers cut prices to clear excess inventory
+
+=Shortage:= When \( q < q_{e}  \) , you have a *shortage*, which creates *upward price pressure*, as buyers bid higher prices for scarce goods.
+
+** Shifts in demand/supply
+
+=Change in quantity:= If you're at a fixed point on a curve, say \( p_{d}(q)  \), and the price changes to \( P  \), you'll move along the curve to a new quantity of demand \( Q  \), so \( p_{d}(Q) = P  \). 
+
+=Change in demand:= We say that there is an actual *change in demand* (supply) if the actual demand (supply) curve itself changes: \( p_{d}(q) \rightarrow p_{d, 2}(q)  \). This only happens if there are external factors that change demand (supply) at a range of prices all at once
+
+*** Causes
+
+**** Demand shifts
+
+=Income:= Higher income increases demand for normal goods and decreases demand for low-quality goods
+
+=Substitutes:= A price hike for a substitute increases demand for the primary good.
+
+=Complements:= A complement is the reason that you buy a good. For instance a printer is a complement of printer ink. If the price of a complement of a good \( G  \) increases, the demand for \( G  \) decreases 
+
+=Taste:= Trends can increase or decrease demand
+
+=Expectations:= An expected price hike or drop can shift demand
+
+=Population:= An influx of new buyers can shift demand higher
+
+**** Supply shifts
+
+=Costs:= Lower costs of raw materials, energy, or labour, increase supply
+
+=Technology:= Better infrastructure and production methods increase supply
+
+=Expectations:= Expected higher prices in the future can cause firms to hold on to their inventory today, lowering supply
+
+=Competition:= More firms entering the market can shift the supply up
+
+
+* Neoclassical economics
+
+** Commodity space
+
+Let \( X = \mathbb{R}^{k}_{\geq 0}  \) be the affine space of real \( k  \)-vectors with non-negative components. 
+
+A *commodity vector* is an element \( x \in  X  \). We interpret the component \( x_{i}  \) as the number of units of the good \( e_{i}  \) that a fixed consumer wants to purchase.
+
+A *price vector* is an element of the continuous linear dual \( p \in  (\mathbb{R}^{k})^{*}  \). It assigns to each quantity of goods, the associated price \( p(x) =  \langle p, x \rangle  \)
+
+** Preference relation
+
+Let \( \leq   \) be a binary relation on commodity space \( X  \) such that 
+
+        =Completeness:= For all \( x,y \in X  \),  \( y \leq x  \) or \( x \leq y  \) (or both)
+
+        =Transitivity:= If \( x \leq y \leq z  \) then \( x \leq z  \)
+
+        =Continuity:= For all \( x \in  X  \), the sets \( [x, \infty) = \left\{ y \in X \mid x \leq y \right\}  \) and \( (-\infty, x] = \left\{ y \in X \mid y \leq x \right\}  \) are closed in the Euclidean topology on \( X  \).
+
+** Utility function
+
+Let \( \leq  \) be a preference relation on a commodity space \( X  \). A *utility function* for this preference relation is a function \( u: X \rightarrow \mathbb{R}  \) such that 
+\[
+u(x) \leq u(y) \iff x \leq y
+\]
+
+In other words, it's an order-isomorphism into \( \mathbb{R}  \)
+
+*** Intuition
+
+Any strictly increasing function \( f : \mathbb{R} \rightarrow \mathbb{R}  \) will produce a new utility function by post composition: \( f(u(x))  \)
+
+=Indifference curves:= These are the level sets of a utility function: \( I_{c} = u^{-1}(c) = \left\{ x \in X \mid u(x) = c \right\}  \)
+
+=Morse homology:= 
+
+
+** Debreu's representation theorem 
+
+** Budget constraint
+
+
+
+** Utility function
+
+** Marshallian demand
+
+Let \( x,p  \) be a commodity vector and price vector, and let \( u(x)  \) be a utility function. The *Marshallian demand* function \( x_{M}(p, w)  \) is the solution to 
+
+\( \max_{x} u(x)  \) such that \( p(x) \leq w  \)
+
+*** Intuition
+
+The Marshallian demand answers the question: assuming that someone has a limit to the amount that they can spend, \( w  \), what collection of commodities will get them the most utility?
+
+** Hicksian demand
+
+
+The *Hicksian demand* function \( x_{H}(p,u_{0})  \) is the solution to
+
+\( \min_{x} p(x)  \) such that \( u(x) \geq u_{0}  \)
+
+*** Intuition
+
+The Hicksian demand also called the *compensated demand* answers the question: assuming that someone wants at least \( u_{0}  \) amount of utility, what collection of goods can they get for the cheapest price?
+
+It's called /compensated/ because we don't worry about how much wealth the consumer has --- we assume that the consumer is compensated for any shift in price, so they're always able to afford the good.
+
+** Slutsky equation
+
+
+\[
+\partial_{p_{i}} x_{M} = \partial_{p_{i}} x_{H} - x_{M} \partial_{w} x_{M}
+\]
+
+The first term on the right hand side is called the *substitution effect* and the second term is called the *income effect* 
+
+*** Intuition
+
+=Inferior goods:= A good \( e_{i}  \) is inferior if \( \partial_{w} x^{M}_{i} < 0 \)
+
+*** Griffen goods
+
+Say that \( \partial_{p_{i}} x_{M} > 0 \)
+
+** Expenditure function
+
+
+** Shephard's lemma
+
