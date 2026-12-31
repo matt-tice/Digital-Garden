@@ -1,0 +1,57 @@
+:PROPERTIES:
+:ID:       f6974a25-ffe4-430f-a441-5ed79cda2469
+:END:
+#+title: cancer
+#+filetags: :biology:pathology:body:
+
+* References
+
+
+
+* Summary
+
+
+* Defenses
+
+Cancers are notoriously difficult to treat
+
+=Quick division:= The quick division of cancers make them urgent to treat and eventually lead to them blocking bloodflow or other processes in your body. Chemotherapy traditionally relies on targetting the quickly dividing cells --- but you have healthy cells in your body that also happen to be fast-dividing: like those in hair follicles, gut lining, and bone marrow. This is why chemotherapy causes damage to those areas
+
+=Immune checkpoints:= Cancer can tell your Tcells not to attack it
+
+=Evolution:= A single tumor isn't just the same mother cell cloned a billion times; it's a huge number of different cell populations. If you come up with a trick that kills off 99% of the cells of a tumor, but is ineffective at treating the last cell population, then those cells will just continue to multiply and will create a tumor that's resistant to your original trick
+
+** Anti-inflammation
+Cancers can actually secrete anti-inflammatory [[id:ed0cc734-76c2-46e3-b7b6-198a4aa9bb43][cytokines]], which calm down any immune response that you generate to them
+
+Tumors release chemokines like CCL2 and CSF1 to lure in monocytes and macrophages, and then hit them with anti-inflammatory cytokines. This causes them to become *M2 macrophages* (tumor-associated macrophages) which build new blood vessels to feed the tumor and make even more cytokines!
+
+* Therapies
+
+** Antibody-Drug Conjugates
+
+Attaches a toxin to an antibody that recognizes a protein heavily over expressed on tumor surfaces. Sadly, it will also impact ordinary cells that have that protein 
+
+** Targeted small molecules
+
+Blocks a mutated enzyme stuck in the on position inside tumor cells
+
+Tumors eventually mutate to become resistant
+
+** Checkpoint inhibitors
+
+Blocks the PD1 and CTLA4 signals so your own Tcells recognize mutated tumor proteins
+
+However this can cause autoimmune side effects in healthy organs, like colitis, thyroiditis, and pneumonitis
+
+** CAR-T Cell Therapy
+
+Genetically engineers a patient's own Tcells with a custom receptor that targets a specific cancer marker
+
+This is actually fantastically effective for *blood cancers*, but can trigger dangerous cytokine surges, and doesn't work on solid tumors.
+
+* Leukemia
+
+The name comes from the fact that it causes the body to produce huge numbers of white blood cells, which can cause the actual blood of the patients to look white
+
+

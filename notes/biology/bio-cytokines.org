@@ -9,3 +9,82 @@
 * Summary
 
 Heal the microtears in your muscles that you get from working out
+
+Cytokines are *signalling proteins* that act as the messengers in the immune system. A single cytokine can trigger many different actions, depending on which cell receives it, and what other messengers are present at the same time --- this is called *pleitropy* and *synergy* 
+
+=Local:= Most cytokines act either on the cell that released them, or its immediate neighbours
+
+=Body-wide:= In the case of an *infection* cytokines are released into the bloodstream to alert all the different parts of your body.
+
+=Anti-inflammatory:= (IL-10 and TGF-\( \beta \)) Some cytokines are specifically designed to eliminate other cytokines. The purpose is that massive amounts of cyotkine signaling for an extended period of time will cause tissue damage. 
+
+* Types of Cytokines
+
+** Pro-inflammatory
+
+Widen blood vessels, trigger fever, prompt the liver to make acute-phase proteins, and induce things like fatigue, body aches, loss of appetite.
+
+*** Sickness behaviour
+
+The reason you /feel sick/ (as in, get exhausted, lose your appetite, ache, have brain fog) is because the pro-inflammatory cytokines like \( \text{IL-}1 \beta   \), \( \text{IL-}6  \), and \( \text{TNF-}\alpha   \), are signaling your brain to feel that way --- in order to conserve energy which your body will divert to produce fever and immune cell proliferation
+
+*** Types
+
+**** Interleukin-1 beta
+
+Sensitizes pain receptors (for example making your throat raw). Induces the production of *prostaglandin* (which *triggers fever*).
+
+=Trapped:= IL1-beta is trapped inside of the cell until an *inflammasome* activates the enzyme caspase-1 to release it. This makes sure that you don't constantly get fevers
+
+**** Interleukin-6
+
+Travels well in the blood. Tells the liver to mass-produce *acute-phase proteins* like CRP. Pushes B cells to make antibodies. Sustains fever and fatigue
+
+**** Tumor Necrosis Factor alpha
+
+Incredibly fast-acting. Makes capillary walls sticky for the white blood cells to grab onto. Triggers cell death in heavily infected cells. Drives accute swelling
+
+=Tumors:= TNF-alpha is called what it is, because in 1975 researchers discovered that it caused certain solid tumors to undergo hemorrhagic necrosis and die. Back in the 1890s, William Coley noticed that some cancer patients would actually *go into remission* after catching severe bacterial infections! Lloyd Old and his colleagues in 1975 showed that it wasn't the bacteria itself that was killing the tumors, but rather that the macrophages triggered by the bacteria would release a protein (TNF) that destroyed the tumors.
+
+In the 1980s researchers found another molecule which was responsible for severe muscle wasting and weight loss in chronic infections and cancer. They called it *cachectin* --- it was later discovered that this was also TNF-alpha!
+
+=Septic shock:= If too much TNF-alpha spills into the bloodstream at once the blood pressure plummets
+
+** Anti-inflammatory
+
+Turn down the inflammatory response and shift tissues into repair mode, once the threat is contained
+
+*** Types
+
+**** Transforming Growth Factor beta
+
+Blocks killer Tcells from multiplying, shuts down their ability to release cell-killing enzymes, and causes nearby Tcells to transform into *regulatory Tcells*, which suppress other immune cells
+
+**** Interleukin-10
+
+Tells antigen-presenting cells to stop displaying warnings, causing the Tcells to not become aggressive
+
+
+** Interferons
+
+These warn neighbouring cells to put up antiviral defenses and build up T-cells 
+
+** Chemokines
+
+Creates a chemical concentration gradient that leads white blood cells to the infection site
+
+=Chemotaxis:= 
+
+=Brain:= Tissues like the eyes, brain, and placenta naturally produce a steady stream of anti-inflammatory cytokines, to prevent inflammation that could destroy the delicate structures they possess.
+
+*** Interleukin-8
+
+Creates a chemical gradient to pull neutrophils out of the blood vessels and into the infection site
+
+*** CCL2
+
+*** CSF1
+
+** Colony-stimulating
+
+Work on your bone marrow to speed up *production of white blood cells* 

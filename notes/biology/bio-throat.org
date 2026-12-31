@@ -1,0 +1,31 @@
+:PROPERTIES:
+:ID:       79d89bcb-e082-4600-bf8a-0312dcb122bd
+:END:
+#+title: throat
+#+filetags: :body:
+
+* References
+
+
+
+* Summary
+
+* Goblet cells
+
+=Mucus:= Goblet cells and submucosal glands keep the airway coated in a thin gel made up of water, salts, antimicrobial proteins, and mucins
+
+* Sore throat
+
+Local inflammation swells the lining of the pharynx and sensitizes its pain nerves
+
+=Inflammation:= When you injest a pathogen, like a virus or bacteria, epithelial cells in the throat release [[id:ed0cc734-76c2-46e3-b7b6-198a4aa9bb43][cytokines]] and *prostaglandins*. Nearby blood vessels widen, allowing more blood and therefore immune cells to rush into the area.
+
+=Leaking:= The widened blood vessels are leakier, creating edemas (swelling). This swollen tissue then presses on sensory receptors. Simultaneously, the inflammatory chemicals lower the firing threshold of these receptors, so even mild sensations like swallowing or cool air triggers pain. The reason for the swelling is so that fluid and immune proteins can easily get through the vessel walls into the site of infection
+
+=Lymph:= Your tonsils and lymph nodes swell as lymphocytes stage a response
+
+=Mucus:= Inflammatory signals tell glands to pump out extra mucus to *trap pathogens*. As you lose fluids, the water ratio drops and the gel gets thicker
+
+=Postnasal drip:= Inflamed nasal and sinus linings produce excess secretions that coat the back of the pharynx
+
+=Colours:= Enzymes and proteins from white blood cells can change the colour of your phlegm

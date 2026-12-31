@@ -1,0 +1,21 @@
+:PROPERTIES:
+:ID:       55e0474f-db44-42a6-82e8-1af27e18f85a
+:END:
+#+title: viruses
+#+filetags: :pathogen:biology:
+
+* References
+
+
+
+* Summary
+
+* Examples
+
+** Rhinoviruses
+
+=Temperature:= Slightly cooler (33 C). This makes the nasal passage and throat good targets. This in turn causes rhinoviruses to often trigger \( \text{IL-}8  \) and bradykinin
+
+** Influenza
+
+Binds deeper in the bronchial tree and vascular lining. This triggers the \( \text{IL-}6  \) and \( \text{TNF-}\alpha   \) cytokines, which create fevers, deep coughs and body aches.
