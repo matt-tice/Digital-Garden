@@ -9,6 +9,65 @@
 
 * Summary
 
+* 4D Gauge theory
+
+Flat connections minimize the Yang-Mills energy on two-manifolds. 
+
+=Instantons:= Anti-self-dual (ASD) connections are called *instantons*, and they satisfy a nonlinear first-order curvature PDE: \( F^{+}_{A} = 0  \)
+
+=Hermitian YM:= On \( 6,7,8  \) manifolds with special holonomy, the analogue of instantons are called *Donaldson-Thomas connections* or Hermitian Yang-Mills connections. These are also known as \( G_{2}  \) or \( \mathrm{Spin}(7)  \) instantons
+
+=Deformed:= Hermitian connections on line bundles satifying a certain nonlinear PDE are called *deformed Donaldson-Thomas* connections
+
+The Riemann-Hilbert correspondence only applies to flat connections (linear PDEs)
+
+=Kobayashi-Hitchen:= The KH theorem says that a holomorphic vector bundle on a compact Kähler manifold admits a Hermitian Yang-Mills connection if and only if the bundle is *polystable* (an algebraic geometry condition)
+
+=Higgs Bundles:= If you add a Higgs field, the HYM equation becomes *Hitchin's equations* which correspond to polystable Higgs bundles
+
+Higgs bundles with vanishing Chern classes admit harmonic metrics if and only if they're polystable of slope zero
+
+=Narasimhan-Seshadri theorem:= On a compact Riemann surface, a holomorphic vector bundle comes from an irreducible unitary representation of \( \pi_{1}  \) (which is the same as a flat unitary connection) if and only if it is stable
+
+When a polystable bundle has vanishing Chern classes \( c_{1} = c_{2} = 0  \), the HYM connection becomes flat. This then relates to the *non-abelian Hodge correspondence*: Higgs/polystable bundles, flat connections, and representations of \( \pi_{1}  \)
+
+=Hodge correspondence:= For a compact Kähler manifold \( X  \), the following moduli spaces are equivalent: the Dolbeault moduli space of polystable Higgs bundles with vanishing Chern classes, the de Rham moduli space of flat connections (these are \( \mathcal{D}  \)-modules), and the Betti moduli space of representations of \( \pi_{1}(X)  \)
+
+* Theta functions
+
+These are quasi-periodic holomorphic functions on \( \mathbb{C}^{g}  \) (\( g \in \mathbb{N}  \)) that are the global sections of \( H^{0}(X,L)  \) of an ample line bundle \( L  \) on a complex abelian variety \( X = \mathbb{C}^{g}/\Lambda   \)
+
+In the classical setup, theta functions are defined by Fourier series. They're periodic under shifts \( z \rightarrow z + m  \), \( m \in \mathbb{Z}^{g}  \), and *quasi-periodic* under another kind of shift
+
+On the complex torus, the quasi-periodicity is the transition cocycle of a holomorphic line bundle
+
+=Polarized:= 
+
+When the polarization is positive-definite, \( X  \) is an abelian variety and the space of global holomorphic sections \( H^{0}(X,L)  \) is finite-dimensional and spanned by a canonical basis of theta functions
+
+=GKP:= If you take phase space \( \mathbb{R}^{2n}  \) and view it as \( \mathbb{C}^{n}  \), and take a symplectically integral lattice \( \Lambda   \) inside of it, you get a polarized abelian variety \( \mathbb{C}^{n}/\Lambda   \). The quasiperiodicity corresponds to the fact that position and momentum fail to commute, by a phase:
+\( W(u)W(v) = e^{i \omega (u,v)} W(v)W(u)  \)
+
+The GKP setting is the Weyl algebra but on a symplectically integral lattice
+
+=Heat equation:= Theta functions satisfy the heat equation 
+
+As the complex structure \( \tau   \) varies over the moduli space of polarized abelian varieties \( \mathcal{A}_{g}  \), the spaces \( H^{0}(X_{\tau }, L_{\tau })  \) assemble into a vector bundle with a *projectively flat connection*, called the *Knizhnik-Zamolodchikov-Bernard connection* 
+
+The vector bundle of theta functions \( \mathcal{E} = \pi_{*} \mathcal{L}  \), where \( \pi : \mathcal{X} \rightarrow \mathcal{A}_{g}  \)
+
+We get a projectively flat connection on \( \mathcal{E} \rightarrow \mathcal{A}_{g}  \). The curvature is a scalar multiple of the identity, proportional to the Kähler form on \( \mathcal{A}_{g}  \). This corresponds to \( \mathcal{E}  \) being a *twisted \( \mathcal{D}  \)-module* 
+
+On the other hand, on the universal abelian variety \( \mathcal{X} \rightarrow \mathcal{A}_{g}  \), we get an actual \( \mathcal{D}  \)-module structure, whose local holomorphic solutions are precisely the theta functions 
+
+=Universal abelian variety:= 
+
+=Geometric quantization:= 
+
+=Cohomologiacl Hall algebras:= Act on the cohomology of moduli spaces of *framed objects* 
+
+=Kähler:= Moduli spaces of flat connections on Riemann surfaces are classic examples of symplectic/Kähler spaces whose geometric quantization produces spaces of theta functions
+
 * Homotopy
 
 ** Yau's HQFT

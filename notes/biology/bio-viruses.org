@@ -10,6 +10,138 @@
 
 * Summary
 
+=Human genome:= Roughly 5%-8% of the human genome is left behind from retroviruses. 
+
+* Gene therapy
+
+* Vaccines
+
+Because viruses don't have cellular structure themselves (no cell walls; no ribosomes), *antibiotics don't work* --- this is why you need vaccines
+
+* Structure
+
+=Not alive:= 
+
+Needs to hijack living cells to replicate
+
+=Tiny:= 17 - 400nm across. Far smaller than bacteria or human cells. 
+
+** Genetic material
+
+=Capsid:= A protective protein shell that holds the genetic material. 
+
+=Nucleic acid:= Every virus contains *either DNA or RNA* (not both --- the closest is something like *Mimivirus*, which has DNA and a tiny amount of messenger RNA). This is an evolutionary advantage: a viral capsid that only contains one nucleic acid can be smaller, saving space, energy, and biologic material. 
+
+=Genes:= Usually the viral genome is tiny, sometimes containing only three genes
+
+=Capsomeres:= Protein subunits that make up the capsid
+
+=Lipid envelope:= (Optional) Many animal viruses will take a piece of their host's cell membrane as they exit
+
+*** Nucleic acid differences
+
+=DNA:= Double-stranded, stable, uses *thymine* 
+
+=RNA:= Single-stranded (usually), fragile, uses *uracil* 
+
+**** DNA viruses
+
+=Mutation:= Hard to mutate. Host cells have built-in enzymes that check for mutations and attempt to limit them
+
+Because DNA is chemically stable and copied accurately, these viral particles can sit dormant for decades with no issue
+
+=Replication:= Typically occurs in the host cell's *nucleus*, since that's where the host cell's DNA copying enzymes are
+
+=Genome size:= Can have large, complex genomes with hundreds of genes. This is because the high copying accuracy limiting mutations also limits the number of mutations that would kill off the virus. This is called *Eigen's paradox* 
+
+=Strategy:= Often enter the lysogenic cycle, laying dormant until the host's immune system weakens. Can hang around for decades
+
+=Examples:= Herpesviruses (chickenpox, shingles), HPV, adenoviruses, smallpox
+
+**** RNA viruses
+
+=Mutation:= Very quick to mutate. Viral RNA polymerases lack proofreading capabilities, creating frequent copying typos.
+
+RNA-dependent RNA polymerase makes roughly one error per 10k nucleotides. This means that a single viral particle will create a hoard of different mutants within the same host cell. This allows the viruses to rapidly evolve resistance to antibodies and adapt to new hosts.
+
+=Replication:= Occurs in the *cytoplasm* typically; uses special viral enzymes
+
+=Genome size:= Tiny (typically three to 15 genes), since larger genomes would accumulate too many deadly mutations in their replications
+
+=Strategy:= Rapidly mutate surface proteins. This helps to prevent the host's immune system from discovering them, and also allows them to *jump between species* 
+
+=Examples:= Influenza, SARS-CoV-to, Measles, Rabies, HIV
+
+**** Retroviruses
+
+These are technically RNA particles, but they use *reverse transcriptase*, which is an *error-prone* enzyme to write their RNA into DNA in the host cell. 
+
+This creates a hybrid structure where the virus gets the quick mutation rate of RNA and the lifelong stability of DNA
+
+=Reverse transcriptase:= Turns the viral RNA into DNA. Because it's error-prone it creates a huge number of mutations every time the virus replicates. This is why someone who has HIV will quickly end up with millions of slightly difficult variants of the virus, allowing it to *outpace antipodies* and develop *rapid resistance* to any fixed drug
+
+=Integrase:= Stiches the created DNA into the host cell's chromosomes. This makes it very difficult for the host's immune system and antivirals to find and fight the infected cells, without killing the host's ordinary cells
+
+=CD4:= HIV binds to CD4 receptors on helper Tcells (the white blood cells that coordinate the immune response)
+
+=Pyroptosis:= Interestingly, when HIV successfully infects an *active Tcell*, new viral particles exit the cell harmlessly, by *budding* off the outer membrane, rather than exploding the cell. But most CD4+ Tcells in your lymph nodes are usually in a low-enery state. When HIV enters a *resting Tcell*, the Tcell actually can't run the reverse transcriptase procedure, because it lacks the appropriate raw materials. It ends up with a pile of DNA fragments from the virus, which trigger *IFI16*, activating *caspase-1*, which causes the cell to swell, burst, and spill *IL-1beta* 
+
+The spilled cytokines draw more CD4+ Tcells to the location, where they become infected, can't complete the reverse transcription and explode. 
+
+=AIDS:= Over years of untreated infection, CD4 Tcell counts will drop so low that the body loses the ability to fight off ordinary, typically harmless microbes. This scenario is called AIDS (acquired immunodeficiency syndrome)
+
+=Glycan shield:= HIV coats its surface proteins with a dense sugar protein called glycan, and downregulates immune-signaling markers on infected cells, making it very difficult for antibodies and Tcells to notice.
+
+=ART:= The way that HIV is treated today is with *combination antiretroviral therapy* --- it attacks multiple steps of the retroviral cycle at once: blocking entry, reverse transcription, integration, and assembly
+
+* Retroviral cycle
+
+=Lytic cycle:= The virus immediately hijacks the cell, rapidly builds copies, performs lysis, destroying the cell, releasing a huge swarm of new viral particles. This causes acute, fast-moving infections, kl the *flu* or the *common cold* 
+
+=Lysogenic cycle:= The virus slips its genetic material *into the host's DNA*. It then lays dormant as a *prophage* or *provirus*. Every time the host cell divides, it copies the viral DNA. If the body becomes stressed or has a lowered immunity, the viral particles can wake up and start the lytic cycle.
+
+=Retroviruses:= Viruses like HIV wiill use an enzyme called *reverse transcriptase* to convert their RNA to DNA, so they can run the lysogenic cycle.
+
+** Attachment
+
+Surface proteins on the virus bind to *receptor proteins* on a host cell.
+
+=Receptor proteins:= 
+This is why a plant virus won't hurt humans
+
+** Entry
+
+The virus enters into the host cell by fusing with its membrane, tricking the host cell into absorbing it. In the case of *bacteriophages*, they inject their DNA directly into bacteria through the bacterial wall
+
+** Replication and synthesis
+
+Viral genes take over the host's enzymes and ribosomes, forcing the cell to copy the viral genome and make viral proteins
+
+=Enzymes:= 
+
+=Ribosomes:= 
+
+** Assembly
+
+The newly minted proteins and viral genome spontaneously self-assemble into new viral particles
+
+
+** Release
+
+New viruses exit the host cell either by budding from the cell membrane, or by *lysis* (causing the cell to burst)
+
+=Lysis:= 
+
+* Critical Community Size
+
+Diseases like influenza, the common cold, and measles, which are fast-spreading, *couldn't exist in human populations* for most of human history --- before agriculture, when humans moved in small bands, if a fast-spreading virus went around, it infected everyone; as a consequence, the only options were that everyone died or everyone recovered with immunity --- either way, there were no more bodies for the virus to spread to.
+
+The *critical community size* is the minimum population needed to keep a fast-spreading virus alive
+
+=Measles:= The critical community size is roughly 350k people 
+
+=Agriculture:= Most fast-spreading diseases began to seriously impact humans after agriculture and domestication of animals (many viruses were transferred from animals to humans)
+
 * Examples
 
 ** Rhinoviruses

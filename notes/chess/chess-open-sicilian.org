@@ -96,14 +96,30 @@ The classical and four knights sicilians are very balanced
 
 * Kan
 
-=e6:= Strengthens d5
+** Structure
 
-=a6:= 
+=e6:= Strengthens d5. Generally very flexible, but acts a bit like losing a tempo
+
+=a6:= Again very flexible but like losing a tempo (all single-square pawn moves are)
 
 | Pawn       | e6 |
 | Knight     | No |
 | Fianchetto | No |
 
+
+
+
+** Ideas
+
+=Qc7:= This is a very classic move in the Kan. e6, along with the trade of the cpawn opened up a lot of *dark squares* 
+
+=No English:= White actually can't use the english setup against the Kan, because the move e6 allows Black to get their dark bishop out, and together with the queen and Nf6 to Nd5 or Ne4 leads to too much pressure on White's Nc3
+
+=Kingside:= White typically castles on the kingside, due to the pressure black can put on the queenside, since they bring their queen out early. Once this happens, black will play d6, prepping a potential d5, aiming at the kingside. Back can also use Bb7 to aim at the kingside
+
+** White
+
+Because Black delays, using the first two opening pawn moves, White wants to push activity as quickly as possible --- they want both the bishops with strong lines, both knights and a huge slew of pawns in a storm
 
 * Najdorf
 
